@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Design study recreating the North Kingdom portfolio site: a dark, monochrome gaming-agency layout with a WebGL shield hero, glowing case grid, showreel player, infinite client marquee and sticky reveal footer." />
+  <meta name="theme-color" content="#050311" />
+  <title>North Kingdom — Design Study</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050311'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/northkingdom/style.css" />
+  <noscript>
+    <style>
+      .page-loader{display:none}
+      [data-split]{visibility:visible !important}
+      [data-split] .c{transform:none !important}
+      .reveal,.case-card,.featured-video__frame{opacity:1 !important;transform:none !important}
+    </style>
+  </noscript>
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <svg class="page-loader__mark" viewBox="0 0 66 86" aria-hidden="true">
+      <path class="page-loader__bg" d="M33 1l32 9v26c0 22-13 39-32 49C14 75 1 58 1 36V10L33 1z"/>
+      <path class="page-loader__fg" d="M28 24h10l-3 13h8L31 59l3-15h-8l2-20z"/>
+    </svg>
+  </div>
+
+  <header class="site-header" id="siteHeader" data-is-visible="true">
+    <a class="header-logo" href="#top" aria-label="North Kingdom — back to top">
+      <svg viewBox="0 0 66 86" aria-hidden="true">
+        <path d="M33 1l32 9v26c0 22-13 39-32 49C14 75 1 58 1 36V10L33 1z" fill="currentColor"/>
+        <path d="M28 24h10l-3 13h8L31 59l3-15h-8l2-20z" fill="#050311"/>
+      </svg>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#careers">Careers</a>
+      <a href="#contact">Contact</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="menuOverlay" aria-label="Open menu">
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-overlay__backdrop" data-menu-close></div>
+    <div class="menu-overlay__panel">
+      <button class="close-button menu-overlay__close" data-menu-close aria-label="Close menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </button>
+      <nav aria-label="Menu">
+        <ul class="menu-list">
+          <li><a class="menu-list__item" href="#work">
+            <svg class="menu-list__arrow" viewBox="0 0 28 49" aria-hidden="true"><path d="M3 3v19h11v13h11" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            <span>Work</span>
+          </a></li>
+          <li><a class="menu-list__item" href="#about">
+            <svg class="menu-list__arrow" viewBox="0 0 28 49" aria-hidden="true"><path d="M3 3v19h11v13h11" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            <span>About</span>
+          </a></li>
+          <li><a class="menu-list__item" href="#careers">
+            <svg class="menu-list__arrow" viewBox="0 0 28 49" aria-hidden="true"><path d="M3 3v19h11v13h11" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            <span>Careers</span>
+          </a></li>
+          <li><a class="menu-list__item" href="#contact">
+            <svg class="menu-list__arrow" viewBox="0 0 28 49" aria-hidden="true"><path d="M3 3v19h11v13h11" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            <span>Contact</span>
+          </a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+
+    <section class="hero" id="hero" aria-label="Intro">
+      <div class="hero__webgl">
+        <canvas id="webglCanvas" aria-hidden="true"></canvas>
+      </div>
+      <h1 class="hero__title display" id="heroTitle" data-split>North Kingdom</h1>
+      <p class="hero__mobile-title display" aria-hidden="true">North<br />Kingdom</p>
+      <button class="play-button hero__play" id="heroPlay" aria-label="Play showreel">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+      </button>
+      <p class="hero__hint mono-caption" aria-hidden="true">Scroll</p>
+    </section>
+
+    <section class="featured-cases" id="work" aria-labelledby="workTitle">
+      <div class="section-head">
+        <p class="mono-caption section-label" data-reveal>Selected work</p>
+        <h2 class="display section-title" id="workTitle" data-split data-reveal>Recent cases</h2>
+      </div>
+      <div class="case-grid" id="caseGrid">
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Riot Games case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-1" aria-hidden="true"><span>01</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Riot Games</h3>
+              <h4>Esports broadcast package</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Supercell case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-2" aria-hidden="true"><span>02</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Supercell</h3>
+              <h4>Creator community platform</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Electronic Arts case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-3" aria-hidden="true"><span>03</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Electronic Arts</h3>
+              <h4>Highlight reel toolkit</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Absolut case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-4" aria-hidden="true"><span>04</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Absolut</h3>
+              <h4>Festival stage experience</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="10 Chambers case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-5" aria-hidden="true"><span>05</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>10 Chambers</h3>
+              <h4>Co-op heist launch site</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Kotex case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-6" aria-hidden="true"><span>06</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Kotex</h3>
+              <h4>Player wellness storefront</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Armed Forces Museum case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-7" aria-hidden="true"><span>07</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Armed Forces Museum</h3>
+              <h4>Interactive exhibition hall</h4>
+            </div>
+          </a>
+        </article>
+        <article class="case-card">
+          <a class="case-card__link" href="#work" aria-label="Supercell anniversary case">
+            <div class="case-card__thumb">
+              <span class="case-card__bg"></span>
+              <div class="case-card__art art-8" aria-hidden="true"><span>08</span></div>
+            </div>
+            <div class="case-card__content">
+              <h3>Supercell</h3>
+              <h4>Anniversary film microsite</h4>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="featured-video" aria-labelledby="reelTitle">
+      <div class="featured-video__frame" id="videoFrame" data-reveal>
+        <canvas class="featured-video__canvas" id="reelCanvas"></canvas>
+        <div class="featured-video__overlay">
+          <p class="mono-caption">Showreel / Loop</p>
+          <h2 class="display" id="reelTitle" data-split data-reveal>Two decades in motion</h2>
+          <p class="featured-video__sub">A running cut through twenty years of shipped worlds, tools and stories.</p>
+        </div>
+        <button class="play-button featured-video__play" id="reelPlayBtn" aria-label="Play video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+        </button>
+        <div class="video-chrome" id="videoChrome">
+          <button class="chrome-btn" id="reelToggleBtn" aria-label="Play or pause">
+            <svg class="chrome-icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <svg class="chrome-icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z" fill="currentColor"/></svg>
+          </button>
+          <div class="chrome-progress" id="reelBar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+            <div class="chrome-progress__fill" id="reelFill"></div>
+          </div>
+          <span class="chrome-time mono-caption" id="reelTime">00:00 / 02:11</span>
+          <button class="chrome-btn" id="reelMuteBtn" aria-label="Mute" aria-pressed="false">
+            <svg class="chrome-icon icon-vol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a3.5 3.5 0 0 0-2-3.2v6.4a3.5 3.5 0 0 0 2-3.2zM14.5 4.3v2.1a5.7 5.7 0 0 1 0 11.2v2.1a7.8 7.8 0 0 0 0-15.4z" fill="currentColor"/></svg>
+            <svg class="chrome-icon icon-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm16.2 3l2.1-2.1-1.4-1.4-2.1 2.1-2.1-2.1-1.4 1.4 2.1 2.1-2.1 2.1 1.4 1.4 2.1-2.1 2.1 2.1 1.4-1.4-2.1-2.1z" fill="currentColor"/></svg>
+          </button>
+          <button class="chrome-btn" id="reelFullBtn" aria-label="Fullscreen">
+            <svg class="chrome-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3H4zm11-5h5v5h-2V6h-3V4zM4 15h2v3h3v2H4v-5zm14 0h2v5h-5v-2h3v-3z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="text-block text-block--dark statement" aria-labelledby="statementTitle">
+      <h2 class="display text-block__heading" id="statementTitle" data-split data-reveal>Built where players and brands meet.</h2>
+      <div class="text-block__cols">
+        <div class="text-block__col reveal" style="--rd:.1s">
+          <p>We act as a creative partner to the games industry, shaping campaigns, platforms and entire worlds beside the teams that define play.</p>
+        </div>
+        <div class="text-block__col reveal" style="--rd:.25s">
+          <p>From the first sketch to a live service, one multidisciplinary crew carries each idea all the way out the door — and keeps it running.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="image-marquee" aria-label="Clients and disciplines">
+      <div class="image-marquee__sticky">
+        <div class="marquee-row">
+          <div class="marquee-track" style="--speed:30s">
+            <ul class="marquee-list">
+              <li class="marquee-item"><span class="wordmark wm-heavy">Riot Games</span></li>
+              <li class="marquee-item"><span class="wordmark wm-wide">Supercell</span></li>
+              <li class="marquee-item"><span class="wordmark wm-tall">Netflix</span></li>
+              <li class="marquee-item"><span class="wordmark wm-serif">Disney</span></li>
+              <li class="marquee-item"><span class="wordmark wm-round">Meta</span></li>
+              <li class="marquee-item"><span class="wordmark wm-light">Google</span></li>
+              <li class="marquee-item"><span class="wordmark wm-heavy">EA</span></li>
+              <li class="marquee-item"><span class="wordmark wm-wide">Embark</span></li>
+              <li class="marquee-item"><span class="wordmark wm-tall">Mojang</span></li>
+              <li class="marquee-item"><span class="wordmark wm-round">Lego</span></li>
+              <li class="marquee-item"><span class="wordmark wm-heavy">Beats</span></li>
+              <li class="marquee-item"><span class="wordmark wm-light">On</span></li>
+            </ul>
+            <ul class="marquee-list" aria-hidden="true">
+              <li class="marquee-item"><span class="wordmark wm-heavy">Riot Games</span></li>
+              <li class="marquee-item"><span class="wordmark wm-wide">Supercell</span></li>
+              <li class="marquee-item"><span class="wordmark wm-tall">Netflix</span></li>
+              <li class="marquee-item"><span class="wordmark wm-serif">Disney</span></li>
+              <li class="marquee-item"><span class="wordmark wm-round">Meta</span></li>
+              <li class="marquee-item"><span class="wordmark wm-light">Google</span></li>
+              <li class="marquee-item"><span class="wordmark wm-heavy">EA</span></li>
+              <li class="marquee-item"><span class="wordmark wm-wide">Embark</span></li>
+              <li class="marquee-item"><span class="wordmark wm-tall">Mojang</span></li>
+              <li class="marquee-item"><span class="wordmark wm-round">Lego</span></li>
+              <li class="marquee-item"><span class="wordmark wm-heavy">Beats</span></li>
+              <li class="marquee-item"><span class="wordmark wm-light">On</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="marquee-row marquee-row--tiles">
+          <div class="marquee-track" style="--speed:38s;animation-direction:reverse">
+            <ul class="marquee-list">
+              <li class="tile tile-1"><span>Gaming</span></li>
+              <li class="tile tile-2"><span>Technology</span></li>
+              <li class="tile tile-3"><span>Entertainment</span></li>
+              <li class="tile tile-4"><span>Esports</span></li>
+              <li class="tile tile-5"><span>Platforms</span></li>
+              <li class="tile tile-6"><span>Worlds</span></li>
+            </ul>
+            <ul class="marquee-list" aria-hidden="true">
+              <li class="tile tile-1"><span>Gaming</span></li>
+              <li class="tile tile-2"><span>Technology</span></li>
+              <li class="tile tile-3"><span>Entertainment</span></li>
+              <li class="tile tile-4"><span>Esports</span></li>
+              <li class="tile tile-5"><span>Platforms</span></li>
+              <li class="tile tile-6"><span>Worlds</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="text-block text-block--light" id="about" aria-labelledby="aboutTitle">
+      <div class="text-block__inner">
+        <p class="mono-caption section-label" data-reveal>The studio</p>
+        <h2 class="display text-block__heading" id="aboutTitle" data-split data-reveal>Story, design and technology in one hand.</h2>
+        <div class="text-block__cols">
+          <div class="text-block__col reveal" style="--rd:.1s">
+            <p>Twenty years of practice taught us that memorable interactive work grows out of craft discipline and a genuine curiosity about why people play.</p>
+            <p>Every engagement starts with the audience — the players first, the brand second — and earns attention instead of interrupting it.</p>
+          </div>
+          <div class="text-block__col reveal" style="--rd:.25s">
+            <p>Strategy, design, production and engineering share one room here, so ideas survive the journey from whiteboard to screen without losing their spark.</p>
+            <div class="roles" id="careers">
+              <p class="roles__row"><span>Senior Creative Developer</span><span>Stockholm</span><a href="#careers">Apply</a></p>
+              <p class="roles__row"><span>Design Director</span><span>Gothenburg</span><a href="#careers">Apply</a></p>
+              <p class="roles__row"><span>Executive Producer</span><span>Remote, EU</span><a href="#careers">Apply</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="site-footer__wordmark" aria-hidden="true">
+      <svg viewBox="0 0 760 118" preserveAspectRatio="xMidYMid meet">
+        <text x="380" y="96" text-anchor="middle" textLength="744" lengthAdjust="spacingAndGlyphs">NORTH KINGDOM</text>
+      </svg>
+    </div>
+    <div class="site-footer__content">
+      <p class="site-footer__note">A member of the NoA family</p>
+      <button class="scroll-top" id="scrollTopBtn">
+        <svg class="scroll-top__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14V3M3.5 7.5L8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to north
+      </button>
+    </div>
+    <p class="site-footer__legal mono-caption">&copy; <span id="year">2026</span> — Independent design study rebuilt from public observation. Not affiliated with North Kingdom AB.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="../../js/northkingdom/script.js"></script>
+</body>
+</html>

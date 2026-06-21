@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Design study recreating the look-and-feel of a Tokyo digital design studio: poster-scale serif wordmarks, a near-monochrome bone-and-charcoal palette, WebGL particle field, and hand-tuned reveals.">
+<title>Garden Eight — Design Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&amp;family=Inter:wght@200;300;400&amp;display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%231E1F1F'/%3E%3Cpath d='M50 14 57 43 86 50 57 57 50 86 43 57 14 50 43 43Z' fill='%23DC5648'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../css/garden-eight/style.css">
+</head>
+<body class="is-loading-a" data-theme="dark">
+
+<canvas id="js-back" class="js-sp" aria-hidden="true"></canvas>
+
+<header class="Hd">
+  <a class="ui-name" href="#top" aria-label="Garden Eight — home">Garden<span class="js-p">Eight</span></a>
+  <button class="ui-menu" type="button" aria-expanded="false" aria-controls="site-nav">
+    <span class="y" aria-hidden="true"><span>Menu</span><span>Close</span></span>
+  </button>
+</header>
+
+<div class="ui-navi-wrap" id="site-nav">
+  <div class="ui-navi-bg" aria-hidden="true"></div>
+  <nav class="ui-navi" aria-label="Primary">
+    <ul>
+      <li class="clip-y"><a class="t is-active" data-d="0" href="#top" aria-current="page"><span class="idx">01</span>Home<i class="b" aria-hidden="true"></i></a></li>
+      <li class="clip-y"><a class="t" data-d="1" href="#cases"><span class="idx">02</span>Cases<i class="b" aria-hidden="true"></i></a></li>
+      <li class="clip-y"><a class="t" data-d="2" href="#about"><span class="idx">03</span>About<i class="b" aria-hidden="true"></i></a></li>
+      <li class="clip-y"><a class="t" data-d="3" href="#studio"><span class="idx">04</span>Archives<i class="b" aria-hidden="true"></i></a></li>
+      <li class="clip-y"><a class="t" data-d="4" href="#studio"><span class="idx">05</span>Contact<i class="b" aria-hidden="true"></i></a></li>
+      <li class="clip-y"><a class="t" data-d="5" href="#footer"><span class="idx">06</span>AI<i class="b" aria-hidden="true"></i></a></li>
+    </ul>
+  </nav>
+</div>
+
+<main class="Pc" id="top">
+
+  <section class="Ph" aria-label="Introduction">
+    <p class="description f-logo js-iv fadein">Independent digital design studio shaping playful, precise experiences for the web — working quietly from Tokyo.</p>
+
+    <div class="ui-budge" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg>
+      <svg class="spark" viewBox="0 0 53.84 53.72"><use href="#i-start"/></svg>
+    </div>
+
+    <h1 class="site-title h1 clip-y" aria-label="What can we make next">
+      <span class="p o" data-str="what"><span class="w"><span class="t" data-d="0">What</span></span></span>
+      <span class="p o" data-str="canwe"><span class="w"><span class="t" data-d="1">can</span></span><span class="w"><span class="t" data-d="2">we</span></span></span>
+      <span class="p o" data-str="makenext"><span class="w"><span class="t" data-d="3">make</span></span><span class="w _next"><span class="t" data-d="4">next</span></span></span>
+    </h1>
+
+    <div class="Sd" aria-hidden="true"></div>
+  </section>
+
+  <section class="Pb" data-bg="white" aria-label="Studio ethos">
+    <div class="intro js-iv">
+      <p class="slidein" data-d="0">Every project starts with curiosity.</p>
+      <p class="slidein" data-d="1">A boundless urge to ask, tinker,</p>
+      <p class="slidein" data-d="2">and see what the browser can become.</p>
+    </div>
+  </section>
+
+  <section class="pickup-wrap" id="cases" data-bg="white" aria-label="Selected cases">
+    <div class="pickup-ul js-iv">
+      <article class="pickup-li">
+        <a class="pickup-a" href="#cases" aria-label="Takamitsu Motoyoshi" data-cursor-type="view">
+          <h2 class="cases-h1 mq"><span class="mq-anim" style="--amp:1.4">
+            <span class="row"><i class="thumb" aria-hidden="true"><i class="b"></i><i class="g g-photo"></i></i><span class="l">Takamitsu</span></span>
+            <span class="row row-2"><span class="l">Motoyoshi</span></span>
+          </span></h2>
+        </a>
+      </article>
+      <article class="pickup-li">
+        <a class="pickup-a" href="#cases" aria-label="Phil Studio" data-cursor-type="view">
+          <h2 class="cases-h1 mq"><span class="mq-anim" style="--amp:2.2">
+            <span class="row"><i class="thumb" aria-hidden="true"><i class="b"></i><i class="g g-phil"></i></i><span class="l">Phil</span></span>
+            <span class="row row-2"><span class="l">Studio</span></span>
+          </span></h2>
+        </a>
+      </article>
+      <article class="pickup-li">
+        <a class="pickup-a" href="#cases" aria-label="Anai Wood" data-cursor-type="view">
+          <h2 class="cases-h1 mq"><span class="mq-anim" style="--amp:1.8">
+            <span class="row"><i class="thumb" aria-hidden="true"><i class="b"></i><i class="g g-anai"></i></i><span class="l">Anai</span></span>
+            <span class="row row-2"><span class="l">Wood</span></span>
+          </span></h2>
+        </a>
+      </article>
+    </div>
+    <hr class="hr js-iv">
+    <p class="view-cases js-iv fadein">
+      <a class="ui-link-hn" href="#cases" data-cursor-type="view">View cases<span class="num">(03)</span><i class="b" aria-hidden="true"></i></a>
+    </p>
+  </section>
+
+  <section class="Pf" id="about" data-bg="black" aria-label="About the studio">
+    <div class="Pf-body js-iv zoomin" role="img" aria-label="Abstract orbs drifting over a charcoal field">
+      <span class="orb orb-a" aria-hidden="true"></span>
+      <span class="orb orb-b" aria-hidden="true"></span>
+      <span class="orb orb-c" aria-hidden="true"></span>
+      <svg class="orbit-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/></svg>
+      <p class="Pf-caption">Playful, yet&nbsp;humble.</p>
+    </div>
+    <div class="col-wrap">
+      <div class="col editor">
+        <p class="slidein js-iv">Our aim has stayed the same since day one: build the web playfully and without pretense, pairing honest craft with a willingness to keep polishing until the result feels effortless.</p>
+      </div>
+      <div class="col editor">
+        <p class="slidein js-iv" data-d="2"><a class="ui-link-bl" href="#about" data-cursor-type="view">About us<i class="b" aria-hidden="true"></i></a></p>
+        <blockquote class="markdown-note js-iv fadein">
+          <p>House rules — hand-tuned motion, one accent color, <a href="#top">typography at poster scale</a>, and a small team that answers its own mail.</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="Of" id="studio" data-bg="black" aria-label="Studio location and local time">
+    <div class="clock-wrap js-iv slidein">
+      <div class="clock" role="img" aria-label="Current time in Tokyo">
+        <span class="hand h" id="clock-h"></span>
+        <span class="hand m" id="clock-m"></span>
+        <span class="hand s" id="clock-s"></span>
+      </div>
+      <p class="clock-meta">Setagaya-ku, Tokyo<br><span class="f-xs">Local time · GMT+9</span></p>
+    </div>
+    <p class="Of-note js-iv fadein">Two people, eight plants,<br>one shared calendar.</p>
+  </section>
+
+</main>
+
+<footer class="Sm" id="footer" data-bg="black" aria-label="Site footer">
+  <a class="Sm-li _logo" href="#top" aria-label="Garden Eight — back to top">
+    <svg viewBox="0 0 160 90" role="img" focusable="false">
+      <title>Garden Eight</title>
+      <g fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round">
+        <circle cx="80" cy="45" r="13"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(45 80 45)"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(90 80 45)"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(135 80 45)"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(180 80 45)"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(225 80 45)"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(270 80 45)"/>
+        <path d="M80 45C73 32 73 20 80 12c7 8 7 20 0 33Z" transform="rotate(315 80 45)"/>
+      </g>
+    </svg>
+  </a>
+  <p class="Sm-li _address f-s">©2022–2026<br><span class="f-xs">All rights reserved</span></p>
+  <ul class="Sm-li _sns f-s" aria-label="Social profiles">
+    <li><a href="#footer">IG</a></li>
+    <li><a href="#footer">TW</a></li>
+    <li><a href="#footer">IN</a></li>
+  </ul>
+  <button class="Sm-li _mail ui-btn-mail f-m" type="button" aria-label="Copy email address to clipboard">
+    <span class="o"><span class="t">hello@garden-eight.com</span><span class="t">Copied — talk soon</span></span>
+    <i class="b" aria-hidden="true"></i>
+  </button>
+</footer>
+
+<button class="ui-scroll" type="button" aria-label="Scroll">
+  <svg class="progress" viewBox="0 0 124 124" aria-hidden="true">
+    <circle class="track" cx="62" cy="62" r="60"/>
+    <circle class="path" cx="62" cy="62" r="60" pathLength="100"/>
+  </svg>
+  <span class="arrow" aria-hidden="true">
+    <svg class="bg" viewBox="0 0 100 100"><use href="#i-circle"/></svg>
+    <svg class="ic" viewBox="0 0 100 100"><use href="#i-arrow"/></svg>
+  </span>
+</button>
+
+<div class="ui-cursor" aria-hidden="true">
+  <span class="bg"></span>
+  <span class="icon"><svg viewBox="0 0 100 100"><use href="#i-arrow"/></svg></span>
+</div>
+
+<svg class="sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-start" viewBox="0 0 53.84 53.72">
+    <path d="M26.92 0 33.5 20.22 53.84 26.86 33.5 33.5 26.92 53.72 20.34 33.5 0 26.86 20.34 20.22Z"/>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 100 100">
+    <path d="M50 8 86 44H64v48H36V44H14L50 8Z"/>
+  </symbol>
+  <symbol id="i-circle" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="50"/>
+  </symbol>
+</svg>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.133.0/build/three.min.js"></script>
+<script src="../../js/garden-eight/script.js"></script>
+</body>
+</html>

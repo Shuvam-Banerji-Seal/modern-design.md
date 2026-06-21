@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dogstudio — Multidisciplinary Creative Studio</title>
+  <meta name="description" content="A dark, cinematic creative-studio concept with an interactive WebGL mascot, oversized serif typography and a single red accent.">
+  <link rel="stylesheet" href="../../css/dogstudio/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,700;1,9..144,400&family=Heebo:wght@200;300;400;500;700&display=swap" rel="stylesheet">
+  <noscript><style>.site-loader{display:none}</style></noscript>
+</head>
+<body>
+  <svg class="u-svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-caret-right" viewBox="0 0 6 10">
+      <path d="M0 0l6 5-6 5z" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-cross" viewBox="0 0 12 12">
+      <path d="M1 1l10 10M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="icon-mail" viewBox="0 0 14 10">
+      <rect x=".7" y=".7" width="12.6" height="8.6" rx="1" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <path d="M1 1.2l6 4.8 6-4.8" fill="none" stroke="currentColor" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="icon-chevron-down" viewBox="0 0 10 6">
+      <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+    </symbol>
+  </svg>
+
+  <div class="site-loader" id="siteLoader" role="status" aria-label="Loading experience">
+    <svg class="loader-ring" viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="loader-track" cx="60" cy="60" r="54"/>
+      <circle class="loader-percent" id="loaderRing" cx="60" cy="60" r="54" transform="rotate(-90 60 60)"/>
+    </svg>
+    <span class="loader-count" id="loaderCount">00</span>
+  </div>
+
+  <canvas class="dog-scene is-visible" id="dogScene" aria-hidden="true"></canvas>
+
+  <div class="page-backdrop" aria-hidden="true">
+    <span class="backdrop-glow glow-red"></span>
+    <span class="backdrop-glow glow-violet"></span>
+    <span class="backdrop-grid"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="site-logo" href="#main" aria-label="Dogstudio home">
+      <svg class="logo-mark" viewBox="0 0 40 30" aria-hidden="true">
+        <path d="M3 12L9 3l5 6h9l5-6 6 9v5l-5 10H8l-5-10z" fill="currentColor"/>
+        <circle cx="13.5" cy="14" r="1.7" fill="#0E101A"/>
+        <circle cx="23.5" cy="14" r="1.7" fill="#0E101A"/>
+        <path d="M16.5 20l3.5 3 3.5-3" fill="none" stroke="#0E101A" stroke-width="1.6"/>
+      </svg>
+      <span class="logo-word">Dogstudio<span class="logo-dot">.</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a class="nav-link link--caret" href="#news"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>All our news</span></a>
+      <a class="nav-link link--caret" href="#cases"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>All our cases</span></a>
+    </nav>
+    <button class="site-header-button" id="menuButton" type="button" aria-expanded="false" aria-controls="siteMenu" aria-label="Open menu">
+      <span class="button-bar button-bar--1"></span>
+      <span class="button-bar button-bar--2"></span>
+      <span class="button-bar button-bar--3"></span>
+    </button>
+  </header>
+
+  <main id="main" class="router-view" data-router-view="home">
+    <h1 class="u-visually-hidden">Dogstudio — multidisciplinary creative studio</h1>
+
+    <section class="home-hero" id="top">
+      <div class="home-background" aria-hidden="true"><div class="bg-inner" data-parallax="-0.08" data-mouse></div></div>
+      <div class="center home-hero-center">
+        <p class="eyebrow js-in-view" style="--d:0ms">Independent creative studio</p>
+        <div class="line line--1" aria-hidden="true"><span class="line-anim" style="--i:0"></span></div>
+        <p class="home-hero-title fx-parent js-in-view" data-split style="--d:80ms">We Craft Bold Stories</p>
+        <div class="line line--2 line--revert" aria-hidden="true"><span class="line-anim" style="--i:1"></span></div>
+        <p class="hero-actions js-in-view" style="--d:160ms">
+          <a class="showreel-link link--under js-show-showreel" href="#showreel">Watch our showreel</a>
+        </p>
+        <div class="hero-side js-in-view" style="--d:240ms">
+          <p class="hero-lead">An independent crew of designers and engineers shaping playful, cinematic experiences for every screen.</p>
+          <p class="hero-body">Identity, interaction and technology under one roof — from the first sketch to the final deploy.</p>
+          <ul class="hero-social" aria-label="Social profiles">
+            <li><a href="#" rel="noopener">Facebook</a></li>
+            <li><a href="#" rel="noopener">Instagram</a></li>
+            <li><a href="#" rel="noopener">Dribbble</a></li>
+            <li><a href="#" rel="noopener">Twitter</a></li>
+            <li><a href="#" rel="noopener">Medium</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-cases js-cases-section" id="cases" style="--case-accent:#D79A21">
+      <div class="center cases-head">
+        <p class="eyebrow eyebrow--cases">Featured projects</p>
+        <div class="line" aria-hidden="true"><span class="line-anim" style="--i:2"></span></div>
+      </div>
+      <div class="center cases-layout">
+        <ul class="home-cases-list">
+          <li class="js-in-view" style="--d:0ms"><a class="cases-link" href="#case-neon-fields" data-index="0"><span class="case-year">2019 — Festival</span><span class="case-name">Neon Fields</span></a></li>
+          <li class="js-in-view" style="--d:60ms"><a class="cases-link" href="#case-harbor-lights" data-index="1"><span class="case-year">2018 — Installation</span><span class="case-name">Harbor Lights</span></a></li>
+          <li class="js-in-view" style="--d:120ms"><a class="cases-link" href="#case-wonder-lab" data-index="2"><span class="case-year">2019 — Exhibition</span><span class="case-name">Wonder Lab</span></a></li>
+          <li class="js-in-view" style="--d:180ms"><a class="cases-link" href="#case-pocket-cinema" data-index="3"><span class="case-year">2020 — Product</span><span class="case-name">Pocket Cinema</span></a></li>
+          <li class="js-in-view" style="--d:240ms"><a class="cases-link" href="#case-rose-circuit" data-index="4"><span class="case-year">2018 — Campaign</span><span class="case-name">Rose Circuit</span></a></li>
+          <li class="js-in-view" style="--d:300ms"><a class="cases-link" href="#case-evergreen-trail" data-index="5"><span class="case-year">2021 — Wayfinding</span><span class="case-name">Evergreen Trail</span></a></li>
+          <li class="js-in-view" style="--d:360ms"><a class="cases-link" href="#case-violet-stage" data-index="6"><span class="case-year">2021 — Performance</span><span class="case-name">Violet Stage</span></a></li>
+        </ul>
+        <div class="home-cases-stage" id="casesStage">
+          <article class="case-scene is-active" data-scene="0" style="--scene:#D79A21">
+            <p class="scene-tag">Festival — 2019</p>
+            <h3 class="scene-name">Neon Fields</h3>
+            <p class="scene-body">A reactive identity system and stage visuals built for a late-night music gathering.</p>
+            <a class="link--caret scene-link" href="#case-neon-fields"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+          <article class="case-scene" data-scene="1" style="--scene:#5FC4AA">
+            <p class="scene-tag">Installation — 2018</p>
+            <h3 class="scene-name">Harbor Lights</h3>
+            <p class="scene-body">Waterfront projection mapping that turned a quay into an instrument after dusk.</p>
+            <a class="link--caret scene-link" href="#case-harbor-lights"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+          <article class="case-scene" data-scene="2" style="--scene:#58A5C4">
+            <p class="scene-tag">Exhibition — 2019</p>
+            <h3 class="scene-name">Wonder Lab</h3>
+            <p class="scene-body">Hands-on science exhibits rebuilt as playable machines for curious visitors.</p>
+            <a class="link--caret scene-link" href="#case-wonder-lab"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+          <article class="case-scene" data-scene="3" style="--scene:#FF2EBF">
+            <p class="scene-tag">Product — 2020</p>
+            <h3 class="scene-name">Pocket Cinema</h3>
+            <p class="scene-body">A phone-first short-film festival packaged for viewing on the smallest screen.</p>
+            <a class="link--caret scene-link" href="#case-pocket-cinema"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+          <article class="case-scene" data-scene="4" style="--scene:#FF66A0">
+            <p class="scene-tag">Campaign — 2018</p>
+            <h3 class="scene-name">Rose Circuit</h3>
+            <p class="scene-body">A fashion launch told through generative petals blooming across every touchpoint.</p>
+            <a class="link--caret scene-link" href="#case-rose-circuit"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+          <article class="case-scene" data-scene="5" style="--scene:#5BB27A">
+            <p class="scene-tag">Wayfinding — 2021</p>
+            <h3 class="scene-name">Evergreen Trail</h3>
+            <p class="scene-body">Printed and projected signage guiding hikers through a protected forest park.</p>
+            <a class="link--caret scene-link" href="#case-evergreen-trail"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+          <article class="case-scene" data-scene="6" style="--scene:#8558FF">
+            <p class="scene-tag">Performance — 2021</p>
+            <h3 class="scene-name">Violet Stage</h3>
+            <p class="scene-body">Live visuals synchronised to an orchestra for a grand hall reopening night.</p>
+            <a class="link--caret scene-link" href="#case-violet-stage"><svg class="caret" aria-hidden="true"><use href="#icon-caret-right"/></svg><span>View the case</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-about" id="studio">
+      <div class="about-backdrop" aria-hidden="true"><div class="bg-inner" data-parallax="-0.05"></div></div>
+      <div class="center about-inner">
+        <p class="eyebrow eyebrow--about js-in-view" style="--d:0ms">Our studio</p>
+        <p class="about-title fx-parent js-in-view" data-split style="--d:80ms">A small pack obsessed with craft, motion and the strange corners of the browser.</p>
+        <div class="about-cols js-in-view" style="--d:160ms">
+          <p>The studio was founded around one stubborn idea — that the web deserves the same care as film or print. Every project starts with a story and ends with a shippable build.</p>
+          <p>Today the pack spans two continents and half a dozen disciplines. Designers prototype in code, developers argue about kerning, and nobody ships anything the whole pack is not proud of.</p>
+        </div>
+        <p class="about-cta js-in-view" style="--d:240ms"><a class="home-about-link link--under" href="#values">Discover our values</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="center footer-top">
+      <div class="footer-city"><p class="city-name">Chicago<span class="dot">.</span></p></div>
+      <div class="footer-city"><p class="city-name">Amsterdam<span class="dot">.</span></p></div>
+      <div class="footer-city"><p class="city-name">Paris<span class="dot">.</span></p></div>
+      <div class="footer-social">
+        <span class="baseline-word">we make good pixels</span>
+        <ul class="pill-list" aria-label="Social networks">
+          <li><a href="#">Fb</a></li>
+          <li><a href="#">Ins</a></li>
+          <li><a href="#">Dri</a></li>
+          <li><a href="#">Tw</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="center footer-bottom">
+      <a class="mail-link" href="mailto:hello@pack.studio"><svg class="mail-icon" aria-hidden="true"><use href="#icon-mail"/></svg><span>New collaborations — hello@pack.studio</span></a>
+      <a class="privacy-link" href="#privacy">Privacy</a>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button class="lang-chip is-active" type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button class="lang-chip" type="button" data-lang="es" aria-pressed="false">ES<svg class="chev" aria-hidden="true"><use href="#icon-chevron-down"/></svg></button>
+      </div>
+    </div>
+  </footer>
+
+  <aside class="site-cookie" id="siteCookie" role="region" aria-label="Cookie preferences">
+    <p class="cookie-text">This concept stores a single preference flag in your browser so it can remember the choice you make here. Nothing else is collected or shared.</p>
+    <div class="cookie-actions">
+      <button class="cookie-btn" type="button" data-consent="accept">Accept</button>
+      <button class="cookie-btn" type="button" data-consent="deny">Deny</button>
+    </div>
+  </aside>
+
+  <button class="site-volume" id="volumeButton" type="button" aria-pressed="false" aria-label="Toggle ambient sound">
+    <span class="pulsing-ui" aria-hidden="true"></span>
+    <svg class="volume-svg" viewBox="0 0 24 24" aria-hidden="true">
+      <path class="vol-body" d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>
+      <path class="vol-wave" d="M16.5 8.2c1.9 1.9 1.9 5.7 0 7.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <path class="vol-slash" d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <nav class="site-menu" id="siteMenu" aria-hidden="true" aria-label="Full screen menu">
+    <div class="menu-center center">
+      <ul class="menu-list">
+        <li style="--i:0"><a class="menu-link" href="#studio">Studio</a></li>
+        <li style="--i:1"><a class="menu-link" href="#cases">Cases</a></li>
+        <li style="--i:2"><a class="menu-link" href="#careers">Careers</a></li>
+        <li style="--i:3"><a class="menu-link" href="#values">Values</a></li>
+        <li style="--i:4"><a class="menu-link" href="#contact">Contact</a></li>
+      </ul>
+      <div class="menu-side">
+        <a class="menu-showreel link--under js-show-showreel" href="#showreel">Watch our showreel</a>
+        <ul class="menu-pills" aria-label="Social networks">
+          <li><a href="#">Fb</a></li>
+          <li><a href="#">Ins</a></li>
+          <li><a href="#">Dri</a></li>
+          <li><a href="#">Tw</a></li>
+          <li><a href="#">Newsletter</a></li>
+        </ul>
+        <span class="baseline-word baseline-word--menu">we make good pixels</span>
+      </div>
+    </div>
+  </nav>
+
+  <div class="showreel-modal" id="showreelModal" role="dialog" aria-modal="true" aria-label="Showreel player" hidden>
+    <div class="showreel-backdrop" data-close-showreel></div>
+    <div class="showreel-wrapper">
+      <button class="showreel-close" type="button" data-close-showreel aria-label="Close showreel">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><use href="#icon-cross"/></svg>
+      </button>
+      <div class="player" id="mockPlayer">
+        <div class="player-stage">
+          <div class="player-glow" aria-hidden="true"></div>
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <button class="player-toggle" id="playerToggle" type="button" aria-label="Play showreel">
+            <svg class="icon-play" viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0l12 7L0 14z" fill="currentColor"/></svg>
+            <svg class="icon-pause" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0h3v14H1zM8 0h3v14H8z" fill="currentColor"/></svg>
+          </button>
+          <span class="player-rec">Studio reel — festival cut</span>
+        </div>
+        <div class="player-bar" aria-hidden="true"><span class="player-progress" id="playerProgress"></span></div>
+        <div class="player-meta"><span id="playerTime">0:00 / 1:35</span><span>HD · loop</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="../../js/dogstudio/script.js"></script>
+</body>
+</html>

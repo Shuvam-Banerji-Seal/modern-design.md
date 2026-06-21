@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design study recreation of the Monks agency marketing homepage — editorial layout, paired-tone palette, word-reveal motion and circular media masks. Not affiliated with Monks.">
+  <meta name="theme-color" content="#2D2D2D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232D2D2D'/%3E%3Ccircle cx='50' cy='50' r='24' fill='%23EAE8E4'/%3E%3C/svg%3E">
+  <title>Monks — Design Study Rebuild</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Archivo (Helvetica Now stand-in, variable width+weight) · Caveat (handwritten) · Fraunces italic (editorial serif accent) -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Caveat:wght@400..700&family=Fraunces:ital,opsz,wght@1,9..144,300..700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/media-monks/style.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== n1-navigation ============================== -->
+  <header class="site-nav grid-gutter" data-component="n1-navigation" aria-label="Primary navigation">
+    <a class="brand" href="#top" aria-label="Monks sample rebuild — back to top">
+      <span class="wordmark font-display">monks<i class="brand-dot" aria-hidden="true">.</i></span>
+    </a>
+
+    <nav class="nav-links" id="primary-menu" aria-label="Primary">
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#craft">Craft</a>
+      <a class="nav-link" href="#thinking">Thinking</a>
+      <a class="nav-link" href="#connect">Connect</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-solid nav-cta" href="#newsletter">Subscribe</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu">
+        <span class="nav-toggle-lines" aria-hidden="true"><i></i><i></i></span>
+        <span class="visually-hidden">Toggle menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== hero / cf-a1-heading ============================== -->
+    <section class="hero grid-gutter" data-component="cf-a1-heading" aria-labelledby="hero-title">
+      <p class="hero-kicker fs-label rise">A design study of an agency homepage</p>
+
+      <h1 class="hero-title fs-display-l font-display" id="hero-title" data-split="words">Make your mark before the moment passes</h1>
+
+      <!-- monk-logo: outlined M mark that traces in, then fills -->
+      <div class="monk-logo-stage" aria-hidden="true">
+        <svg class="monk-logo" viewBox="0 0 120 100" focusable="false">
+          <path class="monk-path" pathLength="100"
+            d="M12 92 V14 L60 64 L108 14 V92"
+            fill="none" stroke="currentColor" stroke-width="10"
+            stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>
+      </div>
+
+      <p class="tagline-copy font-hand rise">we pair craft with code so brands keep moving.</p>
+
+      <figure class="hero-media" aria-label="Abstract looping line animation standing in for the hero video poster">
+        <canvas id="hero-canvas"></canvas>
+        <figcaption class="visually-hidden">Slow abstract ribbons drawn on canvas, echoing the muted autoplay loop of the original site.</figcaption>
+      </figure>
+
+      <a class="scroll-hint" href="#work" aria-label="Scroll to featured work">
+        <span class="scroll-hint-label fs-label">Scroll</span>
+        <svg viewBox="0 0 70 70" aria-hidden="true" class="icon icon-70">
+          <path d="M35 18 v30 M22 38 l13 13 l13 -13" fill="none" stroke="currentColor" stroke-width="4"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ============================== o17-header-content + c21 featured work ============================== -->
+    <section class="section section-work grid-gutter" id="work" aria-labelledby="work-title">
+      <div class="o17-header-content">
+        <p class="component-label fs-body-l rise">Featured work</p>
+        <h2 class="component-title fs-display-m font-display" id="work-title" data-split="words">Proof over promises</h2>
+        <p class="subtext font-serif rise" data-allow-outlines>A short selection of collaborations, each one built at the pace the brief demanded.</p>
+      </div>
+
+      <!-- o13-tag-list / m19-tag filter chips -->
+      <div class="tag-list-wrap" data-component="o13-tag-list">
+        <div class="tag-list" role="group" aria-label="Filter work by discipline">
+          <button class="m19-tag is-selected" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="m19-tag" type="button" data-filter="ai" aria-pressed="false">AI</button>
+          <button class="m19-tag" type="button" data-filter="brand" aria-pressed="false">Brand</button>
+          <button class="m19-tag" type="button" data-filter="commerce" aria-pressed="false">Commerce</button>
+          <button class="m19-tag" type="button" data-filter="data" aria-pressed="false">Data</button>
+          <button class="m19-tag" type="button" data-filter="media" aria-pressed="false">Media</button>
+        </div>
+        <p class="tag-count fs-label" aria-live="polite"><span id="tag-count-value">6</span> projects</p>
+      </div>
+
+      <div class="work-grid grid-12" id="work-grid">
+
+        <article class="work-tile span-7" data-tags="ai data">
+          <a class="tile-link" href="#deep-dive" data-deep-dive
+             data-tile-title="Flavour, remixed in real time"
+             data-tile-tag="AI · Data"
+             data-tile-desc="A condiment giant let shoppers steer live generative ads, turning a pantry staple into a personal recommendation engine.">
+            <div class="poster art-a" aria-hidden="true"><span class="poster-index">01</span></div>
+            <div class="tile-meta">
+              <p class="fs-label">Artificial intelligence</p>
+              <h3 class="tile-title" data-split="words">Flavour, remixed in real time</h3>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-tile span-5" data-tags="media brand">
+          <a class="tile-link" href="#deep-dive" data-deep-dive
+             data-tile-title="Stories tuned for tiny speakers"
+             data-tile-tag="Media · Brand"
+             data-tile-desc="A streaming service re-cut its catalogue for voice-first devices, growing young audiences without a single extra screen.">
+            <div class="poster art-b" aria-hidden="true"><span class="poster-index">02</span></div>
+            <div class="tile-meta">
+              <p class="fs-label">Media &amp; entertainment</p>
+              <h3 class="tile-title" data-split="words">Stories tuned for tiny speakers</h3>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-tile span-5" data-tags="data">
+          <a class="tile-link" href="#deep-dive" data-deep-dive
+             data-tile-title="A helix made of numbers"
+             data-tile-tag="Data"
+             data-tile-desc="A biotech launch visualised genomic data as a living particle sculpture, making an invisible science feel touchable.">
+            <div class="poster art-c" aria-hidden="true"><span class="poster-index">03</span></div>
+            <div class="tile-meta">
+              <p class="fs-label">Data &amp; insight</p>
+              <h3 class="tile-title" data-split="words">A helix made of numbers</h3>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-tile span-7" data-tags="commerce ai">
+          <a class="tile-link" href="#deep-dive" data-deep-dive
+             data-tile-title="Checkout that thinks ahead"
+             data-tile-tag="Commerce · AI"
+             data-tile-desc="Predictive baskets and one-tap replenishment lifted repeat purchases for a global retailer within a single quarter.">
+            <div class="poster art-d" aria-hidden="true"><span class="poster-index">04</span></div>
+            <div class="tile-meta">
+              <p class="fs-label">Commerce</p>
+              <h3 class="tile-title" data-split="words">Checkout that thinks ahead</h3>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-tile span-6" data-tags="brand media">
+          <a class="tile-link" href="#deep-dive" data-deep-dive
+             data-tile-title="Orchestrating a hundred markets"
+             data-tile-tag="Brand · Media"
+             data-tile-desc="One content engine, localised for ninety markets, replaced a patchwork of agencies and cut production cycles in half.">
+            <div class="poster art-e" aria-hidden="true"><span class="poster-index">05</span></div>
+            <div class="tile-meta">
+              <p class="fs-label">Marketing orchestration</p>
+              <h3 class="tile-title" data-split="words">Orchestrating a hundred markets</h3>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+        <article class="work-tile span-6" data-tags="ai brand">
+          <a class="tile-link" href="#deep-dive" data-deep-dive
+             data-tile-title="An assistant with taste"
+             data-tile-tag="AI · Brand"
+             data-tile-desc="A luxury house trained a styling companion on its archive, letting fans co-create looks the atelier can actually make.">
+            <div class="poster art-f" aria-hidden="true"><span class="poster-index">06</span></div>
+            <div class="tile-meta">
+              <p class="fs-label">Brand experience</p>
+              <h3 class="tile-title" data-split="words">An assistant with taste</h3>
+              <span class="tile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+              </span>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============================== c11c-monk-quote (dark band) ============================== -->
+    <section class="section section-quote theme-dark grid-gutter" id="craft" data-component="c11c-monk-quote" aria-labelledby="quote-title">
+      <div class="o17-header-content">
+        <p class="component-label fs-body-l rise">The monk of the week</p>
+        <h2 class="component-title fs-display-m font-display" id="quote-title" data-split="words">People behind the pixels</h2>
+      </div>
+
+      <div class="quote-layout grid-12">
+        <div class="quote-media-col span-6">
+          <div class="o22-monk-quote-video" data-component="o22-monk-quote-video">
+            <button class="video-mask" type="button" aria-expanded="false" aria-label="Expand the interview loop">
+              <canvas id="orb-canvas"></canvas>
+            </button>
+
+            <!-- m23-progress-button -->
+            <button class="progress-button" type="button" data-component="m23-progress-button"
+                    aria-label="Pause the background loop" aria-pressed="true">
+              <svg class="progress" viewBox="0 0 100 100" aria-hidden="true">
+                <circle class="total" cx="50" cy="50" r="45"/>
+                <circle class="time" cx="50" cy="50" r="45" pathLength="100"/>
+              </svg>
+              <svg class="pb-icon pb-pause" viewBox="0 0 70 70" aria-hidden="true">
+                <path d="M27 20 v30 M43 20 v30" fill="none" stroke="currentColor" stroke-width="5"/>
+              </svg>
+              <svg class="pb-icon pb-play" viewBox="0 0 70 70" aria-hidden="true">
+                <path d="M27 19 l24 16 l-24 16 Z" fill="currentColor"/>
+              </svg>
+            </button>
+          </div>
+          <p class="timecode fs-label" aria-hidden="true"><span id="tc-current">00:00</span> / <span id="tc-total">00:24</span></p>
+        </div>
+
+        <blockquote class="quote-copy span-6">
+          <p class="fs-display-s rise" data-allow-outlines>&ldquo;Craft earns the first glance. Systems earn the second.&rdquo;</p>
+          <footer class="quote-attribution rise">
+            <p class="quote-name">Mara Iversen</p>
+            <p class="quote-role fs-label text-muted">Executive creative director, sample persona</p>
+          </footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- ============================== c13-bundle ============================== -->
+    <section class="section section-bundle grid-gutter" data-component="c13-bundle" aria-labelledby="bundle-title">
+      <div class="o17-header-content">
+        <p class="component-label fs-body-l rise">What we do</p>
+        <h2 class="component-title fs-display-m font-display" id="bundle-title" data-split="words">Three crafts, one team</h2>
+      </div>
+
+      <div class="bundle-grid">
+        <article class="bundle-item c38-text-and-visual rise">
+          <div class="bundle-visual bv-a" aria-hidden="true"></div>
+          <p class="fs-label text-muted">Strategy</p>
+          <h3 class="bundle-heading fs-display-s">Positioning that survives contact with reality</h3>
+          <p class="bundle-copy">Research, workshops and sharp editing turn fuzzy ambition into a story every team can retell.</p>
+        </article>
+
+        <article class="bundle-item c38-text-and-visual rise">
+          <div class="bundle-visual bv-b" aria-hidden="true"></div>
+          <p class="fs-label text-muted">Design</p>
+          <h3 class="bundle-heading fs-display-s">Identities built as systems, not snapshots</h3>
+          <p class="bundle-copy">Type scales, motion rules and component libraries ship together, so the brand stays coherent at speed.</p>
+        </article>
+
+        <article class="bundle-item c38-text-and-visual rise">
+          <div class="bundle-visual bv-c" aria-hidden="true"></div>
+          <p class="fs-label text-muted">Engineering</p>
+          <h3 class="bundle-heading fs-display-s">Performance treated as a design feature</h3>
+          <p class="bundle-copy">Budgets for milliseconds and kilobytes are set beside the moodboards, then defended in code review.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== c26-featured-thoughts ============================== -->
+    <section class="section section-thoughts grid-gutter" id="thinking" data-component="c26-featured-thoughts" aria-labelledby="thoughts-title">
+      <div class="o17-header-content">
+        <p class="component-label fs-body-l rise">Featured thoughts</p>
+        <h2 class="component-title fs-display-m font-display" id="thoughts-title" data-split="words">Notes from the studio floor</h2>
+        <div class="cta-wrapper">
+          <a class="btn btn-ghost" href="#thinking">Continue reading
+            <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="thoughts-grid">
+        <article class="thought-card rise">
+          <a class="thought-link" href="#thinking">
+            <div class="thought-art ta-a" aria-hidden="true"></div>
+            <p class="fs-label text-muted">Artificial intelligence</p>
+            <h3 class="thought-title">Why prompts deserve style guides too</h3>
+            <span class="read-more fs-label">Read more
+              <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            </span>
+          </a>
+        </article>
+
+        <article class="thought-card rise">
+          <a class="thought-link" href="#thinking">
+            <div class="thought-art ta-b" aria-hidden="true"></div>
+            <p class="fs-label text-muted">Craft</p>
+            <h3 class="thought-title">The quiet power of a ten-word headline</h3>
+            <span class="read-more fs-label">Read more
+              <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            </span>
+          </a>
+        </article>
+
+        <article class="thought-card rise">
+          <a class="thought-link" href="#thinking">
+            <div class="thought-art ta-c" aria-hidden="true"></div>
+            <p class="fs-label text-muted">Data</p>
+            <h3 class="thought-title">Dashboards people actually open twice</h3>
+            <span class="read-more fs-label">Read more
+              <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+            </span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============================== c16-monk-contact (dark CTA band) ============================== -->
+    <section class="section section-connect theme-dark grid-gutter" id="connect" data-component="c16-monk-contact" aria-labelledby="connect-title">
+      <div class="connect-inner">
+        <h2 class="fs-display-m font-display" id="connect-title" data-split="words">Have a brief that won't sit still?</h2>
+        <div class="cta-wrapper">
+          <a class="btn btn-light" href="#newsletter">Get in touch
+            <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+          </a>
+          <a class="btn btn-outline-light" href="#work">Explore work
+            <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== c29-newsletter-signup ============================== -->
+    <section class="section section-newsletter grid-gutter" id="newsletter" data-component="c29-newsletter-signup" aria-labelledby="news-title">
+      <div class="newsletter-layout grid-12">
+
+        <div class="newsletter-form-col span-7">
+          <p class="component-label fs-body-l rise">Newsletter</p>
+          <h2 class="component-title fs-display-m font-display" id="news-title" data-split="words">Stay in the loop</h2>
+
+          <form class="multi-step-form" id="newsletter-form" novalidate>
+            <!-- cl-o0-multi-step-form-step-indicator -->
+            <ol class="step-indicator" data-component="cl-o0-multi-step-form" aria-label="Form progress">
+              <li class="step-dot is-active" data-step-dot="1"><span class="visually-hidden">Step 1 of 2</span></li>
+              <li class="step-dot" data-step-dot="2"><span class="visually-hidden">Step 2 of 2</span></li>
+            </ol>
+
+            <div class="step-panel" data-step-panel="1">
+              <!-- cl-m2-input-field -->
+              <label class="input-field" data-component="cl-m2-input-field">
+                <span class="input-label" data-label>Your email address</span>
+                <span class="input-field-wrapper">
+                  <input class="input-native" type="email" name="email" id="news-email"
+                         autocomplete="email" placeholder=" " required>
+                </span>
+              </label>
+              <p class="validation-hint" data-component="a3-validation-hint" role="alert" hidden></p>
+
+              <div class="cta-wrapper">
+                <button class="btn btn-solid" type="button" data-step-next>Continue
+                  <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-panel" data-step-panel="2" hidden>
+              <fieldset class="interest-set">
+                <legend class="fs-label text-muted">Pick up to three interests</legend>
+                <div class="tag-list" role="group" aria-label="Interests">
+                  <button class="m19-tag" type="button" data-interest aria-pressed="false">AI</button>
+                  <button class="m19-tag" type="button" data-interest aria-pressed="false">Design</button>
+                  <button class="m19-tag" type="button" data-interest aria-pressed="false">Commerce</button>
+                  <button class="m19-tag" type="button" data-interest aria-pressed="false">Data</button>
+                  <button class="m19-tag" type="button" data-interest aria-pressed="false">Media</button>
+                </div>
+              </fieldset>
+              <p class="validation-hint" data-hint-interest role="alert" hidden></p>
+
+              <div class="cta-wrapper form-row">
+                <button class="btn btn-ghost" type="button" data-step-back>Back</button>
+                <button class="btn btn-solid" type="submit">Subscribe
+                  <svg viewBox="0 0 70 70" class="icon icon-btn" aria-hidden="true"><path d="M16 35 h34 M36 21 l14 14 l-14 14" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <p class="form-status" role="status" aria-live="polite" hidden></p>
+          </form>
+        </div>
+
+        <div class="newsletter-figure-col span-5" aria-hidden="true">
+          <canvas id="news-canvas" class="newsletter-figure"></canvas>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== c20-deep-dive modal ============================== -->
+  <div class="deep-dive" id="deep-dive" data-component="c20-deep-dive" role="dialog" aria-modal="true" aria-labelledby="dd-title" hidden>
+    <div class="mask" data-dd-close></div>
+    <div class="content">
+      <div class="content-inner">
+        <p class="fs-label text-muted" id="dd-tag">Case study</p>
+        <h3 class="fs-display-s font-display" id="dd-title">Title</h3>
+        <p class="dd-desc" id="dd-desc">Description</p>
+        <div class="dd-visual" aria-hidden="true"></div>
+        <p class="fs-label text-muted dd-note">Sample copy written for this study — the real case lives on the original site.</p>
+      </div>
+      <button class="dd-close" type="button" data-dd-close aria-label="Close case study">
+        <svg viewBox="0 0 70 70" class="icon icon-70" aria-hidden="true"><path d="M22 22 L48 48 M48 22 L22 48" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ============================== n2-footer ============================== -->
+  <footer class="site-footer theme-dark grid-gutter" data-component="n2-footer">
+    <div class="footer-grid grid-12">
+      <div class="footer-brand span-4">
+        <span class="wordmark font-display">monks<i class="brand-dot" aria-hidden="true">.</i></span>
+        <p class="footer-note fs-label">Study recreation of an agency homepage.<br>Not affiliated with Monks or S4 Capital.</p>
+      </div>
+
+      <nav class="navigation-links span-5" aria-label="Footer navigation" data-ref="main-links-nav">
+        <ul class="footer-links">
+          <li><a class="footer-link" href="#work">Work<em class="link-dot" aria-hidden="true"></em></a></li>
+          <li><a class="footer-link" href="#craft">Craft<em class="link-dot" aria-hidden="true"></em></a></li>
+          <li><a class="footer-link" href="#thinking">Thinking<em class="link-dot" aria-hidden="true"></em></a></li>
+          <li><a class="footer-link" href="#connect">Connect<em class="link-dot" aria-hidden="true"></em></a></li>
+          <li><a class="footer-link" href="#top">Privacy notice<em class="link-dot" aria-hidden="true"></em></a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-social span-3">
+        <a class="social-btn cf-m1-button" href="#top" aria-label="Our Instagram page." data-hover-behaviour="move-icon">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 70 70" class="icon icon-70"><rect x="16" y="16" width="38" height="38" rx="10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="35" cy="35" r="9" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="47" cy="23" r="3" fill="currentColor"/></svg>
+          </span>
+          <span class="social-label fs-label">Instagram</span>
+        </a>
+        <a class="social-btn cf-m1-button" href="#top" aria-label="Our LinkedIn page." data-hover-behaviour="move-icon">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 70 70" class="icon icon-70"><rect x="17" y="28" width="8" height="25" fill="currentColor"/><circle cx="21" cy="19" r="5" fill="currentColor"/><path d="M33 28 v25 M33 39 c0 -7 5 -11 11 -11 s9 4 9 12 v13" fill="none" stroke="currentColor" stroke-width="5"/></svg>
+          </span>
+          <span class="social-label fs-label">LinkedIn</span>
+        </a>
+        <a class="social-btn cf-m1-button" href="#top" aria-label="Our X page." data-hover-behaviour="move-icon">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M18 18 L52 52 M52 18 L18 52" fill="none" stroke="currentColor" stroke-width="6"/></svg>
+          </span>
+          <span class="social-label fs-label">X</span>
+        </a>
+        <a class="social-btn cf-m1-button" href="#top" aria-label="Our TikTok page." data-hover-behaviour="move-icon">
+          <span class="icon-wrap" aria-hidden="true">
+            <svg viewBox="0 0 70 70" class="icon icon-70"><path d="M40 15 v27 a10 10 0 1 1 -9 -10 M40 20 c2 6 8 9 14 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+          </span>
+          <span class="social-label fs-label">TikTok</span>
+        </a>
+      </div>
+    </div>
+
+    <p class="copyright-copy fs-label">&copy; <span id="year">2026</span> — built as a design study from public observation.</p>
+  </footer>
+
+  <script src="../../js/media-monks/script.js"></script>
+</body>
+</html>

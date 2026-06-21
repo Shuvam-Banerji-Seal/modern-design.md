@@ -1,0 +1,11 @@
+{
+  "name": "modern-design-md-showcase",
+  "version": "1.0.0",
+  "description": "Test suite for 36 per-site sample implementations",
+  "scripts": {
+    "test": "node tests/run-tests.js",
+    "test:verbose": "node tests/run-tests.js --verbose",
+    "test:single": "node tests/run-tests.js --slug"
+  },
+  "license": "MIT"
+}

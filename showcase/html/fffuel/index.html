@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Recreation of fffuel.co — a playful single-page collection of free in-browser SVG generators and color utilities for gradients, patterns, textures, shapes and backgrounds.">
+  <title>fffuel — free SVG generators &amp; color tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/fffuel/style.css">
+</head>
+<body>
+
+  <a class="topbar" href="#main">
+    <span class="topbar__emoji" aria-hidden="true">🔥</span>
+    <span>A weekly show about building things for the web</span>
+  </a>
+
+  <header class="main-header">
+    <div class="main-header__inner">
+      <div class="main-header__scale">
+        <input type="checkbox" id="themeSwitch" class="theme-switch__input" checked>
+        <label for="themeSwitch" class="theme-switch__label" aria-label="Color theme switcher"></label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="section title wrap" aria-labelledby="page-title">
+      <div class="title__card">
+        <h1 id="page-title">fffuel is a pile of color helpers and free&nbsp;SVG&nbsp;generators for gradients, patterns, textures, shapes &amp; backgrounds.</h1>
+        <p class="title__note">Everything below runs right in your browser — nothing to install, nothing to sign up for.</p>
+      </div>
+    </section>
+
+    <svg class="separator" width="300" viewBox="0 0 687 155" fill="none" aria-hidden="true" focusable="false">
+      <path class="separator__wave separator__wave--1" d="M0 58C114 23 228 93 343 58C457 23 571 93 687 58"/>
+      <path class="separator__wave separator__wave--2" d="M0 78C114 43 228 113 343 78C457 43 571 113 687 78"/>
+      <path class="separator__wave separator__wave--3" d="M0 98C114 63 228 133 343 98C457 63 571 133 687 98"/>
+      <path class="separator__wave separator__wave--4" d="M0 118C114 83 228 153 343 118C457 83 571 153 687 118"/>
+    </svg>
+
+    <div class="columns wrap reveal">
+      <p>🚀 On this page you'll find a grab-bag of small SVG makers for cool backgrounds, patterns and shapes to drop straight into your own designs.</p>
+      <p>🤹‍♂️ Every generator can be tweaked live, so whatever you export ends up being yours — not a stock graphic everyone has already seen.</p>
+      <p>✨ SVG stands for Scalable Vector Graphics: XML-drawn artwork that stays crisp at any zoom and usually weighs far less than a photo would.</p>
+      <p>🔧 Need raster copies? Pair these tools with any SVG-to-PNG converter and you are covered for every export format.</p>
+      <p>🖼️ Generated pieces work nicely as CSS backgrounds — inline them as data URIs or reference the files directly from your stylesheet.</p>
+      <p>🎨 A few color converters round out the set, handy whenever you need to move between HEX, RGB and HSL notations.</p>
+    </div>
+
+    <section class="toolbar wrap reveal" aria-label="Tool search and filters">
+      <div class="toolbar__search">
+        <label class="visually-hidden" for="toolSearch">Search tools</label>
+        <input type="search" id="toolSearch" placeholder="Search tools… press / to focus" autocomplete="off">
+      </div>
+      <div class="toolbar__filters" role="group" aria-label="Filter by category">
+        <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+        <button type="button" class="filter-pill" data-filter="shapes">Shapes</button>
+        <button type="button" class="filter-pill" data-filter="gradients">Gradients</button>
+        <button type="button" class="filter-pill" data-filter="patterns">Patterns</button>
+        <button type="button" class="filter-pill" data-filter="colors">Colors</button>
+        <button type="button" class="filter-pill" data-filter="textures">Textures</button>
+      </div>
+      <p class="toolbar__count" id="toolCount" role="status"></p>
+    </section>
+
+    <section class="more-tools wrap" aria-label="Generator tool index">
+      <div class="grid" id="toolGrid"></div>
+      <p class="grid-empty" id="gridEmpty" hidden>No tools match — try another word or clear the filters.</p>
+      <noscript>
+        <p class="grid-empty">Enable JavaScript to browse the full generator index.</p>
+      </noscript>
+    </section>
+
+    <section class="playground wrap reveal" aria-labelledby="pg-title">
+      <header class="playground__head">
+        <h2 id="pg-title">bbblob — try a generator right now</h2>
+        <p>A tiny taste of how the real tools feel: every control re-draws the artwork instantly, and the SVG source is yours to copy.</p>
+      </header>
+      <div class="playground__body">
+        <div class="playground__preview">
+          <svg id="blobCanvas" viewBox="0 0 400 400" role="img" aria-label="Randomly generated blob shape"></svg>
+        </div>
+        <div class="playground__controls">
+          <div class="control">
+            <label for="ctlPoints">Points <output id="outPoints">6</output></label>
+            <input type="range" id="ctlPoints" min="3" max="12" value="6">
+          </div>
+          <div class="control">
+            <label for="ctlWobble">Wobble <output id="outWobble">35%</output></label>
+            <input type="range" id="ctlWobble" min="5" max="80" value="35">
+          </div>
+          <div class="control">
+            <label for="ctlBlur">Softness <output id="outBlur">0</output></label>
+            <input type="range" id="ctlBlur" min="0" max="30" value="0">
+          </div>
+          <div class="control control--pair">
+            <div class="control__half">
+              <label for="ctlColorA">Color A</label>
+              <input type="color" id="ctlColorA" value="#7646B9">
+            </div>
+            <div class="control__half">
+              <label for="ctlColorB">Color B</label>
+              <input type="color" id="ctlColorB" value="#46B9AF">
+            </div>
+          </div>
+          <div class="control control--buttons">
+            <button type="button" class="pill" id="btnGenerate">Generate ✦</button>
+            <button type="button" class="pill pill--ghost" id="btnSurprise">Surprise me 🎲</button>
+            <button type="button" class="pill pill--ghost" id="btnCopy">Copy SVG</button>
+          </div>
+          <details class="control control--code">
+            <summary>View SVG source</summary>
+            <textarea id="codeOut" readonly rows="6" spellcheck="false"></textarea>
+          </details>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="footer-copy">©<span id="footerYear">2026</span> · rebuilt as a study of fffuel.co</p>
+    <div class="footer-social">
+      <a class="pill pill--round" href="#instagram" aria-label="Photo social profile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="5.5" stroke="#fff" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4.25" stroke="#fff" stroke-width="2"/>
+          <circle cx="17.4" cy="6.6" r="1.4" fill="#fff"/>
+        </svg>
+      </a>
+      <a class="pill pill--round" href="#microblog" aria-label="Microblog profile">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+          <path d="M21 5.9c-.7.3-1.4.5-2.2.6.8-.5 1.4-1.2 1.7-2.1-.8.4-1.6.8-2.5 1A3.9 3.9 0 0 0 11.4 9c0 .3 0 .6.1.9A11 11 0 0 1 3.5 5.6a3.9 3.9 0 0 0 1.2 5.2c-.6 0-1.2-.2-1.7-.5v.1c0 1.9 1.3 3.4 3.1 3.8-.3.1-.7.1-1 .1l-.7-.1a3.9 3.9 0 0 0 3.6 2.7A7.8 7.8 0 0 1 2.3 18.5 11 11 0 0 0 8.3 20c7.1 0 11-5.9 11-11v-.5c.7-.6 1.3-1.2 1.7-2z" fill="#fff"/>
+        </svg>
+      </a>
+    </div>
+    <nav class="footer-links" aria-label="Legal">
+      <a href="#privacy">privacy</a>
+      <span aria-hidden="true">⟡</span>
+      <a href="#terms">terms</a>
+      <span aria-hidden="true">⟡</span>
+      <a href="#license">license</a>
+    </nav>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="../../js/fffuel/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sample recreation of an editorial paper-portfolio homepage: ink black, kraft beige and rust accents, giant condensed wordmarks, a drag carousel, testimonial cards and a marquee footer." />
+  <meta name="theme-color" content="#1D1D1B" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 41 41'%3E%3Crect width='41' height='41' fill='%23CDC6BE'/%3E%3Ccircle cx='20.5' cy='20.5' r='17' fill='none' stroke='%231D1D1B' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>Miranda — Paper Portfolio · Recreation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,500;1,6..72,300&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../css/niccolomiranda/style.css" />
+</head>
+
+<body class="index">
+
+  <!-- WebGL paper-curtain canvas (transition overlay) -->
+  <div class="gl-canvas below" aria-hidden="true">
+    <canvas id="below-canvas"></canvas>
+  </div>
+
+  <!-- ============================== NAV ============================== -->
+  <nav class="nav default is-inview" data-scroll-sticky="true" aria-label="Primary">
+    <div class="nav-inner">
+      <div class="nav-block l">
+        <p class="n-text">Amsterdam, NL</p>
+      </div>
+
+      <a class="nav-head" href="#top" data-transition aria-label="brand — back to top">
+        <svg class="nav-mark" viewBox="0 0 41 41" aria-hidden="true">
+          <circle cx="20.5" cy="20.5" r="19" fill="none" stroke="#1D1D1B" stroke-width="2.5"/>
+          <text x="20.5" y="29" text-anchor="middle" class="nav-mark-letter">M</text>
+        </svg>
+        <span class="nav-word">Miranda<span class="fs">©</span></span>
+      </a>
+
+      <div class="nav-block r">
+        <button class="nav-link" id="menu-toggle" aria-label="nav-link" aria-expanded="false" aria-controls="menu">
+          <span class="nav-lines" aria-hidden="true">
+            <span class="nav-line up"></span>
+            <span class="nav-line bottom"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================ MENU OVERLAY ======================= -->
+  <aside class="menu" id="menu" aria-hidden="true">
+    <ul class="menu-links">
+      <li>
+        <a class="menu-link is-current" href="#top" data-transition aria-current="page">
+          <span class="m-active index" aria-hidden="true"></span>
+          <span class="menu-title m1">Ind<span class="fs">e</span>x</span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-link" href="#work" data-transition>
+          <span class="m-active work" aria-hidden="true"></span>
+          <span class="menu-title m2">W<span class="fs">o</span>rk</span>
+        </a>
+      </li>
+      <li>
+        <a class="menu-link" href="#about" data-transition>
+          <span class="m-active about" aria-hidden="true"></span>
+          <span class="menu-title m3">Ab<span class="fs">o</span>ut</span>
+        </a>
+      </li>
+    </ul>
+    <p class="menu-foot">Design · Code · Motion — one pair of hands.</p>
+  </aside>
+
+  <!-- ==================== HORIZONTAL WORK CAROUSEL =================== -->
+  <header class="sidebar init" id="work" role="banner" aria-label="Selected work carousel">
+    <div class="side-caption cap">
+      <span class="item-title cap">Tip!</span>
+      <span class="item-desc cap">Drag sideways to browse the shelf.</span>
+    </div>
+
+    <div class="slider" data-butter-container data-butter-butter-options="smoothAmount:0.15,dragSpeed:2.5,hasTouchEvent:true">
+      <div class="slidable" data-butter-slidable>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-1"><span class="wordmark wm-lg">Avro&nbsp;Ko</span></div>
+          </div>
+          <div class="item-meta">
+            <span class="new-w"><span class="new">New</span></span>
+            <p class="item-desc">Hospitality studio identity &amp; web experience.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-2"><span class="wordmark wm-md">Prada<span class="fs">·</span>Outlet</span></div>
+          </div>
+          <div class="item-meta">
+            <p class="item-desc">Archive commerce concept for past collections.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-3"><span class="wordmark wm-sm">The Books of Ye</span></div>
+          </div>
+          <div class="item-meta">
+            <span class="new-w new-w-2 sp"><span class="new-2">New</span></span>
+            <p class="item-desc">Editorial NFT reader with kinetic typography.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-4"><span class="wordmark wm-md">Om Swami</span></div>
+          </div>
+          <div class="item-meta">
+            <p class="item-desc">Serene long-form reading room &amp; library.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-5"><span class="wordmark wm-sm">The Roger Hub</span></div>
+          </div>
+          <div class="item-meta">
+            <p class="item-desc">Sneaker drop hub with live match energy.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-6"><span class="wordmark wm-md">WOW Concept</span></div>
+          </div>
+          <div class="item-meta">
+            <span class="new-w"><span class="new">New</span></span>
+            <p class="item-desc">Concept-store catalogue, Madrid chapter.</p>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="item-img-w">
+            <div class="item-img thumb thumb-7"><span class="wordmark wm-sm">Unexpected Time</span></div>
+          </div>
+          <div class="item-meta">
+            <p class="item-desc">Futurist gamified journey through the clock.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <a class="cta-h home" href="#work" data-transition aria-label="All work">
+      <svg class="arrow" viewBox="0 0 123 38" aria-hidden="true">
+        <path d="M2 19 H116 M99 3 L118 19 L99 35" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="cta-text work">All&nbsp;<span class="fs space">W</span>ork</span>
+    </a>
+  </header>
+
+  <!-- =============================== MAIN ============================ -->
+  <main class="app h-grid" id="app" data-scroll-container>
+
+    <div class="paper-background" aria-hidden="true"></div>
+
+    <!-- Hero row -->
+    <section class="h-area area-hero" id="top">
+      <h1 class="h-title" data-reveal>Miranda</h1>
+      <div class="hero-row" data-reveal>
+        <h2 class="h-head s-1">Interactive</h2>
+        <h2 class="h-head sub">Artist<span class="bang">!</span></h2>
+      </div>
+    </section>
+
+    <!-- Avatar + roles row -->
+    <section class="h-area area-media">
+      <figure class="h-media" aria-label="Illustrated portrait of the designer">
+        <svg class="avatar-svg" viewBox="0 0 400 520" aria-hidden="true">
+          <rect width="400" height="520" fill="#E2DEDB"/>
+          <g fill="none" stroke="#1D1D1B" stroke-width="5" stroke-linecap="round">
+            <circle cx="200" cy="200" r="92"/>
+            <path d="M108 200 q-14 -66 44 -96 q52 -26 104 8"/>
+            <path d="M70 520 q10 -150 130 -158 q120 8 130 158"/>
+            <path d="M160 196 q6 -12 18 -8 M226 192 q10 -8 16 2"/>
+            <path d="M172 246 q28 24 56 0"/>
+          </g>
+          <g fill="#C03F13">
+            <path d="M318 84 l9 22 23 4 -17 16 5 23 -20 -11 -21 11 5 -23 -17 -16 23 -4z"/>
+          </g>
+          <text x="42" y="488" class="avatar-caption">fig. 01 — the artisan</text>
+        </svg>
+      </figure>
+
+      <div class="roles">
+        <h2 class="h-head ex" data-reveal><span class="fs">d</span>igital art director</h2>
+        <h2 class="h-head ex" data-reveal>interactive designe<span class="fs">r</span></h2>
+        <h2 class="h-head ex" data-reveal>creative develope<span class="fs">r</span></h2>
+        <h2 class="h-head ex underlined" data-reveal>based in Amsterdam, N<span class="fs">L</span>.</h2>
+
+        <p class="has-dropcap" data-reveal>
+          Independent practice of one — building editorial web experiences where
+          condensed type leads, motion follows quietly, and paper grain sits over
+          everything like dust on a press bed.
+        </p>
+      </div>
+    </section>
+
+    <!-- Website badge + doodle -->
+    <section class="h-area area-badge">
+      <div class="head-wrap" data-reveal>
+        <h2 class="head set2">Website</h2>
+        <svg class="head-doodle" viewBox="0 0 500 146" aria-hidden="true">
+          <ellipse cx="250" cy="72.9" rx="242.4" ry="68.5" fill="none"
+                   stroke="#1D1D1B" stroke-width="2" stroke-miterlimit="10"
+                   pathLength="1100"/>
+        </svg>
+      </div>
+      <p class="badge-tagline item-desc">One page, four crafts, zero templates.</p>
+    </section>
+
+    <!-- Featured / upcoming card -->
+    <section class="h-area area-featured" data-reveal>
+      <article class="featured-card">
+        <div class="f-frame">
+          <div class="item-img thumb thumb-7 featured-thumb">
+            <span class="wordmark wm-lg">Unexpected Time</span>
+          </div>
+        </div>
+        <footer class="f-tiprow">
+          <span class="item-title cap">Tip!</span>
+          <span class="item-desc cap">Click the frame to open the case.</span>
+        </footer>
+      </article>
+      <div class="upcoming-lines" aria-hidden="true">
+        <span class="aw-line"></span><span class="aw-line"></span><span class="aw-line"></span>
+        <span class="aw-line"></span><span class="aw-line"></span>
+      </div>
+    </section>
+
+    <!-- Stats + testimonials -->
+    <section class="h-area area-about" id="about">
+      <div class="m-row" data-reveal>
+        <div class="m-col">
+          <p class="m-init">awwwards</p>
+          <h3 class="m-title">SOTD</h3>
+          <p class="m-numb" data-count="9">0</p>
+        </div>
+        <div class="m-col">
+          <p class="m-init">awwwards</p>
+          <h3 class="m-title">SOTM</h3>
+          <p class="m-numb" data-count="1">0</p>
+        </div>
+        <div class="m-col">
+          <p class="m-init">the fwa</p>
+          <h3 class="m-title">FWA</h3>
+          <p class="m-numb" data-count="6">0</p>
+        </div>
+        <div class="m-col">
+          <p class="m-init">industry</p>
+          <h3 class="m-title">Mentions</h3>
+          <p class="m-numb" data-count="8">0</p>
+        </div>
+      </div>
+
+      <div class="aw-grid">
+        <blockquote class="aw-block s-1" data-reveal>
+          <div class="aw-inner">
+            <span class="dash" aria-hidden="true"></span>
+            <svg class="aw-qa" viewBox="0 0 130 314" aria-hidden="true">
+              <text x="65" y="252" text-anchor="middle" class="qa-glyph">?</text>
+            </svg>
+            <p class="aw-desc">“A rare mix of taste and engineering — the build felt effortless from brief to launch.”</p>
+            <footer class="aw-infos center h">
+              <span class="aw-box">JM</span>
+              <cite class="aw-name">J. Moreau</cite>
+              <span class="aw-role">Director · Atelier Nord</span>
+            </footer>
+          </div>
+        </blockquote>
+
+        <blockquote class="aw-block s-2" data-reveal>
+          <div class="aw-inner">
+            <span class="dash" aria-hidden="true"></span>
+            <svg class="aw-qa" viewBox="0 0 130 314" aria-hidden="true">
+              <text x="65" y="252" text-anchor="middle" class="qa-glyph">?</text>
+            </svg>
+            <p class="aw-desc">“Every interaction was storyboarded, tuned, then polished well past the deck.”</p>
+            <footer class="aw-infos center h">
+              <span class="aw-box">LB</span>
+              <cite class="aw-name">L. Bennett</cite>
+              <span class="aw-role">Producer · Field Notes</span>
+            </footer>
+          </div>
+        </blockquote>
+
+        <blockquote class="aw-block s-3" data-reveal>
+          <div class="aw-inner">
+            <span class="dash" aria-hidden="true"></span>
+            <svg class="aw-qa" viewBox="0 0 130 314" aria-hidden="true">
+              <text x="65" y="252" text-anchor="middle" class="qa-glyph">?</text>
+            </svg>
+            <p class="aw-desc">“Shipped ahead of schedule and swept the launch-day awards while it was at it.”</p>
+            <footer class="aw-infos center h">
+              <span class="aw-box">RC</span>
+              <cite class="aw-name">R. Costa</cite>
+              <span class="aw-role">Founder · Studio Parallax</span>
+            </footer>
+          </div>
+        </blockquote>
+
+        <blockquote class="aw-block s-4" data-reveal>
+          <div class="aw-inner">
+            <span class="dash" aria-hidden="true"></span>
+            <svg class="aw-qa" viewBox="0 0 130 314" aria-hidden="true">
+              <text x="65" y="252" text-anchor="middle" class="qa-glyph">?</text>
+            </svg>
+            <p class="aw-desc">“Craft that makes clients text you at midnight — in the good way.”</p>
+            <footer class="aw-infos center h">
+              <span class="aw-box">MK</span>
+              <cite class="aw-name">M. Keller</cite>
+              <span class="aw-role">CD · Bureau Ost</span>
+            </footer>
+          </div>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- Stacked artisan headline -->
+    <section class="h-area area-artisan" data-reveal>
+      <h2 class="artisan-stack" aria-label="The pixel perfect artisan">
+        <span class="line l1">The</span>
+        <span class="line l2">Pixel</span>
+        <span class="line l3">Perfect</span>
+        <span class="line shape">Artisan</span>
+      </h2>
+    </section>
+
+    <!-- ============================= FOOTER ========================== -->
+    <footer class="footer">
+      <div class="marquee" role="presentation">
+        <div class="marquee--inner">
+          <div class="marquee-content">
+            <span class="f-news">Have an idea worth building —&nbsp;</span>
+            <a class="marquee-link" href="mailto:hello@example.com?subject=Project%20Request" aria-label="Project request by email"><span class="marquee-text">Email Me</span></a>
+          </div>
+          <div class="marquee-content">
+            <span class="f-news">Have an idea worth building —&nbsp;</span>
+            <a class="marquee-link" href="mailto:hello@example.com?subject=Project%20Request" aria-label="Project request by email"><span class="marquee-text">Email Me</span></a>
+          </div>
+          <div class="marquee-content">
+            <span class="f-news">Have an idea worth building —&nbsp;</span>
+            <a class="marquee-link" href="mailto:hello@example.com?subject=Project%20Request" aria-label="Project request by email"><span class="marquee-text">Email Me</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="f-info">
+        <p class="f-title">Miranda© — sample recreation</p>
+        <a class="f-li new-tab f" href="#top" data-transition>Legal</a>
+        <ul class="f-socials">
+          <li><a class="f-li" href="#top" data-fake aria-label="social link">twitter</a></li>
+          <li aria-hidden="true" class="dot">·</li>
+          <li><a class="f-li" href="#top" data-fake aria-label="social link">instagram</a></li>
+          <li aria-hidden="true" class="dot">·</li>
+          <li><a class="f-li" href="#top" data-fake aria-label="social link">dribbble</a></li>
+          <li aria-hidden="true" class="dot">·</li>
+          <li><a class="f-li" href="#top" data-fake aria-label="social link">behance</a></li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script defer src="../../js/niccolomiranda/script.js"></script>
+</body>
+</html>

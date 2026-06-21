@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A dark, gallery-like portfolio for a production studio working across film, digital, games, VR/AR, experiential and real-time projects — a faithful design recreation.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='23' text-anchor='middle' font-family='Arial' font-size='18' fill='%23FFFFFF'%3E9%3C/text%3E%3C/svg%3E">
+  <title>UNIT9 — Production Studio Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css?family=PT+Serif:400,700,400italic,700italic|Oswald:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/unit9/style.css">
+</head>
+<body class="is-loading-content is-top">
+
+  <!-- Loader scrim -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader-spin"><span></span></div>
+  </div>
+
+  <!-- Hamburger trigger -->
+  <a href="#" id="menu-trigger" role="button" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+  </a>
+
+  <!-- Side drawer navigation -->
+  <nav class="header-nav" aria-label="Primary navigation">
+    <form class="header-form" role="search" autocomplete="off">
+      <button type="submit" class="header-search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#797979" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.5" y1="15.5" x2="21" y2="21"/></svg>
+      </button>
+      <input type="search" name="s" placeholder="Search" aria-label="Search the site">
+    </form>
+    <ul id="site-menu" class="menu-list">
+      <li class="menu-division"><a href="#work"><span>Films</span></a></li>
+      <li class="menu-division"><a href="#work"><span>Digital</span></a></li>
+      <li class="menu-division"><a href="#work"><span>Games</span></a></li>
+      <li class="menu-division"><a href="#work"><span>VR / AR</span></a></li>
+      <li class="menu-division"><a href="#work"><span>Experiential</span></a></li>
+      <li class="menu-division"><a href="#work"><span>Real Time VFX</span></a></li>
+      <li class="menu-division menu-division--accent"><a href="#studio"><span>Presents</span></a></li>
+      <li><a href="#home">Home</a></li>
+      <li class="is-active"><a href="#work">Work</a></li>
+      <li><a href="#studio">Directors</a></li>
+      <li><a href="#home">Reels</a></li>
+      <li><a href="#studio">Attractions</a></li>
+      <li><a href="#studio">About</a></li>
+      <li><a href="#contact">Jobs</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="menu-closer" aria-hidden="true"></div>
+
+  <main id="content">
+
+    <!-- ============ HERO / HOME REEL ============ -->
+    <section class="home" id="home" aria-label="Showreel">
+      <div class="home-video" aria-hidden="true">
+        <canvas id="reel-canvas"></canvas>
+        <div class="home-video-scrim"></div>
+      </div>
+
+      <h1 class="home-title">
+        <span class="home-title__logo">UNIT<em>9</em></span>
+      </h1>
+
+      <p class="hero-content">
+        <span class="hero-kicker">Production studio</span>
+        <span class="hero-sub">Film · Digital · Games · Real Time</span>
+      </p>
+
+      <ul class="home-menu">
+        <li style="--tile-i:0">
+          <a href="#work" class="home-menu-link" data-division="films">
+            <span class="home-logo home-films"><span class="home-logo-inner"><span class="home-logo-icon">Films</span></span></span>
+          </a>
+        </li>
+        <li style="--tile-i:1">
+          <a href="#work" class="home-menu-link" data-division="digital">
+            <span class="home-logo home-digital"><span class="home-logo-inner"><span class="home-logo-icon">Digital</span></span></span>
+          </a>
+        </li>
+        <li style="--tile-i:2">
+          <a href="#work" class="home-menu-link" data-division="games">
+            <span class="home-logo home-games"><span class="home-logo-inner"><span class="home-logo-icon">Games</span></span></span>
+          </a>
+        </li>
+        <li style="--tile-i:3">
+          <a href="#work" class="home-menu-link" data-division="vr">
+            <span class="home-logo home-vr"><span class="home-logo-inner"><span class="home-logo-icon">VR / AR</span></span></span>
+          </a>
+        </li>
+        <li style="--tile-i:4">
+          <a href="#work" class="home-menu-link" data-division="experiential">
+            <span class="home-logo home-exp"><span class="home-logo-inner"><span class="home-logo-icon">Experiential</span></span></span>
+          </a>
+        </li>
+        <li style="--tile-i:5">
+          <a href="#work" class="home-menu-link" data-division="vfx">
+            <span class="home-logo home-vfx"><span class="home-logo-inner"><span class="home-logo-icon">Real Time VFX</span></span></span>
+          </a>
+        </li>
+      </ul>
+
+      <a class="hero-next" href="#work" aria-label="Scroll to selected work">
+        <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><polyline points="14,17 22,27 30,17" fill="none" stroke="#FFFFFF" stroke-width="3"/></svg>
+      </a>
+    </section>
+
+    <!-- ============ WORK INDEX ============ -->
+    <section class="work" id="work" aria-label="Selected work">
+      <nav class="filter" aria-label="Work filters">
+        <ul class="filter-nav">
+          <li><a href="#" class="filter-item is-active" data-filter="all">All work</a></li>
+          <li><a href="#" class="filter-item" data-filter="films">Films</a></li>
+          <li><a href="#" class="filter-item" data-filter="digital">Digital</a></li>
+          <li><a href="#" class="filter-item" data-filter="games">Games</a></li>
+          <li><a href="#" class="filter-item" data-filter="vr">VR / AR</a></li>
+          <li><a href="#" class="filter-item" data-filter="experiential">Experiential</a></li>
+          <li><a href="#" class="filter-item" data-filter="vfx">Real Time VFX</a></li>
+          <li class="filter-drop-wrap">
+            <a href="#" class="filter-item filter-drop-trigger" aria-expanded="false">Kind <i class="caret" aria-hidden="true"></i></a>
+            <div class="filter-tab">
+              <ul class="filter-tab-list">
+                <li><a href="#" data-kind="all" class="is-active">Everything</a></li>
+                <li><a href="#" data-kind="commercial">Commercials</a></li>
+                <li><a href="#" data-kind="music">Music videos</a></li>
+                <li><a href="#" data-kind="installation">Installations</a></li>
+                <li><a href="#" data-kind="innovation">Innovation</a></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="work-heading">
+        <div class="work-heading-content">
+          <h2>Selected work</h2>
+          <ul class="work-heading-active" aria-live="polite">
+            <li class="chip is-active" data-chip="all"><a href="#">All work</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="work-list" id="work-grid">
+        <li class="work-card g-a" data-division="films" data-kind="commercial"><a href="#"><figure><figcaption><span class="work-list-name">A. Marchetti</span><span class="work-list-title">Neon District</span></figcaption></figure></a></li>
+        <li class="work-card g-b" data-division="digital" data-kind="innovation"><a href="#"><figure><figcaption><span class="work-list-name">R. Okafor</span><span class="work-list-title">Pulse Commerce</span></figcaption></figure></a></li>
+        <li class="work-card g-c" data-division="games" data-kind="game-launch"><a href="#"><figure><figcaption><span class="work-list-name">J. Lindqvist</span><span class="work-list-title">Skybound Pinball</span></figcaption></figure></a></li>
+        <li class="work-card g-d" data-division="vr" data-kind="installation"><a href="#"><figure><figcaption><span class="work-list-name">M. Duarte</span><span class="work-list-title">Glass Ocean VR</span></figcaption></figure></a></li>
+        <li class="work-card g-e" data-division="films" data-kind="music"><a href="#"><figure><figcaption><span class="work-list-name">S. Beaumont</span><span class="work-list-title">Midnight Frequency</span></figcaption></figure></a></li>
+        <li class="work-card g-f" data-division="experiential" data-kind="installation"><a href="#"><figure><figcaption><span class="work-list-name">K. Tanaka</span><span class="work-list-title">Light Vault Arena</span></figcaption></figure></a></li>
+        <li class="work-card g-g" data-division="vfx" data-kind="commercial"><a href="#"><figure><figcaption><span class="work-list-name">L. Petrova</span><span class="work-list-title">Storm Engine Spot</span></figcaption></figure></a></li>
+        <li class="work-card g-h" data-division="digital" data-kind="innovation"><a href="#"><figure><figcaption><span class="work-list-name">D. Whitfield</span><span class="work-list-title">Holo Menu Lab</span></figcaption></figure></a></li>
+        <li class="work-card g-i" data-division="films" data-kind="commercial"><a href="#"><figure><figcaption><span class="work-list-name">C. Anand</span><span class="work-list-title">Paper Boats</span></figcaption></figure></a></li>
+        <li class="work-card g-j" data-division="vr" data-kind="innovation"><a href="#"><figure><figcaption><span class="work-list-name">T. Osei</span><span class="work-list-title">Orchard of Echoes</span></figcaption></figure></a></li>
+        <li class="work-card g-k" data-division="experiential" data-kind="commercial"><a href="#"><figure><figcaption><span class="work-list-name">E. Rossi</span><span class="work-list-title">Cascade Fountain</span></figcaption></figure></a></li>
+        <li class="work-card g-l" data-division="games" data-kind="game-launch"><a href="#"><figure><figcaption><span class="work-list-name">N. Kowalski</span><span class="work-list-title">Drift Circuit AR</span></figcaption></figure></a></li>
+        <li class="work-card g-m" data-division="vfx" data-kind="music"><a href="#"><figure><figcaption><span class="work-list-name">V. Halden</span><span class="work-list-title">Chrome Bloom</span></figcaption></figure></a></li>
+        <li class="work-card g-n" data-division="digital" data-kind="installation"><a href="#"><figure><figcaption><span class="work-list-name">F. Mensah</span><span class="work-list-title">Signal Garden</span></figcaption></figure></a></li>
+      </ul>
+
+      <div class="infinite-loading-container" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ============ STUDIO / ABOUT ============ -->
+    <section class="studio" id="studio" aria-label="About the studio">
+      <header class="section-head">
+        <h2>The studio</h2>
+      </header>
+      <div class="studio-cols">
+        <div class="studio-col studio-col--copy">
+          <p class="lead">An independent production partner crafting film, interactive and real-time experiences for brands, artists and broadcasters worldwide.</p>
+          <p>Directors, technologists and designers share one floor plan, so a storyboards-to-shaders workflow stays under one roof — from first treatment to final delivery.</p>
+          <ul class="follow">
+            <li><a href="#" data-popup-open>Newsletter</a></li>
+            <li><a href="#contact">Enquiries</a></li>
+          </ul>
+        </div>
+        <dl class="studio-stats">
+          <div><dt>Cities</dt><dd>5</dd></div>
+          <div><dt>Awards</dt><dd>120+</dd></div>
+          <div><dt>Years active</dt><dd>20+</dd></div>
+          <div><dt>Disciplines</dt><dd>7</dd></div>
+        </dl>
+      </div>
+      <ul class="office-strip" aria-label="Studio locations">
+        <li>London</li>
+        <li>New York</li>
+        <li>Los Angeles</li>
+        <li>Berlin</li>
+        <li>Florence</li>
+      </ul>
+    </section>
+
+    <!-- ============ CONTACT / NEWSLETTER ============ -->
+    <section class="contact" id="contact" aria-label="Contact and newsletter">
+      <header class="section-head">
+        <h2>Say hello</h2>
+      </header>
+      <div class="contact-cols">
+        <form class="contact-form js-newsletter" novalidate>
+          <label for="contact-email" class="sr-only">E-mail address</label>
+          <input id="contact-email" type="email" name="email" placeholder="E-mail" required>
+          <button type="submit" class="footer-newsletter-submit">Sign up</button>
+          <p class="form-note" role="status" aria-live="polite">Monthly dispatch of new work. No noise.</p>
+        </form>
+        <address class="contact-offices">
+          <a href="#">hello@example.studio</a>
+          <span>Unit 9, Sample Wharf, London E1 6QT</span>
+        </address>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="footer-social">
+      <ul>
+        <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 44 44" aria-hidden="true"><text x="22" y="31" text-anchor="middle" font-family="Georgia, serif" font-size="26" fill="#FFFFFF">f</text></svg></a></li>
+        <li><a href="#" aria-label="Twitter / X"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M13 13 L31 31 M31 13 L13 31" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/></svg></a></li>
+        <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="12" y="12" width="20" height="20" rx="6" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="22" cy="22" r="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="28.5" cy="15.5" r="2" fill="#FFFFFF"/></svg></a></li>
+        <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 44 44" aria-hidden="true"><text x="22" y="30" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-size="22" fill="#FFFFFF">in</text></svg></a></li>
+        <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="9" y="13" width="26" height="18" rx="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><polygon points="19,17.5 28,22 19,26.5" fill="#FFFFFF"/></svg></a></li>
+      </ul>
+    </div>
+    <div class="footer-icon">
+      <span class="footer__logo" role="img" aria-label="Studio logotype">UNIT<em>9</em></span>
+    </div>
+    <div class="footer-legal">
+      <a href="#">Privacy policy</a>
+      <span>© 2026 Unit Nine showcase. All rights reserved.</span>
+      <a href="#">Website terms of use</a>
+      <a href="#">Modern slavery statement</a>
+    </div>
+  </footer>
+
+  <!-- ============ NEWSLETTER POPUP ============ -->
+  <div class="newsletter-wrapper-popup" hidden>
+    <div class="newsletter-popup" role="dialog" aria-modal="true" aria-labelledby="nl-heading">
+      <button type="button" class="icon-close newsletter-close" aria-label="Close newsletter dialog">
+        <svg viewBox="0 0 44 44" width="34" height="34" aria-hidden="true"><path d="M13 13 L31 31 M31 13 L13 31" stroke="#797979" stroke-width="3" stroke-linecap="round"/></svg>
+      </button>
+      <div class="newsletter-cols">
+        <div class="newsletter-col newsletter-col--copy">
+          <h3 id="nl-heading">Want to see more fun stuff?</h3>
+          <p class="newsletter-sub">Get our newsletter</p>
+        </div>
+        <div class="newsletter-col">
+          <form class="js-newsletter" novalidate>
+            <label for="popup-email" class="sr-only">E-mail address</label>
+            <input id="popup-email" type="email" name="email" placeholder="E-mail" required>
+            <button type="submit" class="footer-newsletter-submit">Sign up</button>
+            <p class="form-note" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <ul class="newsletter-footer-social" aria-label="Social profiles">
+        <li><a href="#" aria-label="Facebook">Facebook</a></li>
+        <li><a href="#" aria-label="Twitter / X">Twitter</a></li>
+        <li><a href="#" aria-label="Instagram">Instagram</a></li>
+        <li><a href="#" aria-label="LinkedIn">LinkedIn</a></li>
+        <li><a href="#" aria-label="YouTube">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============ COOKIE CONSENT BANNER ============ -->
+  <aside id="cookie-consent-banner" hidden aria-label="Cookie settings">
+    <h3>Cookie settings</h3>
+    <p>We use cookies to understand how visitors browse this showcase and to remember your preferences. Choose which categories you are happy to allow.</p>
+    <div class="cookie-consent-options">
+      <label><input type="checkbox" checked disabled> Necessary</label>
+      <label><input type="checkbox" id="ck-analytics" checked> Analytics</label>
+      <label><input type="checkbox" id="ck-preferences" checked> Preferences</label>
+      <label><input type="checkbox" id="ck-marketing"> Marketing</label>
+    </div>
+    <div class="cookie-consent-actions">
+      <button type="button" class="cookie-consent-button btn-grayscale" data-consent="reject">Reject All</button>
+      <button type="button" class="cookie-consent-button btn-outline" data-consent="selection">Accept Selection</button>
+      <button type="button" class="cookie-consent-button btn-success" data-consent="all">Accept All</button>
+    </div>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="../../js/unit9/script.js"></script>
+</body>
+</html>

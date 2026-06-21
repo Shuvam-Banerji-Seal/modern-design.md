@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stink Studios — Sample Rebuild</title>
+<meta name="description" content="A faithful sample recreation of the Stink Studios monochrome editorial portfolio, rebuilt from its public design specification with a two-color palette, scroll-driven type reveals and flip transitions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23000'/%3E%3Cpath d='M32 2a15 15 0 0 1 0 30a15 15 0 0 0 0 30a30 30 0 1 1 0 -60z' fill='%23fff'/%3E%3Ccircle cx='32' cy='17' r='4.5' fill='%23000'/%3E%3Ccircle cx='32' cy='47' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;700&family=Courier+Prime:wght@400;700&family=Tinos:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/stinkstudios/style.css">
+</head>
+<body class="is-booting">
+
+<ul id="skip"><li><a href="#main">skip to content</a></li></ul>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ding-asterisk" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M32 8v48"/><path d="M10 20l44 24"/><path d="M54 20L10 44"/></g></symbol>
+<symbol id="ding-arrowdown" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M32 8v44"/><path d="M14 36l18 18 18-18"/></g></symbol>
+<symbol id="ding-arrowdecorative" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M8 42C22 14 44 14 55 33"/><path d="M55 33l-9-5"/><path d="M55 33l-7 9"/></g></symbol>
+<symbol id="ding-cat" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="38" r="15"/><path d="M21 28L17 11l13 8"/><path d="M43 28l4-17-13 8"/><path d="M6 40h10"/><path d="M6 47h10"/><path d="M48 40h10"/><path d="M48 47h10"/></g><circle cx="26" cy="36" r="2.4" fill="currentColor"/><circle cx="38" cy="36" r="2.4" fill="currentColor"/></symbol>
+<symbol id="ding-ufo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M20 34a12 12 0 0 1 24 0"/><ellipse cx="32" cy="37" rx="24" ry="8"/><path d="M24 50l-4 8"/><path d="M32 51v8"/><path d="M40 50l4 8"/></g></symbol>
+<symbol id="ding-sun" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="32" r="12"/><path d="M32 6v8"/><path d="M32 50v8"/><path d="M6 32h8"/><path d="M50 32h8"/><path d="M13.6 13.6l5.7 5.7"/><path d="M44.7 44.7l5.7 5.7"/><path d="M50.4 13.6l-5.7 5.7"/><path d="M19.3 44.7l-5.7 5.7"/></g></symbol>
+<symbol id="ding-folder" viewBox="0 0 64 64"><path d="M8 18h16l5 7h27v29H8z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="ding-monitor" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="11" width="46" height="31" rx="2"/><path d="M32 42v10"/><path d="M20 56h24"/></g></symbol>
+<symbol id="ding-newspaper" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><rect x="9" y="13" width="46" height="38" rx="2"/><path d="M17 23h30"/><path d="M17 32h30"/><path d="M17 41h18"/></g></symbol>
+<symbol id="ding-stairs" viewBox="0 0 64 64"><path d="M6 56h12V42h12V28h12V14h16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="square"/></symbol>
+<symbol id="ding-globe" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4.5"><circle cx="32" cy="32" r="23"/><ellipse cx="32" cy="32" rx="10" ry="23"/><path d="M9 32h46"/><path d="M14 18h36"/><path d="M14 46h36"/></g></symbol>
+<symbol id="ding-bell" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 9c-12 0-16 11-16 25l-5 10h42l-5-10c0-14-4-25-16-25z"/><circle cx="32" cy="52" r="4"/></g></symbol>
+<symbol id="ding-yinyang" viewBox="0 0 100 100"><g fill="none" stroke="currentColor"><circle cx="50" cy="50" r="44" stroke-width="5"/><path d="M50 6a22 22 0 0 1 0 44 22 22 0 0 0 0 44" stroke-width="5"/></g><circle cx="50" cy="28" r="5.5" fill="currentColor"/><circle cx="50" cy="72" r="5.5" fill="var(--primary)"/></symbol>
+<symbol id="ding-suitman" viewBox="0 0 64 80"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="17" r="10"/><path d="M14 74c0-18 8-28 18-28s18 10 18 28"/><path d="M32 46l-5 7 5 15 5-15z"/></g></symbol>
+</svg>
+
+<div class="loader" id="loader" aria-hidden="true">
+<div class="loader__inner">
+<svg class="loader__ding" viewBox="0 0 64 64"><use href="#ding-asterisk"/></svg>
+<span class="loader__word">STINK</span>
+</div>
+</div>
+
+<header class="site-header" id="site-header">
+<div class="header-grid subgrid">
+<a class="home-link" href="#top">Stink studios</a>
+<nav class="primary-nav" aria-label="Primary">
+<ul class="nav-list" role="list">
+<li><a class="nav-link" data-route href="#work">Work</a></li>
+<li><a class="nav-link" data-route href="#about">About</a></li>
+<li><a class="nav-link" data-route href="#news">News</a></li>
+<li><a class="nav-link" data-route href="#contact">Contact</a></li>
+</ul>
+<button class="yin-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">
+<svg class="yin-toggle__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#ding-yinyang"/></svg>
+</button>
+</nav>
+<button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">menu</button>
+</div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+<nav aria-label="Mobile">
+<ul class="mobile-menu__list" role="list">
+<li><a data-route href="#work">Work</a></li>
+<li><a data-route href="#about">About</a></li>
+<li><a data-route href="#news">News</a></li>
+<li><a data-route href="#contact">Contact</a></li>
+</ul>
+<ul class="mobile-menu__secondary" role="list">
+<li><a href="#contact">Careers</a></li>
+<li><a href="#footer">Privacy policy</a></li>
+<li><a href="#footer">Impact report</a></li>
+</ul>
+</nav>
+</div>
+
+<main id="main">
+
+<section class="hero" id="top" aria-label="Introduction">
+<div class="hero__pin">
+<div class="hero__reel-wrap" aria-hidden="true">
+<canvas class="hero__canvas" id="hero-canvas"></canvas>
+<div class="hero__reel-fallback"></div>
+</div>
+<div class="hero__logo" aria-hidden="true"><span>STINK</span></div>
+<div class="hero__logo-circle" aria-hidden="true"></div>
+</div>
+<div class="hero__content subgrid">
+<div class="hero__dupnav" aria-hidden="true">
+<span class="hero__dupnav-brand">Stink studios</span>
+<span class="hero__dupnav-links">Work&nbsp;&nbsp;About&nbsp;&nbsp;News&nbsp;&nbsp;Contact</span>
+</div>
+<h1 class="hero__title" id="hero-title">
+<span class="js-word">One</span> <span class="js-word">global</span> <span class="js-word">creative</span> <span class="js-word">studio.</span><br>
+<span class="js-word">From</span> <span class="js-word">first</span> <span class="js-word">thought</span> <span class="js-word">to</span> <span class="js-word">final</span> <span class="js-word">build,</span><br>
+<span class="js-word">every</span> <span class="js-word">step</span> <span class="js-word">stays</span> <span class="js-word js-word-last">in-house.</span>
+</h1>
+<p class="hero__tags">
+<a class="tag-chip" data-route href="#work">Advertising</a>
+<a class="tag-chip" data-route href="#work">Digital</a>
+<a class="tag-chip" data-route href="#work">Branding</a>
+</p>
+</div>
+</section>
+
+<section class="work" id="work" aria-label="Featured work">
+<header class="work__head subgrid">
+<h2 class="font-title-1 work__heading js-inner">Featured work</h2>
+<button class="view-toggle" id="view-toggle" type="button" aria-pressed="false">
+View list
+</button>
+</header>
+<div class="project-grid subgrid">
+
+<article class="card layout-1-0" data-art="art-a" data-client="Meridian Audio" data-subtitle="Spatial sound identity for a flagship speaker launch">
+<a class="card__main" href="#work" aria-label="Open case study: Meridian Audio">
+<span class="card__media" aria-hidden="true"><span class="art art-a"></span><span class="art-grain"></span></span>
+<h3 class="card__title js-stagger">Meridian Audio</h3>
+<p class="card__subtitle js-subtitle">Spatial sound identity for a flagship speaker launch</p>
+</a>
+<ul class="card__tags" role="list"><li><a class="tag-chip js-tag" href="#work">Digital</a></li></ul>
+</article>
+
+<article class="card layout-1-1" data-art="art-b" data-client="Kilo Grocers × Fieldnote" data-subtitle="A grocery app that counts carbon, not calories">
+<a class="card__main" href="#work" aria-label="Open case study: Kilo Grocers and Fieldnote">
+<span class="card__media" aria-hidden="true"><span class="art art-b"></span><span class="art-grain"></span></span>
+<h3 class="card__title js-stagger">Kilo Grocers × Fieldnote</h3>
+<p class="card__subtitle js-subtitle">A grocery app that counts carbon, not calories</p>
+</a>
+<ul class="card__tags" role="list"><li><a class="tag-chip js-tag" href="#work">Digital</a></li><li><a class="tag-chip js-tag" href="#work">Branding</a></li></ul>
+</article>
+
+<article class="card layout-1-2" data-art="art-c" data-client="Northlight Festival" data-subtitle="A luminous identity for ten nights of open-air performance">
+<a class="card__main" href="#work" aria-label="Open case study: Northlight Festival">
+<span class="card__media" aria-hidden="true"><span class="art art-c"></span><span class="art-grain"></span></span>
+<h3 class="card__title js-stagger">Northlight Festival</h3>
+<p class="card__subtitle js-subtitle">A luminous identity for ten nights of open-air performance</p>
+</a>
+<ul class="card__tags" role="list"><li><a class="tag-chip js-tag" href="#work">Branding</a></li></ul>
+</article>
+
+<article class="card layout-1-7" data-art="art-d" data-client="Atlas Robotics" data-subtitle="Giving warehouse robots a personality people trust">
+<a class="card__main" href="#work" aria-label="Open case study: Atlas Robotics">
+<span class="card__media" aria-hidden="true"><span class="art art-d"></span><span class="art-grain"></span></span>
+<h3 class="card__title js-stagger">Atlas Robotics</h3>
+<p class="card__subtitle js-subtitle">Giving warehouse robots a personality people trust</p>
+</a>
+<ul class="card__tags" role="list"><li><a class="tag-chip js-tag" href="#work">Advertising</a></li><li><a class="tag-chip js-tag" href="#work">Digital</a></li></ul>
+</article>
+
+<article class="card layout-1-4" data-art="art-e" data-client="Papercut Records" data-subtitle="An anti-streaming campaign printed on actual paper">
+<a class="card__main" href="#work" aria-label="Open case study: Papercut Records">
+<span class="card__media" aria-hidden="true"><span class="art art-e"></span><span class="art-grain"></span></span>
+<h3 class="card__title js-stagger">Papercut Records</h3>
+<p class="card__subtitle js-subtitle">An anti-streaming campaign printed on actual paper</p>
+</a>
+<ul class="card__tags" role="list"><li><a class="tag-chip js-tag" href="#work">Advertising</a></li></ul>
+</article>
+
+<article class="card layout-1-5" data-art="art-f" data-client="Halcyon Airlines × Studio Nine" data-subtitle="Rebooking the red-eye as a ritual worth keeping">
+<a class="card__main" href="#work" aria-label="Open case study: Halcyon Airlines and Studio Nine">
+<span class="card__media" aria-hidden="true"><span class="art art-f"></span><span class="art-grain"></span></span>
+<h3 class="card__title js-stagger">Halcyon Airlines × Studio Nine</h3>
+<p class="card__subtitle js-subtitle">Rebooking the red-eye as a ritual worth keeping</p>
+</a>
+<ul class="card__tags" role="list"><li><a class="tag-chip js-tag" href="#work">Branding</a></li><li><a class="tag-chip js-tag" href="#work">Digital</a></li></ul>
+</article>
+
+</div>
+</section>
+
+<section class="news" id="news" aria-label="Latest news">
+<header class="section-head subgrid">
+<h2 class="font-title-1 section-head__title js-inner">Latest news</h2>
+</header>
+<div class="news-feed subgrid">
+
+<article class="news-row js-news">
+<time class="news-row__date font-smalltext-1" datetime="2026-06-02">02 Jun 2026</time>
+<div class="news-row__body">
+<ul class="news-row__tags" role="list"><li class="font-caption">News</li><li class="font-caption">Awards</li></ul>
+<h3 class="news-row__title font-title-2"><a href="#news">Two shortlist spots at the Motion Craft Awards</a></h3>
+<a class="news-row__source font-smalltext-1" href="#news"><svg class="ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-newspaper"/></svg>Motion Journal</a>
+</div>
+</article>
+
+<article class="news-row js-news">
+<time class="news-row__date font-smalltext-1" datetime="2026-05-14">14 May 2026</time>
+<div class="news-row__body">
+<ul class="news-row__tags" role="list"><li class="font-caption">Work</li></ul>
+<h3 class="news-row__title font-title-2"><a href="#news">A grocery app that weighs its own footprint ships worldwide</a></h3>
+<a class="news-row__source font-smalltext-1" href="#news"><svg class="ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-newspaper"/></svg>Design Weekly</a>
+</div>
+</article>
+
+<article class="news-row js-news">
+<time class="news-row__date font-smalltext-1" datetime="2026-04-28">28 Apr 2026</time>
+<div class="news-row__body">
+<ul class="news-row__tags" role="list"><li class="font-caption">Studio</li><li class="font-caption">People</li></ul>
+<h3 class="news-row__title font-title-2"><a href="#news">Buenos Aires studio opens its doors to a new motion team</a></h3>
+<a class="news-row__source font-smalltext-1" href="#news"><svg class="ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-newspaper"/></svg>Type &amp; Tone</a>
+</div>
+</article>
+
+<article class="news-row js-news">
+<time class="news-row__date font-smalltext-1" datetime="2026-03-09">09 Mar 2026</time>
+<div class="news-row__body">
+<ul class="news-row__tags" role="list"><li class="font-caption">Talks</li></ul>
+<h3 class="news-row__title font-title-2"><a href="#news">On-stage notes: building brands that behave like software</a></h3>
+<a class="news-row__source font-smalltext-1" href="#news"><svg class="ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-newspaper"/></svg>Craft Conf</a>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="banners" id="about" aria-label="Studio statement">
+<div class="text-banner">
+<div class="text-banner__head">
+<svg class="text-banner__ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-sun"/></svg>
+<h2 class="text-banner__title font-title-3">Recognised for restraint</h2>
+</div>
+<p class="text-banner__body font-text-1 js-inner">Jurors keep noting what the studio leaves out. The monochrome system, the oversized type and the quiet grid have collected pencils, cubes and honours across three continents — without ever printing a colour.</p>
+</div>
+<div class="text-banner">
+<div class="text-banner__head">
+<svg class="text-banner__ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-stairs"/></svg>
+<h2 class="text-banner__title font-title-3">Make things with us</h2>
+</div>
+<p class="text-banner__body font-text-1 js-inner">Designers, technologists and producers share one floor and one backlog. If you like shipping the thinking as much as the making, the stairs are open in six cities.</p>
+</div>
+</section>
+
+<section class="offices" id="contact" aria-label="Offices and contact">
+<header class="section-head subgrid">
+<h2 class="font-title-1 section-head__title js-inner">Six studios, one timezone-free inbox</h2>
+</header>
+<div class="office-grid subgrid">
+
+<article class="office js-inner">
+<div class="office__info">
+<svg class="office__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-globe"/></svg>
+<h3 class="office__city">London</h3>
+<p class="office__tz font-caption">Europe/London — <span data-clock data-tz="Europe/London">--:--:--</span></p>
+<address class="office__address font-text-2">Somerset House, New Wing<br>Strand, London WC2R 1LA</address>
+<a class="office__mail font-smalltext-1" href="mailto:ldn@example.com">ldn@example.com</a>
+</div>
+</article>
+
+<article class="office js-inner">
+<div class="office__info">
+<svg class="office__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-sun"/></svg>
+<h3 class="office__city">Los Angeles</h3>
+<p class="office__tz font-caption">America/Los_Angeles — <span data-clock data-tz="America/Los_Angeles">--:--:--</span></p>
+<address class="office__address font-text-2">Arts District Loft 4<br>900 East 4th St, Los Angeles</address>
+<a class="office__mail font-smalltext-1" href="mailto:la@example.com">la@example.com</a>
+</div>
+</article>
+
+<article class="office js-inner">
+<div class="office__info">
+<svg class="office__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-bell"/></svg>
+<h3 class="office__city">New York</h3>
+<p class="office__tz font-caption">America/New_York — <span data-clock data-tz="America/New_York">--:--:--</span></p>
+<address class="office__address font-text-2">45 Main Street, Suite 716<br>Brooklyn, NY 11201</address>
+<a class="office__mail font-smalltext-1" href="mailto:nyc@example.com">nyc@example.com</a>
+</div>
+</article>
+
+<article class="office js-inner">
+<div class="office__info">
+<svg class="office__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-cat"/></svg>
+<h3 class="office__city">San Francisco</h3>
+<p class="office__tz font-caption">America/Los_Angeles — <span data-clock data-tz="America/Los_Angeles">--:--:--</span></p>
+<address class="office__address font-text-2">The Presidio, Building 603<br>San Francisco, CA 94129</address>
+<a class="office__mail font-smalltext-1" href="mailto:sf@example.com">sf@example.com</a>
+</div>
+</article>
+
+<article class="office js-inner">
+<div class="office__info">
+<svg class="office__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-ufo"/></svg>
+<h3 class="office__city">Shanghai</h3>
+<p class="office__tz font-caption">Asia/Shanghai — <span data-clock data-tz="Asia/Shanghai">--:--:--</span></p>
+<address class="office__address font-text-2">No. 50 Moganshan Road,<br>Putuo, Shanghai</address>
+<a class="office__mail font-smalltext-1" href="mailto:sha@example.com">sha@example.com</a>
+</div>
+</article>
+
+<article class="office js-inner">
+<div class="office__info">
+<svg class="office__icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-arrowdecorative"/></svg>
+<h3 class="office__city">Buenos Aires</h3>
+<p class="office__tz font-caption">America/Argentina/Buenos_Aires — <span data-clock data-tz="America/Argentina/Buenos_Aires">--:--:--</span></p>
+<address class="office__address font-text-2">Gorriti 4863,<br>Palermo Soho, CABA</address>
+<a class="office__mail font-smalltext-1" href="mailto:bue@example.com">bue@example.com</a>
+</div>
+</article>
+
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+<svg class="footer-ding" viewBox="0 0 64 64" aria-hidden="true"><use href="#ding-asterisk"/></svg>
+<div class="footer-grid subgrid">
+<nav class="footer-menu" aria-label="Footer">
+<ul role="list">
+<li><a href="#footer">Impact report</a></li>
+<li><a href="#footer">Our values</a></li>
+<li><a href="#footer">Code of conduct</a></li>
+<li><a href="#footer">Privacy policy</a></li>
+</ul>
+</nav>
+<form class="newsletter" id="newsletter-form" novalidate>
+<label class="newsletter__label font-caption" for="newsletter-email">Sign up for our newsletter</label>
+<div class="newsletter__row" id="newsletter-row">
+<input class="newsletter__input" id="newsletter-email" type="email" name="email" placeholder="email address" autocomplete="email">
+<button class="newsletter__submit" type="submit">submit</button>
+</div>
+<p class="newsletter__error" id="newsletter-error" hidden>
+<svg class="newsletter__warn" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8L60 56H4z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M32 26v14" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="49" r="3.5" fill="currentColor"/></svg>
+That address does not look right yet.
+</p>
+<p class="newsletter__success font-caption" id="newsletter-success" hidden>Signed up. Nothing will actually arrive.</p>
+</form>
+</div>
+<div class="footer-mascot" aria-hidden="true">
+<svg class="footer-mascot__svg" viewBox="0 0 64 80"><use href="#ding-suitman"/></svg>
+</div>
+<div class="footer-logotype-wrap">
+<svg class="footer-logotype" id="logotype" viewBox="0 0 520 150" role="img" aria-label="STINK">
+<path d="M96 24H36C20 24 14 33 14 45v8c0 12 6 19 22 19h36c16 0 22 8 22 20v12c0 12-6 21-22 21H14"/>
+<path d="M134 25h96M182 25v100"/>
+<path d="M266 25v100"/>
+<path d="M302 125V25l64 100V25"/>
+<path d="M402 25v100M488 25l-74 54 80 46"/>
+</svg>
+</div>
+</footer>
+
+<div class="case-overlay" id="case-overlay" aria-hidden="true">
+<div class="case-overlay__background"></div>
+<div class="case-overlay__media" id="case-media"><span class="art"></span><span class="art-grain"></span></div>
+<div class="case-overlay__content subgrid">
+<p class="case-overlay__kicker font-caption">Case study</p>
+<h2 class="case-overlay__client font-big-title-0" id="case-client">Client</h2>
+<p class="case-overlay__subtitle font-text-1" id="case-subtitle">Subtitle</p>
+<button class="case-overlay__close" id="case-close" type="button">back to projects</button>
+</div>
+</div>
+
+<div class="route-loader" id="route-loader" aria-hidden="true">
+<div class="route-loader__grid">
+<svg viewBox="0 0 64 64"><use href="#ding-folder"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-monitor"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-newspaper"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-stairs"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-globe"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-sun"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-cat"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-ufo"/></svg>
+<svg viewBox="0 0 64 64"><use href="#ding-asterisk"/></svg>
+</div>
+</div>
+
+<div class="theme-overlay" id="theme-overlay" aria-hidden="true">
+<svg class="theme-overlay__icon" viewBox="0 0 100 100" aria-hidden="true"><use href="#ding-yinyang"/></svg>
+</div>
+
+<div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Cookies notice" hidden>
+<p class="cookie-banner__copy">This sample rebuild stores nothing and follows nobody. Your choice is kept only in this browser.</p>
+<div class="cookie-banner__buttons">
+<button class="cookie-btn cookie-btn--accept" id="cookie-accept" type="button">ACCEPT</button>
+<button class="cookie-btn cookie-btn--deny" id="cookie-deny" type="button">DENY</button>
+<button class="cookie-btn cookie-btn--details" id="cookie-details" type="button" aria-expanded="false" aria-controls="cookie-prefs">DETAILS</button>
+</div>
+<div class="cookie-prefs" id="cookie-prefs" hidden>
+<div class="cookie-pref-row"><span class="font-smalltext-1">Essential</span><span class="cookie-pill cookie-pill--on font-caption" aria-label="Always on">always on</span></div>
+<div class="cookie-pref-row"><span class="font-smalltext-1">Measurement</span><span class="cookie-pill cookie-pill--off font-caption" aria-label="Off">off here anyway</span></div>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="../../js/stinkstudios/script.js"></script>
+</body>
+</html>

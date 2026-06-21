@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en" style="--c-background:#271A47; --c-foreground:#DBC9FF;">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Standalone sample recreation of a Belgian branding and web studio homepage — deep violet night-sky palette, serif display type, a WebGL castle configurator, and scroll-driven slogan choreography. Built from a public design specification.">
+  <meta name="theme-color" content="#271A47">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23271A47'/%3E%3Cpath d='M16 5 6 10.8v10.4L16 27l10-5.8V10.8L16 5Zm0 3.2 6.6 3.8v8.2l-3.3-1.9v-6.1L16 13.9l-3.3-1.9v6.1l-3.3 1.9V12l6.6-3.8Z' fill='%23C0AE7F'/%3E%3C/svg%3E">
+  <title>Branding &amp; Web Studio — Showcase</title>
+
+  <!-- Fonts: Sang Bleu Empire is self-hosted on the original site and absent
+       from Google Fonts. We load Inter (the original UI family, verbatim) plus
+       Playfair Display Black as the closest free stand-in for the 900-weight
+       display serif. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/epic/style.css">
+</head>
+
+<body>
+
+  <!-- ─────────────────────────────────────────────────────────
+       Loader (§Animations — .loader, fill #010101, fade 0.35s)
+       ───────────────────────────────────────────────────────── -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <svg class="loader__glyph" viewBox="0 0 48 48" width="72" height="72">
+      <path d="M24 4 6 14v20l18 10 18-10V14L24 4Zm0 6 12 6.7v12.9l-6 3.3V21l-6 3.3L18 21v11.9l-6-3.3V16.7L24 10Z"/>
+    </svg>
+    <span class="section-label loader__label">Loading</span>
+  </div>
+
+  <!-- Page transition veil (§Veil + page transition) -->
+  <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+  <!-- Inline SVG sprite (§Iconography — hand-built sprite, single-stroke) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-logo" viewBox="0 0 35 35">
+      <path d="M17.5 3 4 10.5v14L17.5 32 31 24.5v-14L17.5 3Zm0 4.6 9.4 5.2v9.4l-4.7 2.6V15.4l-4.7 2.6-4.7-2.6v9.4l-4.7-2.6v-9.4l9.4-5.2Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-castle" viewBox="0 0 24 24">
+      <path d="M4 21V9l2-2V4h2v2h2V4h2v2h2V4h2v2h2v3l2 2v12M4 21h16M9 21v-5h6v5M12 4v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24">
+      <path d="M22 2 11 13M22 2 15 22l-4-9-9-4 20-7Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-facebook" viewBox="0 0 16 16">
+      <path d="M9.5 16V9.7h2.1l.3-2.5H9.5V5.6c0-.7.2-1.2 1.2-1.2h1.3V2.1C11.7 2 11 2 10.2 2 8.3 2 7 3.1 7 5.3v1.9H5v2.5h2V16h2.5Z"/>
+    </symbol>
+    <symbol id="i-linkedin" viewBox="0 0 16 16">
+      <path d="M3.6 2A1.6 1.6 0 1 1 2 3.6 1.6 1.6 0 0 1 3.6 2ZM2.3 6h2.6v8H2.3Zm4.4 0h2.5v1.1A2.9 2.9 0 0 1 11.7 6c2.4 0 2.9 1.5 2.9 3.6V14h-2.6v-3.9c0-.9 0-2.1-1.3-2.1s-1.4 1-1.4 2V14H6.7Z"/>
+    </symbol>
+    <symbol id="i-instagram" viewBox="0 0 16 16">
+      <rect x="1.5" y="1.5" width="13" height="13" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="12" cy="4" r="1"/>
+    </symbol>
+    <symbol id="i-dribbble" viewBox="0 0 16 16">
+      <circle cx="8" cy="8" r="6.4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M3 6.2c3.4.6 6.9 0 9.4-2.4M13.9 7.3c-4-.4-7.6 1.3-9.6 5M5.4 2.4c2.2 2.3 4 5.6 4.9 11" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </svg>
+
+  <!-- ─────────────────────────────────────────────────────────
+       Veil + fixed header (§Header / Mega-menu)
+       ───────────────────────────────────────────────────────── -->
+  <div class="veil">
+    <header class="header" id="siteHeader">
+      <div class="header-outer">
+        <a href="#top" class="header__logo" aria-label="Studio home">
+          <svg class="icon" width="35" height="35" viewBox="0 0 35 35" aria-hidden="true"><use href="#i-logo"></use></svg>
+        </a>
+
+        <span class="header__title section-label">Imagine,&nbsp;Build,&nbsp;Tell.</span>
+
+        <div class="header__menu-outer">
+          <div class="lang">
+            <button type="button" class="trigger button__lang" id="langTrigger"
+                    aria-haspopup="listbox" aria-expanded="false">EN</button>
+            <ul class="lang__list" id="langList" role="listbox" aria-label="Language" hidden>
+              <li role="option" aria-selected="true"><button type="button" data-lang="EN">EN</button></li>
+              <li role="option" aria-selected="false"><button type="button" data-lang="FR">FR</button></li>
+            </ul>
+          </div>
+
+          <button type="button" class="mega-menu__trigger" id="menuOpen"
+                  aria-controls="megaMenu" aria-expanded="false" aria-label="Open menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- ─────────────────────────────────────────────────────────
+       Mega menu overlay — opaque grey (#323336)
+       ───────────────────────────────────────────────────────── -->
+  <div class="mega-menu-inner" id="megaMenu" hidden>
+    <div class="mega-menu__grid wrapper">
+      <nav class="mega-menu__primary" aria-label="Primary">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#showreel">Showreel</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="mega-menu__secondary" aria-label="Secondary">
+        <ul class="p-medium">
+          <li><a href="#work">Case studies</a></li>
+          <li><a href="#work">Services</a></li>
+          <li><a href="#about">Agency</a></li>
+          <li><a href="#work">Journal</a></li>
+          <li><a href="#contact">Careers</a></li>
+        </ul>
+        <div class="socials mega-menu__socials">
+          <a class="socials__link" href="#" aria-label="Facebook"><svg width="16" height="16" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+          <a class="socials__link" href="#" aria-label="LinkedIn"><svg width="16" height="16" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+          <a class="socials__link" href="#" aria-label="Instagram"><svg width="16" height="16" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a class="socials__link" href="#" aria-label="Dribbble"><svg width="16" height="16" aria-hidden="true"><use href="#i-dribbble"></use></svg></a>
+        </div>
+        <a class="btn--tiny GAction mega-menu__cta" href="#contact">
+          <span class="btn__label">Contact us</span>
+          <svg class="btn__icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </nav>
+    </div>
+
+    <button type="button" class="cta-rounded-outer cta-rounded-outer--small" id="menuClose" aria-label="Close menu">
+      <svg viewBox="0 0 156 156" aria-hidden="true">
+        <defs><path id="ringClose" d="M78 2a76 76 0 1 1-.01 0"/></defs>
+        <circle class="text-background" cx="78" cy="78" r="76"></circle>
+        <g class="text-container">
+          <text><textPath href="#ringClose" startOffset="0">CLOSE MENU &#183; CLOSE MENU &#183; CLOSE MENU &#160;</textPath></text>
+        </g>
+      </svg>
+      <svg class="cta-rounded__icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </button>
+  </div>
+
+  <main id="app">
+
+    <h1 class="visually-hidden">Branding &amp; Web Studio — sample reconstruction</h1>
+
+    <!-- ═══════════════════════════════════════════════════════
+         1 · Hero case carousel (§Case card + §Blog list)
+         ═══════════════════════════════════════════════════════ -->
+    <section class="home-case wrapper--full" id="work" aria-label="Selected work">
+      <div class="wrapper case-outer">
+
+        <article class="case" id="caseCard" aria-live="polite">
+          <button type="button" class="shaker" id="shaker" aria-label="Shuffle to another project">
+            <span class="cta-rounded-outer cta-rounded-outer--tiny" aria-hidden="true">
+              <svg viewBox="0 0 156 156">
+                <defs><path id="ringShake" d="M78 2a76 76 0 1 1-.01 0"/></defs>
+                <circle class="text-background" cx="78" cy="78" r="76"></circle>
+                <g class="arrows"><text><textPath href="#ringShake" startOffset="0">&#8599;&#160;&#8599;&#160;&#8599;&#160;&#8599;&#160;&#8599;&#160;&#8599;&#160;&#8599;&#160;&#8599;&#160;</textPath></text></g>
+              </svg>
+              <span class="shaker__core">Next</span>
+            </span>
+          </button>
+
+          <p class="case__client section-label" id="caseClient">Selected work</p>
+          <h2 class="h1-case split-title case__title" id="caseTitle">Aurora Finance</h2>
+
+          <ul class="case__services" id="caseServices" aria-label="Services delivered"></ul>
+
+          <p class="case__description" id="caseDesc">
+            A calm identity system and marketing site for a European payments platform.
+          </p>
+
+          <div class="case__ctas">
+            <a class="btn--small GAction" href="#" id="caseVisit">
+              <span class="btn__label">Visit project</span>
+              <svg class="btn__icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn--small btn--no-outline GAction" href="#work">
+              <span class="btn__label">Read the case</span>
+            </a>
+          </div>
+        </article>
+
+        <aside class="blog" aria-label="Journal highlights">
+          <header class="blog__header">
+            <p class="section-label">Journal</p>
+            <a class="btn--default GAction blog__header__cta" href="#work">
+              <span class="btn__label">View all posts</span>
+              <svg class="btn__icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </header>
+          <ul class="blog__links">
+            <li><a class="blog__links__item" href="#">
+              <span class="blog__links__item__content">
+                <span class="section-label">Jun 12, 2026</span>
+                <span class="p-medium">Drawing letterforms that survive any screen</span>
+              </span>
+              <span class="blog__links__item__meta">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-eye"></use></svg>
+                <span class="btn__label">Read post</span>
+              </span>
+            </a></li>
+            <li><a class="blog__links__item" href="#">
+              <span class="blog__links__item__content">
+                <span class="section-label">May 28, 2026</span>
+                <span class="p-medium">Why our first prototype always lives in the browser</span>
+              </span>
+              <span class="blog__links__item__meta">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-eye"></use></svg>
+                <span class="btn__label">Read post</span>
+              </span>
+            </a></li>
+            <li><a class="blog__links__item" href="#">
+              <span class="blog__links__item__content">
+                <span class="section-label">Apr 03, 2026</span>
+                <span class="p-medium">A short field guide to fragment shaders</span>
+              </span>
+              <span class="blog__links__item__meta">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-eye"></use></svg>
+                <span class="btn__label">Read post</span>
+              </span>
+            </a></li>
+            <li><a class="blog__links__item" href="#">
+              <span class="blog__links__item__content">
+                <span class="section-label">Feb 19, 2026</span>
+                <span class="p-medium">Naming things without losing friends</span>
+              </span>
+              <span class="blog__links__item__meta">
+                <svg width="16" height="16" aria-hidden="true"><use href="#i-eye"></use></svg>
+                <span class="btn__label">Read post</span>
+              </span>
+            </a></li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+    <hr class="divider wrapper">
+
+    <!-- ═══════════════════════════════════════════════════════
+         2 · Showreel (§Homepage sequence 4 — Plyr-style player,
+             canvas-drawn reel, no external media)
+         ═══════════════════════════════════════════════════════ -->
+    <section class="homepage__showreel" id="showreel" aria-label="Showreel">
+      <p class="section-label">Showreel</p>
+      <figure class="video" id="videoShell">
+        <canvas id="showreelCanvas" width="960" height="540" aria-label="Abstract animated showreel placeholder"></canvas>
+        <span class="video__rec" id="videoRec" aria-hidden="true"></span>
+        <figcaption class="visually-hidden">An abstract canvas animation standing in for the studio reel.</figcaption>
+
+        <div class="plyr__controls">
+          <button type="button" class="plyr__play" id="showreelPlay" aria-label="Play showreel" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+              <path class="plyr__play-icon" d="M8 5v14l12-7z"/>
+              <path class="plyr__pause-icon" d="M7 5h4v14H7zM14 5h4v14h-4z" hidden/>
+            </svg>
+          </button>
+          <div class="plyr__progress" role="presentation">
+            <span class="plyr__track"><span class="plyr__fill" id="showreelFill"></span></span>
+          </div>
+          <span class="plyr__time" id="showreelTime">00:00 / 00:42</span>
+        </div>
+      </figure>
+    </section>
+
+    <hr class="divider wrapper">
+
+    <!-- ═══════════════════════════════════════════════════════
+         3 · About — pinned WebGL castle + slogan choreography
+             (§Slogan, §Layout: sticky pin end "+=300%")
+         ═══════════════════════════════════════════════════════ -->
+    <section class="home-about m-d" id="about" aria-label="About the studio">
+      <div class="castle-stage" id="castleStage">
+        <canvas id="castle" aria-label="Interactive low-poly castle rendered in WebGL"></canvas>
+        <div class="slogan" id="slogan" aria-hidden="false">
+          <strong class="word" data-ox="518" data-oy="-34.64">imagine</strong><span class="sep">,&nbsp;</span>
+          <strong class="word" data-ox="262.5" data-oy="34.65">build</strong><span class="sep">,&nbsp;</span>
+          <strong class="word" data-ox="-359.5" data-oy="103.95">tell</strong><span class="sep">.</span>
+        </div>
+        <svg class="drag-icon" width="81" height="81" viewBox="0 0 81 81" aria-hidden="true">
+          <circle cx="40.5" cy="40.5" r="39" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 7"/>
+          <path d="M40.5 24v20m0 0-6-6m6 6 6-6M31 54h19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="about-ui wrapper" id="aboutUi">
+        <p class="section-label about-ui__baseline">A branding &amp; web studio in Liège, crafting night-sky identities.</p>
+        <button type="button" class="cta-rounded-outer cta-rounded-outer--large" id="castleRing" aria-label="Customize the castle">
+          <svg viewBox="0 0 156 156" aria-hidden="true">
+            <defs><path id="ringCastle" d="M78 2a76 76 0 1 1-.01 0"/></defs>
+            <circle class="text-background" cx="78" cy="78" r="76"></circle>
+            <g class="text-container">
+              <text><textPath href="#ringCastle" startOffset="0">CUSTOMIZE THE CASTLE &#183; CUSTOMIZE THE CASTLE &#160;</textPath></text>
+            </g>
+          </svg>
+          <svg class="cta-rounded__icon" width="34" height="34" aria-hidden="true"><use href="#i-castle"></use></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════
+         4 · CTA — three-line display words + talk ring
+         ═══════════════════════════════════════════════════════ -->
+    <section class="cta-outer m-d wrapper" id="contact" aria-label="Contact call to action">
+      <div class="title-cta" aria-hidden="true">
+        <div class="cta__word">Let&rsquo;s</div>
+        <div class="cta__word">talk</div>
+        <div class="cta__word">about it.</div>
+      </div>
+      <p class="cta__headline section-label">New projects, collaborations, questions — all welcome.</p>
+      <a class="cta-rounded-outer cta-rounded-outer--large GAction" href="mailto:hello@example.studio" aria-label="Send us an email">
+        <svg viewBox="0 0 156 156" aria-hidden="true">
+          <defs><path id="ringTalk" d="M78 2a76 76 0 1 1-.01 0"/></defs>
+          <circle class="text-background" cx="78" cy="78" r="76"></circle>
+          <g class="text-container">
+            <text><textPath href="#ringTalk" startOffset="0">LET&rsquo;S TALK &#183; LET&rsquo;S TALK &#183; LET&rsquo;S TALK &#160;</textPath></text>
+          </g>
+        </svg>
+        <svg class="cta-rounded__icon" width="30" height="30" aria-hidden="true"><use href="#i-paper"></use></svg>
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ─────────────────────────────────────────────────────────
+       Footer (§Footer — 3 columns, socials, experiments, legals)
+       ───────────────────────────────────────────────────────── -->
+  <footer class="footer wrapper" aria-label="Site footer">
+    <div class="footer-cols row">
+
+      <div class="footer-links footer-info col-xxxs-12 col-l-4">
+        <strong class="footer-links__title">Studio</strong>
+        <address>
+          Rue des Tanneurs 12<br>
+          4000 Liège, Belgium
+        </address>
+        <a class="footer-links__map" href="#">Open the map
+          <svg class="btn__icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow"></use></svg>
+        </a>
+      </div>
+
+      <div class="footer-links footer-cta col-xxxs-12 col-l-4">
+        <strong class="footer-links__title">Stay close</strong>
+        <a class="btn--default GAction" href="#">
+          <span class="btn__label">Subscribe to our newsletter</span>
+          <svg class="btn__icon btn__icon--paper" width="28" height="28" aria-hidden="true"><use href="#i-paper"></use></svg>
+        </a>
+        <a class="footer-links__phone" href="tel:+32400000000">+32&nbsp;4&nbsp;000&nbsp;00&nbsp;00</a>
+        <div class="socials footer-cta__socials">
+          <a class="socials__link" href="#" aria-label="Facebook"><svg width="16" height="16" aria-hidden="true"><use href="#i-facebook"></use></svg></a>
+          <a class="socials__link" href="#" aria-label="LinkedIn"><svg width="16" height="16" aria-hidden="true"><use href="#i-linkedin"></use></svg></a>
+          <a class="socials__link" href="#" aria-label="Instagram"><svg width="16" height="16" aria-hidden="true"><use href="#i-instagram"></use></svg></a>
+          <a class="socials__link" href="#" aria-label="Dribbble"><svg width="16" height="16" aria-hidden="true"><use href="#i-dribbble"></use></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer-links footer-nav col-xxxs-12 col-l-4" aria-label="Footer navigation">
+        <strong class="footer-links__title">Explore</strong>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#work">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+    </div>
+
+    <nav class="footer-experiments" aria-label="Playable experiments">
+      <span class="section-label">Experiments</span>
+      <ul>
+        <li><a href="#">Carrot Jump</a></li>
+        <li><a href="#">Whac-a-Carrot</a></li>
+        <li><a href="#">Carrot Surfers</a></li>
+        <li><a href="#">Rabbit Run</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer-legals">
+      <a class="footer-legals__link" href="#">Privacy</a>
+      <a class="footer-legals__link" href="#">Terms</a>
+      <a class="footer-legals__link" href="#">General conditions</a>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> — Sample reconstruction for study purposes. All rights reserved.</span>
+      <a class="footer-bottom__badge" href="#top" aria-label="Back to top">
+        <svg class="icon" width="20" height="20" viewBox="0 0 35 35" aria-hidden="true"><use href="#i-logo"></use></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- ─────────────────────────────────────────────────────────
+       Cookie bar (§Cookie bar — inherits active palette)
+       ───────────────────────────────────────────────────────── -->
+  <section class="cookiebar-controls" id="cookiebar" hidden aria-label="Cookie preferences">
+    <p class="cookiebar__copy">A pinch of cookies keeps this demo running smoothly. Choose what you allow.</p>
+    <div class="cookiebar__actions">
+      <button type="button" class="cookiebar__link" data-consent="deny">Deny all</button>
+      <button type="button" class="cookiebar__pill cookiebar__pill--ghost" data-consent="selection">Confirm selection</button>
+      <button type="button" class="cookiebar__pill" data-consent="accept">Accept all</button>
+    </div>
+  </section>
+
+  <!-- Libraries (versions mirror the spec: Three.js r139, GSAP 3.11.0) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.0/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.0/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.139.2/three.min.js"></script>
+  <script src="../../js/epic/script.js"></script>
+</body>
+</html>

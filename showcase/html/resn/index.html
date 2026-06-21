@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="A monochrome WebGL design study of an interactive studio homepage — floating dark shards, a signature water-drop interaction, kinetic type and a single warm peach accent.">
+  <title>Resn · Creative Studio — Design Study</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 50'%3E%3Cpath fill='%23FFDA93' d='M18 0C18 0 0 22.4 0 33.2a18 17 0 0 0 36 0C36 22.4 18 0 18 0Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/resn/style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ==================== inline SVG spritemap ==================== -->
+  <svg class="spritemapSVG" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="icon-drop" viewBox="0 0 36.21 50">
+      <path d="M18.105 0C18.105 0 0 22.4 0 33.2a18.105 16.8 0 0 0 36.21 0C36.21 22.4 18.105 0 18.105 0Z"/>
+    </symbol>
+    <symbol id="icon-temp-menu" viewBox="0 0 18 18">
+      <rect x="0" y="2.5" width="18" height="1.6"/>
+      <rect x="0" y="8.2" width="18" height="1.6"/>
+      <rect x="0" y="13.9" width="18" height="1.6"/>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 18 18">
+      <path d="M1.5 1.5 16.5 16.5M16.5 1.5 1.5 16.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 12 14">
+      <path d="M0 0v14l12-7Z"/>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 14 10">
+      <path d="M9 0l5 5-5 5V6.8H0V3.2h9Z"/>
+    </symbol>
+    <symbol id="icon-fullscreen" viewBox="0 0 18 18">
+      <path d="M0 0h6v1.8H1.8V6H0Zm12 0h6v6h-1.8V1.8H12ZM0 12h1.8v4.2H6V18H0Zm16.2 0H18v6h-6v-1.8h4.2Z" fill-rule="evenodd"/>
+    </symbol>
+    <symbol id="icon-drag-arrows" viewBox="0 0 18 18">
+      <path d="M9 0l3 3.6H6Zm0 18L6 14.4h6ZM0 9l3.6-3v6Zm18 0-3.6 3V6Z"/>
+    </symbol>
+    <symbol id="icon-loading_ring" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor"
+              stroke-width="1.5" stroke-linecap="square"
+              stroke-dasharray="47 63" stroke-dashoffset="0"/>
+    </symbol>
+  </svg>
+
+  <!-- ==================== stage ==================== -->
+  <canvas id="webgl-canvas" class="background__shards" aria-hidden="true"></canvas>
+  <div class="drop-glow" aria-hidden="true"></div>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <!-- ==================== loader ==================== -->
+  <div class="loader" id="loader" role="status" aria-label="Loading experience">
+    <svg class="loader__drop icon-drop-svg" width="24" height="22" aria-hidden="true"><use href="#icon-drop"/></svg>
+    <div class="interactive_loading" id="loaderPercent">00%</div>
+    <div class="loader__bar">
+      <div class="bar-background"></div>
+      <div class="bar-progress" id="barProgress"></div>
+    </div>
+  </div>
+
+  <main id="stage">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero" aria-label="Intro">
+
+      <nav class="shell" aria-label="Shell controls">
+        <button class="shell__button shell__button--drop js-shell-btn" type="button"
+                data-action="drop" data-side="left" aria-haspopup="dialog">
+          <span class="button__hitarea" aria-hidden="true"></span>
+          <svg class="button__icon button__icon--drop" width="18" height="24" aria-hidden="true"><use href="#icon-drop"/></svg>
+          <span class="js-button__text button__text">Drop</span>
+        </button>
+
+        <button class="shell__button shell__button--menu js-shell-btn" type="button"
+                data-action="discover" data-side="right" aria-expanded="false" aria-controls="work-menu">
+          <span class="button__hitarea" aria-hidden="true"></span>
+          <svg class="button__icon" width="18" height="18" aria-hidden="true"><use href="#icon-temp-menu"/></svg>
+          <span class="js-button__text button__text">Discover</span>
+        </button>
+
+        <button class="shell__button shell__button--reel js-shell-btn" type="button"
+                data-action="reel" data-side="left" aria-haspopup="dialog" aria-controls="showreel">
+          <span class="button__hitarea" aria-hidden="true"></span>
+          <svg class="button__icon" width="15" height="17" aria-hidden="true"><use href="#icon-play"/></svg>
+          <span class="js-button__text button__text is-visible">Showreel</span>
+        </button>
+
+        <button class="shell__button shell__button--sound js-shell-btn is-muted" type="button"
+                data-action="audio" data-side="right" aria-pressed="false">
+          <span class="button__hitarea" aria-hidden="true"></span>
+          <span class="audio-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="js-button__text button__text">Audio</span>
+        </button>
+      </nav>
+
+      <h1 class="js-tagLine">Resn · Creative Studio<br><span class="tagLine-sub">Est. 2004</span></h1>
+
+      <aside class="awards-ticker" aria-label="Award tally">
+        <div class="awards-ticker__row"><span class="awards-ticker__name">FWA</span><span class="awards-ticker__count" data-count="27">00</span></div>
+        <div class="awards-ticker__row"><span class="awards-ticker__name">Awwwards</span><span class="awards-ticker__count" data-count="34">00</span></div>
+        <div class="awards-ticker__row"><span class="awards-ticker__name">Webby</span><span class="awards-ticker__count" data-count="06">00</span></div>
+        <div class="awards-ticker__row"><span class="awards-ticker__name">D&amp;AD</span><span class="awards-ticker__count" data-count="11">00</span></div>
+        <div class="awards-ticker__row"><span class="awards-ticker__name">One Show</span><span class="awards-ticker__count" data-count="09">00</span></div>
+        <div class="awards-ticker__row"><span class="awards-ticker__name">Cannes Lions</span><span class="awards-ticker__count" data-count="05">00</span></div>
+      </aside>
+
+      <div class="interactive_bar">
+        <div class="interactive_bar_hit" id="barHit" role="button" tabindex="0" aria-label="Cycle background scene, 5 of 5 shown one at a time"></div>
+        <div class="interactive_bar_line" aria-hidden="true"></div>
+        <div class="interactive_bar_circle" id="barCircle" aria-hidden="true"><i></i></div>
+        <div class="interactive_bar_counter" aria-hidden="true">
+          <span class="counter-digit" id="barIndex">01</span><em></em><span class="counter-digit">05</span>
+        </div>
+        <p class="interactive_bar_msg">Tap the line · Shift the world beneath</p>
+      </div>
+    </section>
+
+    <!-- ============ DISCOVER MENU ============ -->
+    <section class="work-menu-overlay" id="work-menu" role="dialog" aria-modal="false" aria-label="Discover menu" aria-hidden="true">
+      <div class="work__menu-archive-btn">
+        <ul class="work__menu-list">
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="all">
+            <span class="label">View All Projects</span>
+            <span class="underline underline--animate" aria-hidden="true"></span>
+            <span class="underline underline--fade" aria-hidden="true"></span>
+          </button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Activation</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Animation</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Branding</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Content</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Creative Strategy</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Design</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Development</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Games</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+          <li><button class="work__menu-list-btn" type="button" data-menu-action="cat"><span class="label">Motion</span><span class="underline underline--animate" aria-hidden="true"></span><span class="underline underline--fade" aria-hidden="true"></span></button></li>
+        </ul>
+        <button class="work__menu-close" type="button" data-menu-close aria-label="Close menu">
+          <svg width="18" height="18" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ SHOWREEL ============ -->
+    <section class="reel-page" id="showreel" role="dialog" aria-label="Showreel" aria-hidden="true">
+      <div class="reel-stage">
+        <div class="reel-art" aria-hidden="true">
+          <span class="reel-ring reel-ring--1"></span>
+          <span class="reel-ring reel-ring--2"></span>
+          <span class="reel-ring reel-ring--3"></span>
+          <span class="reel-scanlines"></span>
+          <span class="reel-frame"></span>
+        </div>
+        <button class="reel-play" id="reelPlay" type="button" aria-pressed="false">
+          <svg class="reel-play__icon" width="14" height="16" aria-hidden="true"><use href="#icon-play"/></svg>
+          <span class="button__text reel-play__label">Play Reel</span>
+        </button>
+        <div class="reel-hud" aria-hidden="true">
+          <span class="reel-timecode" id="reelTimecode">00:00 / 01:12</span>
+          <span class="reel-progress"><i id="reelProgressBar"></i></span>
+          <svg class="reel-fs" width="18" height="18" aria-hidden="true"><use href="#icon-fullscreen"/></svg>
+        </div>
+      </div>
+      <button class="close-control" type="button" data-close="showreel">
+        <span class="button__text">Close Showreel</span>
+        <span class="button__divider" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <!-- ============ PROJECT ============ -->
+    <section class="project-page" id="project-page" role="dialog" aria-label="Featured project" aria-hidden="true">
+      <div class="project-scroll">
+        <article class="project-inner">
+          <header class="project-poster" aria-hidden="true">
+            <span class="poster-shard poster-shard--a"></span>
+            <span class="poster-shard poster-shard--b"></span>
+            <span class="poster-shard poster-shard--c"></span>
+            <svg class="poster-drop" width="120" height="166" viewBox="0 0 36.21 50"><use href="#icon-drop"/></svg>
+          </header>
+          <div class="project-meta">
+            <p><span class="meta-key">Client</span><span class="meta-val">The Museum of Light</span></p>
+            <p><span class="meta-key">Date</span><span class="meta-val">May · 2025</span></p>
+            <p><span class="meta-key">Role</span><span class="meta-val">Concept · Build · Motion</span></p>
+            <p><span class="meta-key">Platforms</span><span class="meta-val">Desktop · Tablet · Mobile</span></p>
+          </div>
+          <h2 class="project-headline">Tracing Light — an exhibit you sketch into being</h2>
+          <p class="project-text">A gallery piece that turns visitors' gestures into luminous
+            line work. Every stroke bends the projected geometry in real time, so the room
+            slowly redraws itself through the hands of its audience.</p>
+          <div class="project-gallery" aria-hidden="true">
+            <span class="gallery-cell gallery-cell--1"></span>
+            <span class="gallery-cell gallery-cell--2"></span>
+            <span class="gallery-cell gallery-cell--3"></span>
+          </div>
+          <p class="project-text project-text--secondary">Built as a single continuous WebGL
+            canvas: refraction shaders for the glass cases, a particle pass for the dust,
+            and a choreographed audio bed keyed to drawing speed.</p>
+          <a class="project-link" href="#" data-dead>
+            <span>Visit the live piece</span>
+            <svg width="14" height="10" aria-hidden="true"><use href="#icon-arrow"/></svg>
+          </a>
+        </article>
+      </div>
+      <button class="close-control" type="button" data-close="project">
+        <span class="button__text">Close Project</span>
+        <span class="button__divider" aria-hidden="true"></span>
+      </button>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Tāmaki Makaurau · Aotearoa — an independent study recreation, not affiliated with the original studio.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="../../js/resn/script.js"></script>
+</body>
+</html>

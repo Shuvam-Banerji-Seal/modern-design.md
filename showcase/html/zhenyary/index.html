@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Showcase — Art-Director Portfolio Reel</title>
+  <meta name="description" content="A standalone recreation of a cinematic, typography-driven art-director portfolio reel: split-screen hero reveal, per-character service list, pinned case studies, and a full-bleed contact panel." />
+  <meta name="theme-color" content="#DBD5C9" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 0 L27.6 14 L38 6 L31 16 L44 16 L31.5 21 L43 30 L30 25.5 L31.5 39 L24 27 L16.5 39 L18 25.5 L5 30 L16.5 21 L4 16 L17 16 L10 6 L20.4 14 Z' fill='%23F93700'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Archivo:wght@300;400;500&display=swap" />
+  <link rel="stylesheet" href="../../css/zhenyary/style.css" />
+</head>
+<body class="no-touch loading">
+
+  <!-- ============================================================
+       Loader — black veil + red/pink circles sweeping in
+       ============================================================ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__bg"></div>
+    <svg class="loader__circle loader__circle--red" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="20" fill="#F93700"></circle>
+    </svg>
+    <svg class="loader__circle loader__circle--pink" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="20" fill="#F9DDDD"></circle>
+    </svg>
+    <span class="loader__greet">Hey!</span>
+  </div>
+
+  <!-- ============================================================
+       Custom cursor — 100px stroked follower ring
+       ============================================================ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg viewBox="0 0 100 100" class="cursor__ring">
+      <circle cx="50" cy="50" r="49" fill="none" stroke="#191919" stroke-width="2"></circle>
+    </svg>
+  </div>
+
+  <!-- ============================================================
+       Fixed top nav
+       ============================================================ -->
+  <nav class="topnav nude" id="topnav" aria-label="Primary">
+    <a href="#home" class="topnav__mark topnav__mark--edge" aria-label="Back to start">
+      <svg viewBox="0 0 20 21" aria-hidden="true">
+        <path d="M3 3 L17 18" stroke="#191919" stroke-width="2" fill="none"></path>
+        <path d="M17 3 L3 18" stroke="#191919" stroke-width="2" fill="none"></path>
+      </svg>
+    </a>
+    <ul class="topnav__links">
+      <li><a href="#work" class="topnav__link"><span class="topnav__label">Work</span><span class="topnav__caption">Cases</span></a></li>
+      <li><a href="#services" class="topnav__link"><span class="topnav__label">Services</span><span class="topnav__caption">Practice</span></a></li>
+      <li><a href="#about" class="topnav__link"><span class="topnav__label">About</span><span class="topnav__caption">Studio</span></a></li>
+      <li><a href="#contact" class="topnav__link"><span class="topnav__label">Contact</span><span class="topnav__caption">Say hi</span></a></li>
+    </ul>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile nav overlay -->
+  <div class="nav-mobile" id="navMobile" aria-hidden="true">
+    <button class="nav-mobile__close" id="navClose" type="button" aria-label="close">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M6 6 L22 22 M22 6 L6 22" stroke="#191919" stroke-width="1" fill="none"></path>
+      </svg>
+    </button>
+    <ul class="nav-mobile__list">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+
+    <!-- ==========================================================
+         Hero — fullscreen portrait + split-screen H1 reveal
+         ========================================================== -->
+    <article class="home" id="home">
+      <div class="hero-stage" id="heroStage">
+        <div class="portrait" id="portrait">
+          <!-- Abstract B&W bust drawn in SVG (no external images) -->
+          <svg class="portrait__base" viewBox="0 0 535 592" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Monochrome portrait artwork">
+            <defs>
+              <linearGradient id="pBg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#E4DFD6"></stop>
+                <stop offset=".55" stop-color="#BDB6AA"></stop>
+                <stop offset="1" stop-color="#7E786E"></stop>
+              </linearGradient>
+              <linearGradient id="pBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#33332F"></stop>
+                <stop offset="1" stop-color="#0E0E0D"></stop>
+              </linearGradient>
+              <radialGradient id="pGlow" cx=".5" cy=".34" r=".62">
+                <stop offset="0" stop-color="#F5F2EB" stop-opacity=".85"></stop>
+                <stop offset="1" stop-color="#F5F2EB" stop-opacity="0"></stop>
+              </radialGradient>
+              <filter id="grain">
+                <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence>
+                <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0"></feColorMatrix>
+              </filter>
+            </defs>
+            <rect width="535" height="592" fill="url(#pBg)"></rect>
+            <ellipse cx="268" cy="210" rx="165" ry="180" fill="url(#pGlow)"></ellipse>
+            <path d="M52 592 C70 462 150 405 236 390 L300 390 C386 405 466 462 484 592 Z" fill="url(#pBody)"></path>
+            <rect x="228" y="320" width="80" height="92" rx="30" fill="url(#pBody)"></rect>
+            <ellipse cx="268" cy="240" rx="83" ry="103" fill="url(#pBody)"></ellipse>
+            <ellipse cx="293" cy="222" rx="45" ry="66" fill="#57534B" opacity=".33"></ellipse>
+            <rect width="535" height="592" filter="url(#grain)" opacity=".55"></rect>
+          </svg>
+          <!-- Warm "front" plate revealed inside the moving lens -->
+          <svg class="portrait__front" viewBox="0 0 535 592" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="535" height="592" fill="#DED5C4"></rect>
+            <path d="M52 592 C70 462 150 405 236 390 L300 390 C386 405 466 462 484 592 Z" fill="#191919"></path>
+            <ellipse cx="268" cy="240" rx="83" ry="103" fill="#2A2622"></ellipse>
+            <ellipse cx="293" cy="222" rx="45" ry="66" fill="#8A5A3B" opacity=".55"></ellipse>
+          </svg>
+          <span class="portrait__lens" aria-hidden="true"></span>
+        </div>
+
+        <h1 class="home-title">
+          <span class="half half--left"><span>Zhenya&nbsp;</span></span><span class="half half--right"><span>Rynzhuk</span></span>
+        </h1>
+
+        <button class="play-btn" id="playBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 100 100" class="play-btn__ring" aria-hidden="true">
+            <circle cx="50" cy="50" r="49" fill="none" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+          <span class="play-btn__label">Play Showreel</span>
+        </button>
+
+        <div class="hint" id="hint">
+          <button class="hint__btn" id="hintBtn" type="button" aria-expanded="false">
+            <svg viewBox="0 0 48 48" class="star" aria-hidden="true">
+              <path d="M24 0 L27.6 14 L38 6 L31 16 L44 16 L31.5 21 L43 30 L30 25.5 L31.5 39 L24 27 L16.5 39 L18 25.5 L5 30 L16.5 21 L4 16 L17 16 L10 6 L20.4 14 Z" fill="#F93700"></path>
+            </svg>
+            <span class="hint__text">Click click</span>
+          </button>
+          <ul class="hint__list" id="hintList">
+            <li>Art direction</li>
+            <li>Digital production</li>
+            <li>Branding</li>
+          </ul>
+        </div>
+
+        <footer class="hero-footer">
+          <button class="toggle toggle--red" id="toggleRed" type="button">In Red<span class="toggle__line toggle__line--left"></span></button>
+          <ul class="socials" id="socials">
+            <li><a href="#" rel="noopener">Dribbble</a></li>
+            <li><a href="#" rel="noopener">Behance</a></li>
+            <li><a href="#" rel="noopener">Twitter</a></li>
+          </ul>
+          <button class="toggle toggle--nude active" id="toggleLight" type="button">In Light<span class="toggle__line toggle__line--right"></span></button>
+        </footer>
+      </div>
+    </article>
+
+    <!-- ==========================================================
+         Gems — giant typographic services list
+         ========================================================== -->
+    <article class="gems" id="services">
+      <p class="gems__caption strong-caption">My main services</p>
+      <div class="gems__lines">
+        <div class="gems-line">
+          <span class="word">Art direction</span>
+          <svg viewBox="0 0 48 48" class="star" aria-hidden="true"><use href="#starGlyph"></use></svg>
+          <span class="word">Product design</span>
+        </div>
+        <div class="gems-line gems-line--offset">
+          <span class="word word--underline">Visual design</span>
+          <svg viewBox="0 0 48 48" class="star" aria-hidden="true"><use href="#starGlyph"></use></svg>
+          <span class="word">Mobile &amp; web</span>
+          <svg viewBox="0 0 48 48" class="star" aria-hidden="true"><use href="#starGlyph"></use></svg>
+          <span class="word">Interaction</span>
+        </div>
+        <div class="gems-line">
+          <span class="word">Animation</span>
+          <svg viewBox="0 0 48 48" class="star" aria-hidden="true"><use href="#starGlyph"></use></svg>
+          <span class="word">Branding</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==========================================================
+         Works — pinned case-study strip (200vh)
+         ========================================================== -->
+    <section class="works" id="work">
+      <article class="work work--first">
+        <div class="work__left work__left--white">
+          <figure class="work__figure work__figure--tall" role="img" aria-label="Abstract product artwork for Calma">
+            <svg viewBox="0 0 242 268" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="242" height="268" fill="#EFEBE3"></rect>
+              <circle cx="121" cy="104" r="58" fill="#F93700" opacity=".88"></circle>
+              <circle cx="121" cy="104" r="58" fill="none" stroke="#191919" stroke-width="2"></circle>
+              <rect x="42" y="176" width="158" height="12" fill="#191919"></rect>
+              <rect x="42" y="200" width="110" height="12" fill="#191919" opacity=".35"></rect>
+              <path d="M0 250 Q60 232 121 250 T242 250 V268 H0 Z" fill="#DBD5C9"></path>
+            </svg>
+          </figure>
+          <h3 class="work-h3 mobile-anime">Calma</h3>
+          <p class="work-type mobile-anime">Wellness product · App</p>
+        </div>
+        <div class="work__right work__right--cool">
+          <div class="letter-container" aria-hidden="true"><span class="work-letter">C</span></div>
+          <div class="dot-container" aria-hidden="true"><span class="dot"></span></div>
+          <div class="work-text">
+            <h4 class="work-title mobile-anime">A breathing companion tuned for slow evenings.</h4>
+            <ul class="work-roles mobile-anime">
+              <li>Art direction</li>
+              <li>Product design</li>
+              <li>Motion</li>
+            </ul>
+            <p class="work-intro mobile-anime">A calm interface system where every transition exhales — built around generous whitespace and one confident accent.</p>
+            <a class="check-link" href="#">Check full case&nbsp;+</a>
+          </div>
+          <figure class="work-strip" role="img" aria-label="Wide interface artwork band">
+            <svg viewBox="0 0 480 189" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="480" height="189" fill="#E7E3DA"></rect>
+              <path d="M0 140 Q120 90 240 130 T480 120 V189 H0 Z" fill="#CFC8BA"></path>
+              <circle cx="380" cy="64" r="34" fill="#F2F2F2" stroke="#191919" stroke-width="2"></circle>
+              <rect x="36" y="44" width="180" height="10" fill="#191919"></rect>
+              <rect x="36" y="66" width="120" height="10" fill="#191919" opacity=".4"></rect>
+            </svg>
+          </figure>
+        </div>
+      </article>
+
+      <article class="work work--second">
+        <div class="work__left work__left--linen">
+          <figure class="work__figure work__figure--tall" role="img" aria-label="Abstract identity artwork for Rove">
+            <svg viewBox="0 0 242 268" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="242" height="268" fill="#DED5C4"></rect>
+              <path d="M30 238 L121 40 L212 238 Z" fill="none" stroke="#191919" stroke-width="2"></path>
+              <path d="M66 238 L121 118 L176 238 Z" fill="#191919"></path>
+              <circle cx="121" cy="86" r="10" fill="#F93700"></circle>
+              <rect x="30" y="252" width="182" height="4" fill="#191919"></rect>
+            </svg>
+          </figure>
+          <h3 class="work-h3 work-h3--invert mobile-anime">Rove</h3>
+          <p class="work-type work-type--invert mobile-anime">Travel brand · Identity &amp; web</p>
+        </div>
+        <div class="work__right work__right--red">
+          <div class="letter-container" aria-hidden="true"><span class="work-letter">R</span></div>
+          <div class="dot-container" aria-hidden="true"><span class="dot dot--invert"></span></div>
+          <div class="work-text work-text--invert">
+            <h4 class="work-title work-title--invert mobile-anime">A wanderlust identity that folds maps into letters.</h4>
+            <ul class="work-roles work-roles--invert mobile-anime">
+              <li>Art direction</li>
+              <li>Branding</li>
+              <li>Typography</li>
+            </ul>
+            <p class="work-intro work-intro--invert mobile-anime">A serif-led identity system for a travel studio — contour lines, ticket stubs, and a red kept for departures only.</p>
+            <a class="check-link check-link--invert" href="#">Check full case&nbsp;+</a>
+          </div>
+          <figure class="work-strip" role="img" aria-label="Wide brand artwork band">
+            <svg viewBox="0 0 480 189" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="480" height="189" fill="#E04A16"></rect>
+              <path d="M0 96 Q120 40 240 96 T480 96 V189 H0 Z" fill="#C93B0C"></path>
+              <circle cx="96" cy="56" r="26" fill="none" stroke="#FFFFFF" stroke-width="2"></circle>
+              <path d="M210 132 L330 132 M290 102 L330 132 L290 162" stroke="#FFFFFF" stroke-width="2" fill="none"></path>
+            </svg>
+          </figure>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==========================================================
+         WorksLink — oversized CTA
+         ========================================================== -->
+    <div class="workslink" id="workslink">
+      <a href="#work" class="workslink__a">All cases here</a>
+    </div>
+
+    <!-- ==========================================================
+         Thanks — italic credit
+         ========================================================== -->
+    <article class="thanks" id="about">
+      <p class="thanks__p">Set in type by an art director, engineered with care by a patient friend.</p>
+    </article>
+
+    <!-- ==========================================================
+         Contact — fullscreen red panel
+         ========================================================== -->
+    <article class="contact" id="contact">
+      <div class="contact__lines">
+        <div class="contact-line contact-line--face">
+          <svg viewBox="0 0 165 165" class="smiley" aria-hidden="true">
+            <circle cx="82.5" cy="82.5" r="80" fill="none" stroke="#FFFFFF" stroke-width="2"></circle>
+            <circle cx="58" cy="66" r="4" fill="#FFFFFF"></circle>
+            <circle cx="107" cy="66" r="4" fill="#FFFFFF"></circle>
+            <path d="M45 95 Q82.5 138 120 95" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+          </svg>
+        </div>
+        <div class="contact-line contact-line--big">
+          <p class="contact-big">Let&rsquo;s make <em>something</em> great!</p>
+        </div>
+        <div class="contact-line contact-line--mail">
+          <a class="contact-mail" href="mailto:hey@example.com">
+            <span class="contact-mail__text">hey@example.com</span>
+            <svg viewBox="0 0 132 89" class="contact-arrow arrow-a" aria-hidden="true">
+              <path d="M2 44.5 H118 M74 6 L118 44.5 L74 83" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+            </svg>
+            <svg viewBox="0 0 132 89" class="contact-arrow arrow-b" aria-hidden="true">
+              <path d="M2 44.5 H118 M74 6 L118 44.5 L74 83" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+            </svg>
+            <svg viewBox="0 0 132 89" class="contact-arrow arrow-c" aria-hidden="true">
+              <path d="M2 44.5 H118 M74 6 L118 44.5 L74 83" fill="none" stroke="#FFFFFF" stroke-width="2"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="contact-line contact-line--tail">
+          <p class="contact-big contact-big--small">for / collaborations.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- ============================================================
+       Site footer
+       ============================================================ -->
+  <footer class="sitefoot">
+    <p class="strong-caption">Sample showcase &middot; rebuilt from websites/zhenyary/design.md</p>
+  </footer>
+
+  <!-- ============================================================
+       Video overlay — showreel modal (canvas placeholder reel)
+       ============================================================ -->
+  <div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="Showreel" aria-hidden="true">
+    <button class="video-close" id="videoClose" type="button" aria-label="close">
+      <svg viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M6 6 L22 22 M22 6 L6 22" stroke="#FFF" stroke-width="1" fill="none"></path>
+      </svg>
+    </button>
+    <div class="video-frame">
+      <canvas id="reelCanvas" width="960" height="540" aria-label="Animated showreel placeholder"></canvas>
+      <p class="video-caption strong-caption">Showreel placeholder &middot; canvas loop</p>
+    </div>
+  </div>
+
+  <!-- Shared glyph defs -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <g id="starGlyph"><path d="M24 0 L27.6 14 L38 6 L31 16 L44 16 L31.5 21 L43 30 L30 25.5 L31.5 39 L24 27 L16.5 39 L18 25.5 L5 30 L16.5 21 L4 16 L17 16 L10 6 L20.4 14 Z" fill="#F93700"></path></g>
+    </defs>
+  </svg>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="../../js/zhenyary/script.js"></script>
+</body>
+</html>

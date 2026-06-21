@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bureau Cool — Studio Study</title>
+  <meta name="description" content="Standalone study of an editorial studio one-pager: warm grey field, clashing monospaced typefaces, pill controls, draggable imagery, marquee loops and a black object-store panel.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23DEDEDE'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23000000'/%3E%3C/svg%3E">  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/bureau-cool/style.css">
+</head>
+<body>
+  <a class="skip-link smallsans" href="#main">SKIP TO CONTENT</a>
+
+  <header class="site-header" id="siteHeader">
+    <a class="header-mark smallserif" href="#start" aria-label="Back to top">B—C</a>
+    <nav class="header-nav" aria-label="Primary">
+      <button class="pill" type="button" data-scroll-to="#projects">
+        <span class="pill-chrome" aria-hidden="true"></span>
+        <span class="pill-label smallsans">PROJECTS</span>
+      </button>
+      <button class="pill" type="button" data-scroll-to="#information">
+        <span class="pill-chrome" aria-hidden="true"></span>
+        <span class="pill-label smallsans">INFORMATION</span>
+      </button>
+      <button class="pill" type="button" data-scroll-to="#shop" aria-label="Shop, new items">
+        <span class="pill-chrome" aria-hidden="true"></span>
+        <span class="pill-label smallsans">SHOP /0000</span>
+        <span class="count-badge is-red" id="navCartBadge" hidden>0</span>
+      </button>
+      <button class="pill" type="button" id="cardToggle" aria-pressed="true">
+        <span class="pill-chrome" aria-hidden="true"></span>
+        <span class="pill-label smallsans">CARD</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="hero" id="start" aria-label="Introduction">
+      <a class="recent-marquee" href="#shop" aria-label="Shop update announcement, jump to shop section">
+        <div class="recent-marquee-window">
+          <div class="recent-marquee-track smallsans" data-marquee>
+            <span>SHOP UPDATE — NEW OBJECTS IN <em>/0000</em> — TAP TO BROWSE — </span>
+            <span>SHOP UPDATE — NEW OBJECTS IN <em>/0000</em> — TAP TO BROWSE — </span>
+          </div>
+        </div>
+      </a>
+
+      <div class="hero-block" data-hero-stagger>
+        <h1 class="bigserif uppercase">Bureau Cool</h1>
+        <p class="bigsans uppercase hero-sub">An independent design studio &amp; digital partner<span class="caret" aria-hidden="true">▌</span></p>
+        <div class="hero-actions">
+          <button class="pill" type="button" data-scroll-to="#projects">
+            <span class="pill-chrome" aria-hidden="true"></span>
+            <span class="pill-label smallsans">PROJECTS</span>
+          </button>
+          <button class="pill" type="button" data-scroll-to="#information">
+            <span class="pill-chrome" aria-hidden="true"></span>
+            <span class="pill-label smallsans">INFORMATION</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-foot smallsans" aria-hidden="true">
+        <span class="hero-foot-item">
+          <span class="dot-btn dot-btn--static"><svg viewBox="0 0 10 10" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 1l4 4-4 4"/></svg></span>
+          SCROLL
+        </span>
+        <span class="hero-foot-item smallserif uppercase">ONE-PAGE INDEX · MMXXVI</span>
+      </div>
+    </section>
+
+    <section class="work-section" id="projects" aria-labelledby="workHeading">
+      <div class="work-head group" data-reveal>
+        <span class="entry-dot entry-dot--inline" aria-hidden="true"></span>
+        <h2 class="smallsans uppercase" id="workHeading">SELECTED WORK — 2023 → 2026</h2>
+        <span class="work-hint smallsans uppercase" aria-hidden="true">DRAG ↔</span>
+        <div class="rail-arrows">
+          <button class="dot-btn" type="button" id="railPrev" aria-label="Scroll work list backwards">
+            <svg viewBox="0 0 10 10" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 1L3 5l4 4"/></svg>
+          </button>
+          <button class="dot-btn" type="button" id="railNext" aria-label="Scroll work list forwards">
+            <svg viewBox="0 0 10 10" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 1l4 4-4 4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-viewport">
+        <ul class="rail" id="rail" tabindex="0" aria-label="Project list, horizontally scrollable">
+
+          <li class="project-card" data-reveal>
+            <a class="project-link basic-hover" href="#projects" aria-label="Run Capital, motion and installation, 2024">
+              <div class="card-media cover-a">
+                <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>FILM — 00:42</span>
+              </div>
+              <div class="card-caption">
+                <span class="proj-meta smallserif uppercase">01 · MOTION / INSTALLATION · 2024</span>
+                <h3 class="midserif uppercase">RUN CAPITAL</h3>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-reveal>
+            <a class="project-link basic-hover" href="#projects" aria-label="Long Play, identity and web for a record label, 2024">
+              <div class="card-media cover-b">
+                <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>WEB / 3D</span>
+              </div>
+              <div class="card-caption">
+                <span class="proj-meta smallserif uppercase">02 · IDENTITY / WEB · 2024</span>
+                <h3 class="midserif uppercase">LONG PLAY</h3>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-reveal>
+            <a class="project-link basic-hover" href="#projects" aria-label="Night Market, interactive festival platform, 2025">
+              <div class="card-media cover-c">
+                <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>LIVE — 72H</span>
+              </div>
+              <div class="card-caption">
+                <span class="proj-meta smallserif uppercase">03 · INTERACTIVE / WEB · 2025</span>
+                <h3 class="midserif uppercase">NIGHT MARKET</h3>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-reveal>
+            <a class="project-link basic-hover" href="#projects" aria-label="Field Notes, gallery archive tool, 2023">
+              <div class="card-media cover-d">
+                <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>ARCHIVE</span>
+              </div>
+              <div class="card-caption">
+                <span class="proj-meta smallserif uppercase">04 · EDITORIAL / WEB · 2023</span>
+                <h3 class="midserif uppercase">FIELD NOTES</h3>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-reveal>
+            <a class="project-link basic-hover" href="#projects" aria-label="Soft Machine, product configurator, 2025">
+              <div class="card-media cover-e">
+                <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>CONFIGURATOR</span>
+              </div>
+              <div class="card-caption">
+                <span class="proj-meta smallserif uppercase">05 · 3D / INTERACTIVE · 2025</span>
+                <h3 class="midserif uppercase">SOFT MACHINE</h3>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-reveal>
+            <a class="project-link basic-hover" href="#projects" aria-label="Echo Hall, spatial sound installation, 2026">
+              <div class="card-media cover-f">
+                <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>INSTALLATION</span>
+              </div>
+              <div class="card-caption">
+                <span class="proj-meta smallserif uppercase">06 · SOUND / SPACE · 2026</span>
+                <h3 class="midserif uppercase">ECHO HALL</h3>
+              </div>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <section class="ticker-band" aria-label="Studio status ticker">
+      <p class="ticker smallserif uppercase" data-marquee>
+        <span>OPEN FOR COMMISSIONS ● SPRING 2026 ● BRANDS ● ARTISTS ● INSTITUTIONS ● </span>
+        <span>OPEN FOR COMMISSIONS ● SPRING 2026 ● BRANDS ● ARTISTS ● INSTITUTIONS ● </span>
+      </p>
+    </section>
+
+    <section class="shop-panel" id="shop" aria-labelledby="shopHeading">
+      <div class="shop-frame">
+        <div class="shop-chiprow">
+          <span class="chip smallsans"><span class="chip-dot" aria-hidden="true"></span>/0000 — OBJECT STORE</span>
+          <span class="shop-note smallsans uppercase">PAN THE FIELD WITH YOUR POINTER</span>
+        </div>
+
+        <h2 class="bigsans uppercase shop-title" id="shopHeading">Objects</h2>
+
+        <ul class="product-grid">
+          <li class="product-tile" data-reveal>
+            <div class="obj obj-a" role="img" aria-label="Generated artwork, grey tile number one"></div>
+            <div class="tile-row smallsans uppercase"><span>TILE NO.1</span><span>€40</span></div>
+            <button class="pill pill--dark pill--small" type="button" data-add>
+              <span class="pill-chrome" aria-hidden="true"></span>
+              <span class="pill-label smallsans">ADD</span>
+            </button>
+          </li>
+          <li class="product-tile" data-reveal>
+            <div class="obj obj-b" role="img" aria-label="Generated artwork, striped grip weight"></div>
+            <div class="tile-row smallsans uppercase"><span>GRIP WEIGHT</span><span>€25</span></div>
+            <button class="pill pill--dark pill--small" type="button" data-add>
+              <span class="pill-chrome" aria-hidden="true"></span>
+              <span class="pill-label smallsans">ADD</span>
+            </button>
+          </li>
+          <li class="product-tile" data-reveal>
+            <div class="obj obj-c" role="img" aria-label="Generated artwork, halftone poster print"></div>
+            <div class="tile-row smallsans uppercase"><span>POSTER 000</span><span>€15</span></div>
+            <button class="pill pill--dark pill--small" type="button" data-add>
+              <span class="pill-chrome" aria-hidden="true"></span>
+              <span class="pill-label smallsans">ADD</span>
+            </button>
+          </li>
+        </ul>
+
+        <button class="pill pill--dark reload-pill" type="button" id="reloadShop">
+          <span class="pill-chrome" aria-hidden="true"></span>
+          <span class="pill-label smallsans">RELOAD STOCK</span>
+        </button>
+
+        <div class="shop-loader" id="shopLoader" aria-live="polite" aria-label="Loading objects">
+          <span class="spinner" style="font-size:55px;" aria-hidden="true">
+            <span class="spinner-blade"></span><span class="spinner-blade"></span>
+            <span class="spinner-blade"></span><span class="spinner-blade"></span>
+            <span class="spinner-blade"></span><span class="spinner-blade"></span>
+            <span class="spinner-blade"></span><span class="spinner-blade"></span>
+            <span class="spinner-blade"></span><span class="spinner-blade"></span>
+            <span class="spinner-blade"></span><span class="spinner-blade"></span>
+          </span>
+        </div>
+
+        <div class="cart-indicator" id="cartIndicator" aria-live="polite">
+          <span class="smallsans uppercase">CART [<span id="cartCount">0</span>]</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-section" id="information" aria-labelledby="infoHeading">
+      <h2 class="info-b bigsans uppercase" id="infoHeading" data-reveal>
+        A SMALL STUDIO FOR CAREFULLY BUILT, SLIGHTLY STRANGE THINGS ON THE WEB.
+      </h2>
+
+      <p class="info-s smallsans" data-reveal>
+        We work as a long-term partner for brands, artists and cultural
+        institutions. The practice covers direction, identity and code, and it
+        favours plain surfaces, honest materials and typography that does the
+        talking. Every engagement starts with a conversation and ends with
+        something you can click, hold or walk into.
+      </p>
+
+      <div class="contact-row" data-reveal>
+        <a class="pill" href="mailto:hello@example.studio">
+          <span class="pill-chrome" aria-hidden="true"></span>
+          <span class="pill-label smallsans">MAIL</span>
+        </a>
+        <a class="basic-hover contact-link smallsans uppercase" href="#information">INSTAGRAM ↗</a>
+        <a class="basic-hover contact-link smallsans uppercase" href="#information">NEWSLETTER ↗</a>
+      </div>
+
+      <div class="info-grid" data-reveal>
+        <div class="info-col">
+          <h3 class="smallsans uppercase info-col-title">SERVICES</h3>
+          <ul class="flat-list smallsans uppercase">
+            <li>ART DIRECTION</li>
+            <li>IDENTITY SYSTEMS</li>
+            <li>WEB DESIGN + BUILD</li>
+            <li>INTERACTIVE / 3D</li>
+            <li>MOTION + ANIMATION</li>
+            <li>CREATIVE DEVELOPMENT</li>
+          </ul>
+        </div>
+        <div class="info-col">
+          <h3 class="smallsans uppercase info-col-title">CLIENTS</h3>
+          <ul class="flat-list smallsans uppercase">
+            <li>SPORTSWEAR HOUSES</li>
+            <li>INDEPENDENT LABELS</li>
+            <li>GALLERIES + MUSEUMS</li>
+            <li>PUBLISHING GROUPS</li>
+            <li>PRODUCT STARTUPS</li>
+            <li>FESTIVAL ORGANISERS</li>
+          </ul>
+        </div>
+        <div class="info-col">
+          <h3 class="smallsans uppercase info-col-title">FEATURED IN</h3>
+          <ul class="flat-list smallsans uppercase">
+            <li>PORTFOLIO INDEXES</li>
+            <li>TYPE SURVEYS</li>
+            <li>DESIGN ANNUALS</li>
+            <li>STUDIO INTERVIEWS</li>
+            <li>SCHOOL TALKS</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="blockt" data-reveal>
+        <h3 class="smallsans uppercase blockt-title">INTERNSHIPS</h3>
+        <p class="blockt-body smallserif">
+          Studying hard and curious about how a studio really runs? Write to us.
+          We keep two desks open each year for dedicated learners who want to
+          ship real work with us.
+        </p>
+      </div>
+
+      <div class="features" data-reveal>
+        <h3 class="smallsans uppercase features-title">PRESS FEATURES</h3>
+        <ul class="features-list">
+          <li class="feature-row">
+            <span class="feature-date smallserif">2026-05-14</span>
+            <a class="basic-hover smallsans uppercase" href="#information">PORTFOLIO INDEX — SITE OF THE DAY</a>
+          </li>
+          <li class="feature-row">
+            <span class="feature-date smallserif">2025-11-02</span>
+            <a class="basic-hover smallsans uppercase" href="#information">TYPE SURVEY — MONO SPOTLIGHT</a>
+          </li>
+          <li class="feature-row">
+            <span class="feature-date smallserif">2025-03-19</span>
+            <a class="basic-hover smallsans uppercase" href="#information">SCREEN / CRAFT — STUDIO VISIT</a>
+          </li>
+          <li class="feature-row">
+            <span class="feature-date smallserif">2024-09-30</span>
+            <a class="basic-hover smallsans uppercase" href="#information">GRID REVIEW — NOTES ON ONE-PAGERS</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <span class="smallserif uppercase footer-note">© <span id="yearNow">2026</span> — STUDY RECREATION, NOT AFFILIATED</span>
+    <span class="smallsans uppercase footer-clock" id="footerClock" aria-label="Local time">00:00:00</span>
+    <button class="pill" type="button" id="toTop">
+      <span class="pill-chrome" aria-hidden="true"></span>
+      <span class="pill-label smallsans">TOP ↑</span>
+    </button>
+  </footer>
+
+  <div class="drag-card" id="dragCard" role="region" aria-label="Floating preview card, drag to move">
+    <div class="drag-cover cover-d" id="dragCover">
+      <span class="chip smallsans"><span class="chip-dot chip-dot--live" aria-hidden="true"></span>STUDIO REEL — 00:09</span>
+      <svg class="cp" viewBox="0 0 120 120" width="72" height="72" aria-hidden="true">
+        <circle class="cp-bg" cx="60" cy="60" r="52.5"></circle>
+        <circle class="cp-fg" cx="60" cy="60" r="52.5"></circle>
+      </svg>
+      <button class="drag-close" type="button" id="dragClose" aria-label="Hide floating card">×</button>
+      <span class="drag-hint smallsans" id="dragHint">DRAG ME</span>
+    </div>
+    <span class="edge edge-w" aria-hidden="true"></span>
+    <span class="edge edge-e" aria-hidden="true"></span>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="../../js/bureau-cool/script.js" defer></script>
+</body>
+</html>

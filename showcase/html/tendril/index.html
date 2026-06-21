@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sample recreation of a motion-design studio portfolio — flowing work reel, smooth scroll, live office clocks, and an austere monochrome editorial layout.">
+<title>Studio Reel — Motion &amp; CGI Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/tendril/style.css">
+</head>
+<body>
+
+<header id="site-header" data-controller="global">
+  <div class="container">
+    <a href="#top" id="logo" aria-label="Homepage">
+      <svg viewBox="0 0 192 192" width="40" height="40" role="img" aria-hidden="true" focusable="false">
+        <rect width="192" height="192" fill="#000"></rect>
+        <!-- negative-space letterforms: t-stem / circle / u-curve -->
+        <rect x="30" y="30" width="28" height="132" fill="#FFF"></rect>
+        <circle cx="134" cy="62" r="30" fill="#FFF"></circle>
+        <path d="M92 92 v52 a36 36 0 0 0 72 0 V92 h-28 v50 a8 8 0 0 1 -16 0 V92 Z" fill="#FFF"></path>
+      </svg>
+      <span class="logo-video" aria-hidden="true"></span>
+    </a>
+    <nav class="para" id="desktop-nav" aria-label="Primary">
+      <a href="#work" style="--index:0">Work</a>
+      <a href="#studio-team" style="--index:1">Studio</a>
+      <a href="#careers" style="--index:2">Careers</a>
+      <a href="#contact" style="--index:3">Contact</a>
+    </nav>
+    <button type="button" action="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav-container">
+      <span class="menu-bars" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div id="nav-container">
+  <nav class="mobile-nav para" aria-label="Mobile">
+    <a href="#work" style="--index:0">Work</a>
+    <a href="#studio-team" style="--index:1">Studio</a>
+    <a href="#careers" style="--index:2">Careers</a>
+    <a href="#contact" style="--index:3">Contact</a>
+  </nav>
+</div>
+
+<main id="main">
+  <div data-scroll id="smoothscroll">
+    <div class="page padding-bottom" id="top" data-controller="homepage">
+
+      <!-- ============ SPLASH ============ -->
+      <section id="homepage-splash" aria-label="Showreel backdrop" aria-hidden="true">
+        <canvas id="splash-canvas"></canvas>
+        <div class="splash-vignette"></div>
+      </section>
+
+      <!-- ============ HERO ============ -->
+      <section id="homepage-hero">
+        <div class="container">
+          <h1 class="h1 fade-in reveal">Most breakthroughs stay invisible. They hide inside mechanisms,
+          datasets and daydreams, out past where the eye can travel. We build motion
+          that drags those quiet ideas into full light, frame after frame, until the
+          impossible starts to look obvious.</h1>
+        </div>
+        <p class="scroll-hint" aria-hidden="true">Scroll</p>
+      </section>
+
+      <!-- ============ WORK REEL ============ -->
+      <section id="work" class="flowing-blocks" aria-label="Selected work">
+        <div class="container">
+
+          <div class="blocks">
+            <article class="block size_3c layout_below">
+              <a class="block-link" href="#work" aria-label="View project: Night Circuit">
+                <figure data-reveal="figure" aspect_ratio="16:9">
+                  <div class="media art art-circuit" role="img" aria-label="Abstract racing circuit render"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Night Circuit</strong>
+                  <p><span>Launch film for a luxury marque entering electric racing.</span></p>
+                  <small>Direction · CGI · 2026</small>
+                </figcaption>
+              </a>
+            </article>
+          </div>
+
+          <div class="blocks">
+            <article class="block size_2c layout_right">
+              <a class="block-link" href="#work" aria-label="View project: Iron Frame">
+                <figure data-reveal="figure" aspect_ratio="1:1">
+                  <div class="media art art-frame" role="img" aria-label="Monolithic server monolith render"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Iron Frame</strong>
+                  <p><span>A mainframe revealed as architecture in motion.</span></p>
+                  <small>Cel · Design · 2026</small>
+                </figcaption>
+              </a>
+            </article>
+            <article class="block size_1c layout_right">
+              <a class="block-link" href="#work" aria-label="View project: Soft Machine">
+                <figure data-reveal="figure" aspect_ratio="1:1">
+                  <div class="media art art-soft" role="img" aria-label="Humanoid robot silhouette study"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Soft Machine</strong>
+                  <p><span>Portrait series for a humanoid robotics lab.</span></p>
+                  <small>Animation · 2025</small>
+                </figcaption>
+              </a>
+            </article>
+            <article class="block size_1c spacer" aria-hidden="true"></article>
+          </div>
+
+          <div class="blocks">
+            <article class="block size_1c layout_below">
+              <a class="block-link" href="#work" aria-label="View project: Droplet Study">
+                <figure data-reveal="figure" aspect_ratio="1:1">
+                  <div class="media art art-droplet" role="img" aria-label="Liquid droplet macro simulation"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Droplet Study</strong>
+                  <p><span>Fluid simulation for a sculptural timepiece collab.</span></p>
+                  <small>Simulation · 2024</small>
+                </figcaption>
+              </a>
+            </article>
+            <article class="block size_2c layout_below">
+              <a class="block-link" href="#work" aria-label="View project: Open Ledger">
+                <figure data-reveal="figure" aspect_ratio="16:9">
+                  <div class="media art art-ledger" role="img" aria-label="Geometric crypto identity loop"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Open Ledger</strong>
+                  <p><span>An identity system that keeps rearranging itself.</span></p>
+                  <small>Motion Identity · 2025</small>
+                </figcaption>
+              </a>
+            </article>
+          </div>
+
+          <div class="blocks">
+            <article class="block size_2c layout_right">
+              <a class="block-link" href="#work" aria-label="View project: Quiet Office">
+                <figure data-reveal="figure" aspect_ratio="16:9">
+                  <div class="media art art-office" role="img" aria-label="Workplace tools floating composition"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Quiet Office</strong>
+                  <p><span>Everyday hardware choreographed into a ballet.</span></p>
+                  <small>CGI · Broadcast · 2022</small>
+                </figcaption>
+              </a>
+            </article>
+            <article class="block size_1c layout_right">
+              <a class="block-link" href="#work" aria-label="View project: Tiny Faces">
+                <figure data-reveal="figure" aspect_ratio="1:1">
+                  <div class="media art art-faces" role="img" aria-label="Grid of abstract emoji faces"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Tiny Faces</strong>
+                  <p><span>A sticker family built from pure geometry.</span></p>
+                  <small>Design · Loops · 2022</small>
+                </figcaption>
+              </a>
+            </article>
+          </div>
+
+          <div class="blocks">
+            <article class="block size_3c layout_below">
+              <a class="block-link" href="#work" aria-label="View project: Trophy Night">
+                <figure data-reveal="figure" aspect_ratio="16:9">
+                  <div class="media art art-trophy" role="img" aria-label="Stadium trophy broadcast package still"></div>
+                </figure>
+                <figcaption class="para">
+                  <strong>Trophy Night</strong>
+                  <p><span>Broadcast package for a championship final.</span></p>
+                  <small>Direction · Titles · 2025</small>
+                </figcaption>
+              </a>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ============ TEAM MARQUEE ============ -->
+      <section class="studio" id="studio-team" aria-label="Disciplines">
+        <ul class="marquee-row prepared-target row-1" style="--duration:105s">
+          <li><p>Direction</p></li><li><p>Design</p></li><li><p>Animation</p></li><li><p>CGI</p></li>
+          <li><p>Direction</p></li><li><p>Design</p></li><li><p>Animation</p></li><li><p>CGI</p></li>
+        </ul>
+        <ul class="marquee-row prepared-target row-2" style="--duration:110s">
+          <li><p>Compositing</p></li><li><p>Look Dev</p></li><li><p>Simulation</p></li><li><p>Edit</p></li>
+          <li><p>Compositing</p></li><li><p>Look Dev</p></li><li><p>Simulation</p></li><li><p>Edit</p></li>
+        </ul>
+        <ul class="marquee-row prepared-target row-3" style="--duration:115s">
+          <li><p>Storyboards</p></li><li><p>R&amp;D</p></li><li><p>Producing</p></li><li><p>Sound</p></li>
+          <li><p>Storyboards</p></li><li><p>R&amp;D</p></li><li><p>Producing</p></li><li><p>Sound</p></li>
+        </ul>
+        <ul class="marquee-row prepared-target row-4" style="--duration:120s">
+          <li><p>Realtime</p></li><li><p>Pipeline</p></li><li><p>Colour</p></li><li><p>Finishing</p></li>
+          <li><p>Realtime</p></li><li><p>Pipeline</p></li><li><p>Colour</p></li><li><p>Finishing</p></li>
+        </ul>
+        <ul class="marquee-row prepared-target row-5" style="--duration:125s">
+          <li><p>Toronto</p></li><li><p>São Paulo</p></li><li><p>Remote</p></li><li><p>Worldwide</p></li>
+          <li><p>Toronto</p></li><li><p>São Paulo</p></li><li><p>Remote</p></li><li><p>Worldwide</p></li>
+        </ul>
+      </section>
+
+      <!-- ============ CAREERS STRIP ============ -->
+      <section class="careers-strip" id="careers" aria-label="Careers">
+        <div class="container">
+          <h2 class="h2 fade-in" data-reveal="fade">We are hiring across every discipline.</h2>
+          <p class="para fade-in" data-reveal="fade">Portfolios are read more often than résumés. Show us what moves you.</p>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <footer id="contact" data-scroll="footer">
+        <div class="footer-inner">
+        <div class="container">
+
+          <div id="footer-intro">
+            <div class="hello-line">
+              <svg class="rosette" viewBox="0 0 42 42" width="39" height="39" role="img" aria-label="Rosette mark" focusable="false">
+                <g fill="#FCFCFC" stroke="#000" stroke-width="1">
+                  <circle cx="21" cy="21" r="19"></circle>
+                  <circle cx="21" cy="13" r="9"></circle>
+                  <circle cx="21" cy="29" r="9"></circle>
+                  <circle cx="14.05" cy="17" r="9"></circle>
+                  <circle cx="27.95" cy="17" r="9"></circle>
+                  <circle cx="14.05" cy="25" r="9"></circle>
+                  <circle cx="27.95" cy="25" r="9"></circle>
+                </g>
+              </svg>
+              <h2 class="h1" id="footer-hello" aria-live="polite">
+                <span class="active">Hello!</span>
+                <span>Hola!</span>
+                <span>Shalom!</span>
+                <span>Aloha!</span>
+                <span>Bonjour!</span>
+                <span>Kon'nichiwa!</span>
+              </h2>
+            </div>
+            <h2 class="h1 footer-statement">Curious minds make curious work. Come say hello — or send something strange.</h2>
+          </div>
+
+          <ul id="footer-locations">
+            <li>
+              <h3 class="para">Toronto</h3>
+              <p class="time"><span class="clock" data-city="toronto"></span><span class="time-text" data-tz="America/Toronto">--:--</span></p>
+              <address class="para">Studio floor, Queen West<br>Toronto, ON&nbsp;&nbsp;M6J 3G4<br>Canada</address>
+            </li>
+            <li>
+              <h3 class="para">São Paulo</h3>
+              <p class="time"><span class="clock" data-city="saopaulo"></span><span class="time-text" data-tz="America/Sao_Paulo">--:--</span></p>
+              <address class="para">Jardins workspace<br>São Paulo, SP<br>Brazil</address>
+            </li>
+          </ul>
+
+          <form id="newsletter-form" novalidate>
+            <p class="form-label para">Occasional letters about new work.</p>
+            <fieldset>
+              <div>
+                <label class="visually-hidden" for="newsletter-email">Email address</label>
+                <input type="email" id="newsletter-email" name="email" class="form-input para"
+                       placeholder="Email address" autocomplete="email" required>
+                <input type="hidden" name="action" value="newsletter">
+                <button type="submit" class="form-submit para">Sign up</button>
+              </div>
+              <span class="error" role="alert"></span>
+            </fieldset>
+          </form>
+
+          <div id="footer-copyright">
+            <p class="copy-left">© <span id="copyright-year">2026</span> Studio Reel — a sample recreation</p>
+            <svg class="bcorp" viewBox="0 0 44 44" width="44" height="44" role="img" aria-label="Certified B Corporation placeholder mark" focusable="false">
+              <circle cx="22" cy="22" r="20.5" fill="none" stroke="#FFF" stroke-width="2"></circle>
+              <text x="22" y="27.5" text-anchor="middle" fill="#FFF" font-size="18" font-weight="600" font-family="inherit">B</text>
+            </svg>
+            <ul class="socials">
+              <li><a href="#" rel="noopener">Vimeo</a></li>
+              <li><a href="#" rel="noopener">Twitter</a></li>
+              <li><a href="#" rel="noopener">Instagram</a></li>
+              <li><a href="#" rel="noopener">Behance</a></li>
+            </ul>
+          </div>
+
+        </div>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="../../js/tendril/script.js"></script>
+</body>
+</html>

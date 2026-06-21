@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sample recreation of a curated web-design awards gallery: a daily awarded site, fresh nominees, past winners, a judge panel with score tooltips and community vote rings — rebuilt as static HTML/CSS/JS.">
+<title>CSS Design Awards Showcase — Website of the Day Gallery</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23F1EFE9'/%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%23282828' stroke-width='2'/%3E%3Ctext x='16' y='20' font-family='Arial,sans-serif' font-size='9' font-weight='800' fill='%23282828' text-anchor='middle'%3EDA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Single family per spec: Open Sans 400 / 400i / 600 / 700 / 800 -->
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/cssdesignawards/style.css">
+</head>
+<body>
+<a class="skip-link" href="#page">Skip to content</a>
+
+<!-- Inline SVG sprite — bespoke flat single-colour icons, no third-party set -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ico-loupe" viewBox="0 0 18 18"><circle cx="7.5" cy="7.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="11.8" y1="11.8" x2="16.2" y2="16.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="ico-link" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.4 11.6l3.2-3.2"/><path d="M9.6 5.4l1.8-1.8a3.4 3.4 0 014.8 4.8l-1.8 1.8"/><path d="M10.4 14.6l-1.8 1.8a3.4 3.4 0 01-4.8-4.8l1.8-1.8"/></g></symbol>
+    <symbol id="ico-arrow-right" viewBox="0 0 23 8"><path d="M0 4h20M16.5 0.8L20.4 4l-3.9 3.2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="ico-arrow-right-white" viewBox="0 0 23 8"><path d="M0 4h20M16.5 0.8L20.4 4l-3.9 3.2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="ico-trophy" viewBox="0 0 17 15"><path d="M4 0h9v2h3v3c0 1.9-1.6 3.4-3.5 3.5A5.5 5.5 0 019.5 11v2H12v2H5v-2h2.5v-2a5.5 5.5 0 01-3-2.5C2.6 8.4 1 6.9 1 5V2h3V0zM2.6 3.5V5c0 .9.6 1.7 1.5 1.9A9.4 9.4 0 014 3.5H2.6zm11.8 0H13a9.4 9.4 0 01-.1 3.4c.9-.2 1.5-1 1.5-1.9V3.5z"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L19.5 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ico-facebook" viewBox="0 0 12 21"><path d="M7.6 21V11.4h3.2l.5-3.7H7.6V5.3c0-1.1.3-1.8 1.9-1.8h2V.1C11.2.1 10 0 8.7 0 5.8 0 3.8 1.8 3.8 5v2.7H.6v3.7h3.2V21h3.8z"/></symbol>
+    <symbol id="ico-x" viewBox="0 0 24 22"><path d="M18.9 0h3.7l-8.1 9.3L24 22h-7.5l-5.9-7.7L3.9 22H.2l8.6-9.9L0 0h7.7l5.3 7 5.9-7zm-1.3 19.8h2.1L6.6 2.1H4.4l13.2 17.7z"/></symbol>
+    <symbol id="ico-linkedin" viewBox="0 0 19 19"><path d="M4.3 19H.3V6.3h4V19zM2.3 4.6a2.3 2.3 0 112.3-2.3 2.3 2.3 0 01-2.3 2.3zM19 19h-4v-6.2c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V19h-4V6.3h3.8v1.7h.1a4.2 4.2 0 013.8-2.1c4 0 4.8 2.7 4.8 6.1V19z"/></symbol>
+    <symbol id="ico-instagram" viewBox="0 0 21 21"><g fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1" y="1" width="19" height="19" rx="5.2"/><circle cx="10.5" cy="10.5" r="4.4"/><circle cx="15.9" cy="5.1" r="1.15" fill="currentColor" stroke="none"/></g></symbol>
+    <symbol id="ico-chevron-up" viewBox="0 0 24 14"><path d="M2 12L12 2l10 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= STICKY HEADER ================= -->
+<header class="header-main">
+  <nav class="header__main-wrapper" aria-label="Primary">
+    <div class="container header__inner">
+
+      <a class="header__site-logo" href="#page" aria-label="Design awards showcase home">
+        <svg viewBox="0 0 164 25" width="164" height="25" aria-hidden="true" focusable="false">
+          <text x="0" y="19" font-family="'Open Sans',sans-serif" font-size="17" font-weight="800" letter-spacing="1.5" fill="#282828">CSSDA</text>
+          <rect x="63" y="6" width="1" height="13" fill="#DCD8CE"/>
+          <text x="70" y="19" font-family="'Open Sans',sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#282828">DESIGN AWARDS</text>
+        </svg>
+      </a>
+
+      <!-- Sponsor fade slider — cross-fades every 3000ms (JS swaps .active) -->
+      <div class="header__fade-slider" aria-hidden="true">
+        <a class="header__fade-slider__slide active" href="#page" tabindex="-1"><span class="slide-mark slide-mark--dark">NORTHFRAME</span></a>
+        <a class="header__fade-slider__slide" href="#page" tabindex="-1"><span class="slide-mark slide-mark--light">HALFTYPE&nbsp;CO.</span></a>
+        <a class="header__fade-slider__slide" href="#footer-contact" tabindex="-1"><span class="slide-mark slide-mark--accent">ADVERTISE WITH US</span></a>
+      </div>
+
+      <div class="header__side-elements">
+        <button type="button" class="menu-hamburger" data-modal-open="header-main-menu" aria-label="Open menu" aria-expanded="false" aria-controls="modal-menu"></button>
+        <button type="button" class="search-trigger" data-modal-open="header-main-search" aria-label="Open search" aria-expanded="false" aria-controls="modal-search">
+          <svg class="ico" width="18" height="18" aria-hidden="true"><use href="#ico-loupe"/></svg>
+        </button>
+        <a href="#footer-contact" class="cust-btn cust-btn--small">Submit</a>
+      </div>
+
+    </div>
+  </nav>
+</header>
+
+<!-- ================= FULLSCREEN MENU MODAL ================= -->
+<div class="modal header-modal-menu" id="modal-menu" data-modal="header-main-menu" role="dialog" aria-modal="true" aria-label="Main menu">
+  <div class="modal__content">
+    <button type="button" class="modal__close" data-modal-close aria-label="Close menu">&#215;</button>
+    <nav aria-label="Menu">
+      <ul class="header__main-menu__list">
+        <li><a class="cust-btn cust-btn--large" href="#page" data-modal-close>Home</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#nominees" data-modal-close>Nominees</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#winners" data-modal-close>Winners</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#about-promo">About</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#judges-panel">Judges</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#about-promo">Blog</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#footer-contact" data-modal-close>Contact</a></li>
+        <li><a class="cust-btn cust-btn--large" href="#footer-contact" data-modal-close>Terms / Privacy</a></li>
+      </ul>
+    </nav>
+    <ul class="header__main-menu__add-on">
+      <li><a class="special-button" href="#footer-contact" data-modal-close>Submit</a></li>
+      <li><a class="special-button" href="#footer-contact" data-modal-close>JLogin</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= SEARCH MODAL ================= -->
+<div class="modal header-modal-search" id="modal-search" data-modal="header-main-search" role="dialog" aria-modal="true" aria-label="Search">
+  <div class="modal__content">
+    <button type="button" class="modal__close modal__close--search" data-modal-close aria-label="Close search">&#215;</button>
+    <form id="frmSearch" class="header-modal-search__form" role="search" autocomplete="off">
+      <label class="visually-hidden" for="site-search">Search sites</label>
+      <input type="search" id="site-search" name="q" placeholder="Search sites…" maxlength="80">
+      <p class="header-modal-search__hint" hidden>Type a project name and press enter.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= PAGE ================= -->
+<main id="page" class="page">
+
+  <!-- ===== Website-of-the-Day hero ===== -->
+  <section class="home-wotd" aria-labelledby="wotd-heading">
+    <div class="container home-wotd__wrapper">
+      <h1 class="home-wotd__date" id="wotd-heading">Awarded 2026 Jun 19</h1>
+
+      <div class="home-wotd__middle">
+        <figure class="home-wotd__thumbnail">
+          <a href="#winners" aria-label="View the awarded site detail page">
+            <span class="thumb thumb--monolog-hero" role="img" aria-label="Monolog website preview — dark editorial layout"></span>
+            <span class="home-wotd__thumbnail__wash" aria-hidden="true"></span>
+          </a>
+        </figure>
+
+        <div class="home-wotd__side">
+          <svg class="home-wotd__monogram" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Website of the Day monogram badge">
+            <circle cx="60" cy="60" r="57" fill="none" stroke="#282828" stroke-width="2.5"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#282828" stroke-width="1"/>
+            <text x="60" y="55" text-anchor="middle" font-family="'Open Sans',sans-serif" font-size="19" font-weight="800" letter-spacing="2" fill="#282828">CSSDA</text>
+            <text x="60" y="72" text-anchor="middle" font-family="'Open Sans',sans-serif" font-size="9" font-weight="700" letter-spacing="3.5" fill="#282828">WOTD</text>
+            <path d="M40 84h40" stroke="#282828" stroke-width="1"/>
+          </svg>
+          <h3 class="home-wotd__title">Monolog</h3>
+          <h4 class="home-wotd__subtitle">by <a href="#winners">Huy Nguyen</a></h4>
+          <p class="home-wotd__meta">Australia</p>
+        </div>
+      </div>
+
+      <!-- Ivory score shelf -->
+      <div class="home-wotd__scores" id="judges-panel">
+        <div class="home-wotd__scores__top">
+          <div class="home-wotd__desc">
+            <p><em>A quiet, type-led portfolio where generous whitespace and unhurried reveals carry the whole story forward.</em></p>
+          </div>
+          <div class="home-wotd__judges" aria-label="Judge panel">
+
+            <figure class="single-judge">
+              <span class="judge-avatar" style="--av:#CBC2B2" aria-hidden="true">SM</span>
+              <figcaption class="single-judge__tooltip">
+                <span class="single-judge__name">Sofia Marchetti</span>
+                <span class="single-judge__role">Creative Director</span>
+                <span class="single-judge__scores">UI 9.0 &#124; UX 8.5 &#124; INN 8.0</span>
+              </figcaption>
+              <span class="visually-hidden">Sofia Marchetti, creative director</span>
+            </figure>
+
+            <figure class="single-judge">
+              <span class="judge-avatar" style="--av:#B8C4C9" aria-hidden="true">DO</span>
+              <figcaption class="single-judge__tooltip">
+                <span class="single-judge__name">Daniel Okafor</span>
+                <span class="single-judge__role">UX Lead</span>
+                <span class="single-judge__scores">UI 8.0 &#124; UX 9.0 &#124; INN 8.5</span>
+              </figcaption>
+              <span class="visually-hidden">Daniel Okafor, UX lead</span>
+            </figure>
+
+            <figure class="single-judge">
+              <span class="judge-avatar" style="--av:#C9B9C2" aria-hidden="true">YL</span>
+              <figcaption class="single-judge__tooltip">
+                <span class="single-judge__name">Yuki Lam</span>
+                <span class="single-judge__role">Studio Founder</span>
+                <span class="single-judge__scores">UI 8.5 &#124; UX 8.0 &#124; INN 9.0</span>
+              </figcaption>
+              <span class="visually-hidden">Yuki Lam, studio founder</span>
+            </figure>
+
+            <figure class="single-judge">
+              <span class="judge-avatar" style="--av:#BFC9B4" aria-hidden="true">RV</span>
+              <figcaption class="single-judge__tooltip">
+                <span class="single-judge__name">Rafael Vidal</span>
+                <span class="single-judge__role">Art Director</span>
+                <span class="single-judge__scores">UI 9.0 &#124; UX 8.0 &#124; INN 8.0</span>
+              </figcaption>
+              <span class="visually-hidden">Rafael Vidal, art director</span>
+            </figure>
+
+            <figure class="single-judge">
+              <span class="judge-avatar" style="--av:#C4BFB2" aria-hidden="true">AK</span>
+              <figcaption class="single-judge__tooltip">
+                <span class="single-judge__name">Anouk Kramer</span>
+                <span class="single-judge__role">Interaction Designer</span>
+                <span class="single-judge__scores">UI 8.0 &#124; UX 8.5 &#124; INN 9.0</span>
+              </figcaption>
+              <span class="visually-hidden">Anouk Kramer, interaction designer</span>
+            </figure>
+
+            <figure class="single-judge">
+              <span class="judge-avatar" style="--av:#B2BCC4" aria-hidden="true">TP</span>
+              <figcaption class="single-judge__tooltip">
+                <span class="single-judge__name">Tomás Pires</span>
+                <span class="single-judge__role">Front-end Engineer</span>
+                <span class="single-judge__scores">UI 8.5 &#124; UX 9.0 &#124; INN 8.5</span>
+              </figcaption>
+              <span class="visually-hidden">Tomas Pires, front-end engineer</span>
+            </figure>
+
+          </div>
+        </div>
+
+        <ul class="home-wotd__scores__bottom">
+          <li class="vote__item">
+            <div class="vote__circle" data-score="88" style="--score:88" role="img" aria-label="Community user interface score: 88 of 100">
+              <span class="vote__circle__icon"><svg width="17" height="15" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+              <button type="button" class="vote__circle__button" aria-label="Add your vote for user interface"></button>
+            </div>
+            <span class="vote__cat">UI</span>
+            <span class="vote__score">8.8<small>/10</small></span>
+          </li>
+          <li class="vote__item">
+            <div class="vote__circle" data-score="92" style="--score:92" role="img" aria-label="Community user experience score: 92 of 100">
+              <span class="vote__circle__icon"><svg width="17" height="15" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+              <button type="button" class="vote__circle__button" aria-label="Add your vote for user experience"></button>
+            </div>
+            <span class="vote__cat">UX</span>
+            <span class="vote__score">9.2<small>/10</small></span>
+          </li>
+          <li class="vote__item">
+            <div class="vote__circle" data-score="95" style="--score:95" role="img" aria-label="Community innovation score: 95 of 100">
+              <span class="vote__circle__icon"><svg width="17" height="15" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+              <button type="button" class="vote__circle__button" aria-label="Add your vote for innovation"></button>
+            </div>
+            <span class="vote__cat">INN</span>
+            <span class="vote__score">9.5<small>/10</small></span>
+          </li>
+          <li class="vote__summary-item">
+            <span class="vote__summary"><span>8.43</span></span>
+            <span class="vote__cat">Judge score</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Newest Nominees ===== -->
+  <section class="home-projects" id="nominees" aria-labelledby="nominees-heading">
+    <div class="container">
+      <header class="projects-head reveal">
+        <h2 id="nominees-heading">Newest Nominees</h2>
+        <a class="cust-btn cust-btn--arrow-icon" href="#nominees">All nominees
+          <svg class="ico ico-arrow" width="22" height="8" aria-hidden="true"><use href="#ico-arrow-right"/></svg>
+        </a>
+      </header>
+
+      <div class="projects__list">
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--ylem" role="img" aria-label="Ylem website preview — deep navy with a gold dial"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">Nominee</span><span class="sp__meta__date">Jun 19</span></div>
+              <a class="sp__project-link" href="#nominees" aria-label="Open the Ylem source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#nominees" aria-label="View Ylem detail page"></a>
+              <span class="sp__view-info">Vote<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Ylem</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--flowty" role="img" aria-label="Flowty website preview — mint wave gradients"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">Nominee</span><span class="sp__meta__date">Jun 19</span></div>
+              <a class="sp__project-link" href="#nominees" aria-label="Open the Flowty source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#nominees" aria-label="View Flowty detail page"></a>
+              <span class="sp__view-info">Vote<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Flowty</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--serotoninn" role="img" aria-label="Serotoninn website preview — warm coral colour blobs"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">Nominee</span><span class="sp__meta__date">Jun 19</span></div>
+              <a class="sp__project-link" href="#nominees" aria-label="Open the Serotoninn source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#nominees" aria-label="View Serotoninn detail page"></a>
+              <span class="sp__view-info">Vote<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Serotoninn</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Previous WOTDS ===== -->
+  <section class="home-projects home-projects--previous" id="winners" aria-labelledby="winners-heading">
+    <div class="container">
+      <header class="projects-head reveal">
+        <h2 id="winners-heading">Previous WOTDS</h2>
+      </header>
+
+      <div class="projects__list">
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--volt" role="img" aria-label="Volt website preview — charcoal with electric yellow stripes"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 18</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the Volt source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View Volt detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Volt</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.41</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--artem" role="img" aria-label="Artem Shcherbakov portfolio preview — minimal greige grid"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 17</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the portfolio source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View portfolio detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Artem Shcherbakov — Portfolio</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.36</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--wembi" role="img" aria-label="Wembi website preview — indigo with soft violet glow"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 16</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the Wembi source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View Wembi detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Wembi</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.29</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--f40" role="img" aria-label="F40 Competizione preview — racing red with carbon diagonal stripes"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 15</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the motorsport source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View motorsport detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">F40 Competizione — AC Motorsport</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.47</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--hubtown" role="img" aria-label="Hubtown website preview — terracotta arches"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 14</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the Hubtown source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View Hubtown detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Hubtown</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.18</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--produx" role="img" aria-label="Produx website preview — slate blue with a light product grid"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 13</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the Produx source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View Produx detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Produx</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.33</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--aramco" role="img" aria-label="Shoot for the Future preview — desert sand with deep green shapes"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 12</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the campaign source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View campaign detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Aramco — Shoot For The Future</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.09</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--yuta" role="img" aria-label="Yuta Abe portfolio preview — ink black with a white brush curve"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 11</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the Yuta Abe source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View Yuta Abe detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Yuta Abe</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.26</span>
+          </div>
+        </article>
+
+        <article class="single-project reveal">
+          <div class="single-project__thumbnail">
+            <span class="thumb thumb--tenyears" role="img" aria-label="Ten Years Away preview — dusk purple gradient with star dots"></span>
+            <div class="single-project__thumbnail__overlay">
+              <div class="single-project__meta"><span class="sp__meta__category">WOTD</span><span class="sp__meta__date">Jun 10</span></div>
+              <a class="sp__project-link" href="#winners" aria-label="Open the Ten Years Away source site"><svg class="ico" width="20" height="20" aria-hidden="true"><use href="#ico-link"/></svg></a>
+              <a class="sp__full-size-link" href="#winners" aria-label="View Ten Years Away detail page"></a>
+              <span class="sp__view-info">View<svg class="ico" width="22" height="10" aria-hidden="true"><use href="#ico-arrow-right-white"/></svg></span>
+            </div>
+          </div>
+          <h3 class="single-project__title">Ten Years Away</h3>
+          <div class="single-project__scores">
+            <span class="sp__single-score active">UI<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">UX<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score active">INN<svg width="12" height="11" aria-hidden="true"><use href="#ico-trophy"/></svg></span>
+            <span class="sp__single-score jpanel">Jpanel 8.31</span>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="projects-more reveal">
+        <a class="cust-btn cust-btn--large" href="#winners">More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Promo banner ===== -->
+  <div class="promo-sect" id="about-promo">
+    <div class="container">
+      <a class="promo-banner reveal" href="#winners">
+        <span class="promo-banner__ring" aria-hidden="true"></span>
+        <span class="promo-banner__copy">
+          <span class="promo-banner__kicker">Website of the Month</span>
+          <span class="promo-banner__title">May 2026 Edition</span>
+          <span class="promo-banner__cta">Explore the shortlist</span>
+        </span>
+        <span class="promo-banner__badge" aria-hidden="true">WOTM</span>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer-main light" id="footer-contact">
+  <div class="container footer__inner">
+    <div class="footer__cell footer__copyright">Design awards gallery &#169; 2009 &#8211; 2026</div>
+    <ul class="social-icons" aria-label="Social channels">
+      <li><a href="#footer-contact" aria-label="Facebook"><svg class="ico" width="12" height="21" aria-hidden="true"><use href="#ico-facebook"/></svg></a></li>
+      <li><a href="#footer-contact" aria-label="X"><svg class="ico" width="20" height="18" aria-hidden="true"><use href="#ico-x"/></svg></a></li>
+      <li><a href="#footer-contact" aria-label="LinkedIn"><svg class="ico" width="19" height="19" aria-hidden="true"><use href="#ico-linkedin"/></svg></a></li>
+      <li><a href="#footer-contact" aria-label="Instagram"><svg class="ico" width="21" height="21" aria-hidden="true"><use href="#ico-instagram"/></svg></a></li>
+    </ul>
+    <div class="footer__cell footer__tagline">Be inspired. Be inspiring.</div>
+  </div>
+</footer>
+
+<!-- Go to Top -->
+<div class="smsc-button-wrapper">
+  <a href="#page" class="smsc-button" id="go-top" aria-label="Go to Top">
+    <svg class="ico" width="22" height="13" aria-hidden="true"><use href="#ico-chevron-up"/></svg>
+  </a>
+</div>
+
+<script src="../../js/cssdesignawards/script.js"></script>
+</body>
+</html>

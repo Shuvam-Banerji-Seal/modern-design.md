@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="An Amsterdam brand and digital studio shaping meaningful value for people and the planet through strategy, identity and experience design." />
+  <meta name="theme-color" content="#1A191B" />
+  <title>WONDERLAND | Brand Experience Design Studio</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A191B'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23EC6437'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/wonderland/style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body>
+
+  <a class="hidden-visually" href="#work">Skip to selected work</a>
+
+  <div class="loading-overlay" id="loading-overlay" aria-hidden="true">
+    <p class="loader color--orange900" id="loader">LOADING <b id="loader-percent">0%</b></p>
+  </div>
+
+  <nav class="nav h6" id="site-nav" aria-label="Primary">
+    <a class="logo" href="#top" aria-label="Wonderland — home">
+      <svg viewBox="0 0 180 15" role="img" aria-hidden="true" focusable="false">
+        <text x="90" y="12" text-anchor="middle" class="logo-text">WONDERLAND</text>
+      </svg>
+    </a>
+    <div class="nav-right">
+      <ul class="links">
+        <li><a class="container" href="#work" data-spy="work"><span class="number">02</span><span class="title">Work</span></a></li>
+        <li><a class="container" href="#about" data-spy="about"><span class="number">03</span><span class="title">About us</span></a></li>
+        <li><a class="container" href="#manifesto" data-spy="manifesto"><span class="number">04</span><span class="title">Manifesto</span></a></li>
+        <li><a class="container" href="#ideas" data-spy="ideas"><span class="number">05</span><span class="title">Ideas</span></a></li>
+        <li><a class="container" href="#contact" data-contact><span class="number">06</span><span class="title">Contact</span></a></li>
+      </ul>
+      <button class="toggle-menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-overlay">
+        <span class="label h7">Menu</span>
+        <span class="burger" aria-hidden="true">
+          <span class="line"></span>
+          <span class="line"></span>
+          <span class="line"></span>
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="menu-overlay" id="menu-overlay" aria-hidden="true">
+    <ul class="menu-links">
+      <li><a href="#top"><span class="number h7">01</span>Home</a></li>
+      <li><a href="#work"><span class="number h7">02</span>Work</a></li>
+      <li><a href="#about"><span class="number h7">03</span>About us</a></li>
+      <li><a href="#manifesto"><span class="number h7">04</span>Manifesto</a></li>
+      <li><a href="#ideas"><span class="number h7">05</span>Ideas</a></li>
+      <li><a href="#contact" data-contact><span class="number h7">06</span>Contact</a></li>
+    </ul>
+    <p class="menu-meta tdivider">Brand &amp; digital studio — Amsterdam</p>
+  </div>
+
+  <main id="top" role="main" aria-labelledby="main-title">
+
+    <section class="artwork" aria-label="Featured artwork">
+      <canvas id="artwork-canvas" aria-hidden="true"></canvas>
+      <div class="artwork-ui">
+        <p class="eyebrow h6 reveal">Brand &amp; digital studio — Amsterdam</p>
+        <h1 class="heading h1" id="main-title">
+          <span class="word-anim"><span class="word-anim-inner">We</span></span>
+          <span class="word-anim"><span class="word-anim-inner">collaborate</span></span>
+          <span class="word-anim"><span class="word-anim-inner">with</span></span>
+          <span class="word-anim"><span class="word-anim-inner"><strong>ambitious</strong></span></span>
+          <span class="word-anim"><span class="word-anim-inner">brands</span></span>
+          <span class="word-anim"><span class="word-anim-inner">&amp;</span></span>
+          <span class="word-anim"><span class="word-anim-inner"><strong>fearless</strong></span></span>
+          <span class="word-anim"><span class="word-anim-inner">founders</span></span>
+        </h1>
+        <p class="hero-sub body-l reveal">Strategy, branding and experience design that does something different.</p>
+      </div>
+      <button class="discover h7" id="discover-label" type="button">Scroll to discover</button>
+    </section>
+
+    <section class="section work" id="work" aria-labelledby="work-title">
+      <header class="section-head reveal">
+        <p class="eyebrow h6">Selected work</p>
+        <h2 class="h2" id="work-title">Highlighting <sup class="count h6" id="work-count">(10)</sup> projects within <strong>strategy</strong>, branding and <strong>experience design</strong></h2>
+      </header>
+      <div class="filter-row reveal" role="group" aria-label="Filter projects by discipline">
+        <button class="anchor" type="button" data-filter="all" aria-pressed="true"><span class="dot"></span>All</button>
+        <button class="anchor" type="button" data-filter="branding" aria-pressed="false"><span class="dot"></span>Branding</button>
+        <button class="anchor" type="button" data-filter="digital" aria-pressed="false"><span class="dot"></span>Digital</button>
+        <button class="anchor" type="button" data-filter="spatial" aria-pressed="false"><span class="dot"></span>Spatial</button>
+        <button class="anchor" type="button" data-filter="strategy" aria-pressed="false"><span class="dot"></span>Strategy</button>
+      </div>
+      <div class="work-grid" id="work-grid">
+        <article class="work-card reveal" data-category="branding">
+          <a class="work-link" href="#work" aria-label="View case study: Kelp">
+            <span class="index h7">01</span>
+            <span class="cover cover--1" data-num="01"></span>
+            <span class="meta">
+              <span class="title h3">Kelp</span>
+              <span class="tags h7">Branding · Identity system</span>
+              <span class="year h7">2025</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="digital">
+          <a class="work-link" href="#work" aria-label="View case study: Orbit">
+            <span class="index h7">02</span>
+            <span class="cover cover--2" data-num="02"></span>
+            <span class="meta">
+              <span class="title h3">Orbit</span>
+              <span class="tags h7">Digital · WebGL platform</span>
+              <span class="year h7">2025</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="strategy">
+          <a class="work-link" href="#work" aria-label="View case study: Nectar">
+            <span class="index h7">03</span>
+            <span class="cover cover--3" data-num="03"></span>
+            <span class="meta">
+              <span class="title h3">Nectar</span>
+              <span class="tags h7">Strategy · Positioning</span>
+              <span class="year h7">2024</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="spatial">
+          <a class="work-link" href="#work" aria-label="View case study: Drift">
+            <span class="index h7">04</span>
+            <span class="cover cover--4" data-num="04"></span>
+            <span class="meta">
+              <span class="title h3">Drift</span>
+              <span class="tags h7">Spatial · Installation</span>
+              <span class="year h7">2024</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="branding">
+          <a class="work-link" href="#work" aria-label="View case study: Atlas">
+            <span class="index h7">05</span>
+            <span class="cover cover--5" data-num="05"></span>
+            <span class="meta">
+              <span class="title h3">Atlas</span>
+              <span class="tags h7">Branding · Art direction</span>
+              <span class="year h7">2023</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="digital">
+          <a class="work-link" href="#work" aria-label="View case study: Pulse">
+            <span class="index h7">06</span>
+            <span class="cover cover--6" data-num="06"></span>
+            <span class="meta">
+              <span class="title h3">Pulse</span>
+              <span class="tags h7">Digital · Product design</span>
+              <span class="year h7">2023</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="branding">
+          <a class="work-link" href="#work" aria-label="View case study: Mono">
+            <span class="index h7">07</span>
+            <span class="cover cover--7" data-num="07"></span>
+            <span class="meta">
+              <span class="title h3">Mono</span>
+              <span class="tags h7">Branding · Type &amp; identity</span>
+              <span class="year h7">2022</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="strategy">
+          <a class="work-link" href="#work" aria-label="View case study: Tide">
+            <span class="index h7">08</span>
+            <span class="cover cover--8" data-num="08"></span>
+            <span class="meta">
+              <span class="title h3">Tide</span>
+              <span class="tags h7">Strategy · Campaign</span>
+              <span class="year h7">2022</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="spatial">
+          <a class="work-link" href="#work" aria-label="View case study: Form">
+            <span class="index h7">09</span>
+            <span class="cover cover--9" data-num="09"></span>
+            <span class="meta">
+              <span class="title h3">Form</span>
+              <span class="tags h7">Spatial · Exhibition</span>
+              <span class="year h7">2021</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+        <article class="work-card reveal" data-category="branding">
+          <a class="work-link" href="#work" aria-label="View case study: Field">
+            <span class="index h7">10</span>
+            <span class="cover cover--10" data-num="10"></span>
+            <span class="meta">
+              <span class="title h3">Field</span>
+              <span class="tags h7">Branding · Packaging</span>
+              <span class="year h7">2020</span>
+            </span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </article>
+      </div>
+      <p class="empty-note h7" id="work-empty" hidden>No projects in this discipline yet.</p>
+    </section>
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="about-grid">
+        <p class="eyebrow h6 reveal">About us</p>
+        <div class="about-body">
+          <p class="lead body-xl reveal">Wonderland is a studio for design and brand innovation. We craft <strong>brand experiences</strong> that do something different.</p>
+          <p class="copy body-l reveal">From our canal-side base we pair strategy with craft, building identities, digital products and spatial stories for teams who want their brand to mean something — to people, and to the planet it shares.</p>
+          <dl class="stats reveal">
+            <div class="stat"><dt class="h7">Founded</dt><dd class="stat-number">2016</dd></div>
+            <div class="stat"><dt class="h7">Wonderlanders</dt><dd class="stat-number">40+</dd></div>
+            <div class="stat"><dt class="h7">Projects shipped</dt><dd class="stat-number">120</dd></div>
+            <div class="stat"><dt class="h7">Design awards</dt><dd class="stat-number">09</dd></div>
+          </dl>
+          <ul class="services reveal" aria-label="Services">
+            <li class="chip tbutton">Strategy</li>
+            <li class="chip tbutton">Identity</li>
+            <li class="chip tbutton">Digital experience</li>
+            <li class="chip tbutton">Spatial &amp; 3D</li>
+            <li class="chip tbutton">Motion</li>
+          </ul>
+          <h2 class="visually-hidden" id="about-title">About the studio</h2>
+        </div>
+      </div>
+    </section>
+
+    <section class="section manifesto invert-section" id="manifesto" aria-labelledby="manifesto-title">
+      <p class="eyebrow h6 reveal">Manifesto</p>
+      <h2 class="heading h1 manifesto-lines" id="manifesto-title">
+        <span class="mline"><span class="word-anim"><span class="word-anim-inner">Design</span></span> <span class="word-anim"><span class="word-anim-inner">is</span></span> <span class="word-anim"><span class="word-anim-inner">how</span></span> <span class="word-anim"><span class="word-anim-inner">we</span></span> <span class="word-anim"><span class="word-anim-inner"><strong>think.</strong></span></span></span>
+        <span class="mline"><span class="word-anim"><span class="word-anim-inner">Brands</span></span> <span class="word-anim"><span class="word-anim-inner">are</span></span> <span class="word-anim"><span class="word-anim-inner">how</span></span> <span class="word-anim"><span class="word-anim-inner">we</span></span> <span class="word-anim"><span class="word-anim-inner"><strong>speak.</strong></span></span></span>
+        <span class="mline"><span class="word-anim"><span class="word-anim-inner">Experience</span></span> <span class="word-anim"><span class="word-anim-inner">is</span></span> <span class="word-anim"><span class="word-anim-inner">how</span></span> <span class="word-anim"><span class="word-anim-inner">we</span></span> <span class="word-anim"><span class="word-anim-inner"><strong>listen.</strong></span></span></span>
+      </h2>
+      <ul class="creed body-l reveal">
+        <li>Strategy before aesthetics</li>
+        <li>Craft over volume</li>
+        <li>Planet-positive by default</li>
+        <li>Play is serious business</li>
+      </ul>
+      <button class="button is-big no-color" type="button" data-contact>
+        <span class="inner tbutton">Start a conversation<span class="point"></span></span>
+      </button>
+    </section>
+
+    <section class="section ideas" id="ideas" aria-labelledby="ideas-title">
+      <header class="section-head reveal">
+        <p class="eyebrow h6">Ideas</p>
+        <h2 class="h2" id="ideas-title">Notes from <strong>inside</strong> the studio</h2>
+      </header>
+      <ul class="ideas-list">
+        <li class="idea-row reveal">
+          <a class="idea" href="#ideas">
+            <span class="date tdivider">Dec 2025</span>
+            <span class="title h3">Why brands need worlds, not guidelines</span>
+            <span class="read h7">6 min read</span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </li>
+        <li class="idea-row reveal">
+          <a class="idea" href="#ideas">
+            <span class="date tdivider">Oct 2025</span>
+            <span class="title h3">Designing for attention that lasts</span>
+            <span class="read h7">4 min read</span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </li>
+        <li class="idea-row reveal">
+          <a class="idea" href="#ideas">
+            <span class="date tdivider">Aug 2025</span>
+            <span class="title h3">The studio as an organism</span>
+            <span class="read h7">8 min read</span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </li>
+        <li class="idea-row reveal">
+          <a class="idea" href="#ideas">
+            <span class="date tdivider">Jun 2025</span>
+            <span class="title h3">Prototyping belief</span>
+            <span class="read h7">5 min read</span>
+            <svg class="arrow" width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M1 5L5.19349 1M1 5L5.19349 9M1 5L11 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="footer invert-section" role="contentinfo">
+    <div class="footer-top">
+      <h2 class="heading h1 footer-heading">
+        <span class="word-anim"><span class="word-anim-inner">Ready</span></span>
+        <span class="word-anim"><span class="word-anim-inner">to</span></span>
+        <span class="word-anim"><span class="word-anim-inner">create</span></span>
+        <span class="word-anim"><span class="word-anim-inner"><strong>something</strong></span></span>
+        <span class="word-anim"><span class="word-anim-inner"><strong>memorable?</strong></span></span>
+      </h2>
+    </div>
+    <div class="footer-content">
+      <div class="column heading-email" data-email="hello@wonderland.studio" tabindex="0" role="button" aria-label="Copy general e-mail address">
+        <p class="title h5">
+          <span class="t-label">General questions</span>
+          <span class="t-copied">Copied to clipboard</span>
+        </p>
+        <p class="text body-m">hello@wonderland.studio</p>
+      </div>
+      <div class="column heading-email" data-email="join@wonderland.studio" tabindex="0" role="button" aria-label="Copy recruitment e-mail address">
+        <p class="title h5">
+          <span class="t-label">Become a wonderlander</span>
+          <span class="t-copied">Copied to clipboard</span>
+        </p>
+        <p class="text body-m">join@wonderland.studio</p>
+      </div>
+      <div class="column newsletter" id="newsletter-column">
+        <p class="title h5">
+          <span class="t-label">Our newsletter</span>
+          <span class="t-copied">Thank you</span>
+        </p>
+        <form class="input-container" id="newsletter-form" novalidate>
+          <label for="newsletter-email" class="hidden-visually">Your e-mail address</label>
+          <input type="email" name="email" id="newsletter-email" placeholder="e-mail address" required autocomplete="email" />
+          <button class="send tbutton" type="submit" aria-label="Subscribe">Send<svg width="11" height="10" viewBox="0 0 11 10" aria-hidden="true"><path d="M10 5L5.80651 1M10 5L5.80651 9M10 5L0 4.99985" stroke="currentColor" fill="none" stroke-width="1" stroke-linecap="round"/></svg></button>
+        </form>
+      </div>
+      <div class="column address">
+        <p class="title h5">Contact</p>
+        <address class="text body-m">
+          Vinkenstraat 119<br />
+          1013 JN Amsterdam<br />
+          The Netherlands
+        </address>
+      </div>
+      <div class="column socials-col">
+        <p class="title h5">Follow us</p>
+        <ul class="socials">
+          <li><a class="social tdivider" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a class="social tdivider" href="https://dribbble.com" target="_blank" rel="noopener noreferrer">Dribbble</a></li>
+          <li><a class="social tdivider" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="social tdivider" href="https://substack.com" target="_blank" rel="noopener noreferrer">Substack</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="credits tdivider">16—26 © Wonderland AMS</p>
+      <button class="motion-toggle tdivider" id="motion-toggle" type="button" aria-pressed="true">Motion: on</button>
+      <nav class="pages" aria-label="Legal">
+        <a class="page-link tdivider" href="#privacy">Privacy</a>
+        <a class="page-link tdivider" href="#terms">Terms</a>
+      </nav>
+    </div>
+  </footer>
+
+  <aside class="cookie" id="cookie-banner" role="complementary" aria-label="Cookie notice">
+    <p class="cookie-text body-m">This website uses cookies.</p>
+    <button class="button is-cookie" id="cookie-accept" type="button">
+      <span class="inner tbutton">Ok</span>
+    </button>
+  </aside>
+
+  <aside class="contact-modal" id="contact-modal" role="complementary" aria-modal="true" aria-label="Contact" aria-hidden="true">
+    <div class="container-outer">
+      <div class="container-inner">
+        <div class="left">
+          <div class="video-ph" aria-hidden="true"></div>
+        </div>
+        <div class="right">
+          <h2 class="modal-title" id="modal-title">Have a chat, <span class="contact-word-mask"><span class="contact-word" id="contact-word">friend</span></span></h2>
+          <div class="heading-email modal-email" data-email="hello@wonderland.studio" tabindex="0" role="button" aria-label="Copy e-mail address">
+            <p class="title h5">
+              <span class="t-label">New business</span>
+              <span class="t-copied">Copied to clipboard</span>
+            </p>
+            <p class="text body-m">hello@wonderland.studio</p>
+          </div>
+          <div class="heading-email modal-email" data-email="join@wonderland.studio" tabindex="0" role="button" aria-label="Copy e-mail address">
+            <p class="title h5">
+              <span class="t-label">Join the team</span>
+              <span class="t-copied">Copied to clipboard</span>
+            </p>
+            <p class="text body-m">join@wonderland.studio</p>
+          </div>
+          <ul class="social-icons" aria-label="Social profiles">
+            <li><a class="icon-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="0.6" fill="currentColor" stroke="none"/></svg>
+            </a></li>
+            <li><a class="icon-link" href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><path d="M7.2 3.6c3.6 3.9 5.9 8.9 6.9 16.9M2.7 9.6c5.6 1.5 12.4 0.8 18.4-3.4M3.6 16.9c4.6-4.7 11.4-6.3 17.6-4"/></svg>
+            </a></li>
+            <li><a class="icon-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3.6a2.4 2.4 0 11-.02 4.8A2.4 2.4 0 015 3.6zM3 9.4h4V21H3zM10 9.4h3.8v1.7a4.3 4.3 0 013.7-1.9c3 0 4.5 1.9 4.5 5.3V21h-4v-6c0-1.7-.6-2.8-2.1-2.8s-2.2 1.1-2.2 2.8v6H10z"/></svg>
+            </a></li>
+            <li><a class="icon-link" href="https://substack.com" target="_blank" rel="noopener noreferrer" aria-label="Substack">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.5 3.5h17V6h-17zM3.5 8.7h17v2.5h-17zM3.5 14h17v7.5l-8.5-4.7-8.5 4.7z"/></svg>
+            </a></li>
+          </ul>
+          <div class="buttons-row">
+            <a class="button is-big no-color" href="mailto:hello@wonderland.studio"><span class="inner tbutton">Start a project</span></a>
+            <a class="button is-big no-color" href="mailto:hello@wonderland.studio?subject=Hi%20Wonderland"><span class="inner tbutton">Just say hi</span></a>
+          </div>
+        </div>
+        <button class="close-button" id="contact-close" type="button" aria-label="Close contact panel">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script defer src="../../js/wonderland/script.js"></script>
+</body>
+</html>

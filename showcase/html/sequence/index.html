@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sequence design showcase — smart-contract wallets, one-click cross-chain payments, and multi-chain indexing behind a single developer API.">
+  <title>Sequence — Wallet infrastructure for ecosystems and developers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236C00F6'/%3E%3Cpath d='M9 12h14M9 20h14M13 8l-4 4 4 4M19 16l4 4-4 4' stroke='white' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/sequence/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ======================= Announcement bar ======================= -->
+  <div class="announce" role="region" aria-label="Announcement">
+    <div class="announce__inner">
+      <p class="body-14">We are joining forces with a major network to move money globally —
+        <a class="announce__link underline" href="#story">read the update</a>.</p>
+    </div>
+  </div>
+
+  <!-- ============================ Header ============================ -->
+  <header class="site-header z-200" id="site-header">
+    <div class="header-row">
+
+      <a class="logo" href="#" aria-label="Homepage">
+        <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="10" height="10" rx="3" fill="currentColor"></rect>
+          <rect x="15" y="9" width="10" height="10" rx="3" fill="currentColor" opacity="0.55"></rect>
+          <rect x="7" y="16" width="10" height="10" rx="3" fill="currentColor" opacity="0.3"></rect>
+        </svg>
+        <span class="logo__word">Sequence</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main">
+        <ul class="main-nav__list">
+          <li class="nav-item has-menu">
+            <button type="button" class="nav-link nav-link--btn" aria-expanded="false"
+                    aria-controls="menu-products" data-dropdown-trigger="products">
+              Products
+              <svg class="icon icon-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="dropdown" id="menu-products" role="menu" hidden>
+              <a href="#wallets" role="menuitem">Smart wallets</a>
+              <a href="#payments" role="menuitem">Cross-chain payments</a>
+              <a href="#indexer" role="menuitem">Multi-chain indexer</a>
+              <a href="#verticals" role="menuitem">Builder platform</a>
+            </div>
+          </li>
+          <li class="nav-item has-menu">
+            <button type="button" class="nav-link nav-link--btn" aria-expanded="false"
+                    aria-controls="menu-solutions" data-dropdown-trigger="solutions">
+              Solutions
+              <svg class="icon icon-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="dropdown" id="menu-solutions" role="menu" hidden>
+              <a href="#verticals" role="menuitem">Gaming</a>
+              <a href="#verticals" role="menuitem">DeFi</a>
+              <a href="#verticals" role="menuitem">Stablecoins</a>
+              <a href="#verticals" role="menuitem">Marketplaces</a>
+            </div>
+          </li>
+          <li><a class="nav-link" href="#" aria-current="page">Docs</a></li>
+          <li><a class="nav-link" href="#">Blog</a></li>
+          <li><a class="nav-link" href="#indexer">Chains</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle"
+                aria-pressed="false" aria-label="Switch to dark theme">
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4 6.8 6.8 0 0 0 20 14.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </button>
+        <a class="btn btn--outline header-actions__signin" href="#">Sign in</a>
+        <a class="btn btn--bold" href="#cta">Get started</a>
+      </div>
+    </div>
+
+    <!-- Sticky sub-nav row for small viewports -->
+    <nav class="sub-nav" aria-label="Sections">
+      <button type="button" class="sub-nav__toggle" id="subnav-toggle"
+              aria-expanded="false" aria-controls="subnav-list">
+        Explore
+        <svg class="icon icon-chevron sub-nav__chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="sub-nav__list" id="subnav-list" hidden>
+        <li><a class="sub-nav__link" href="#wallets">Wallets</a></li>
+        <li><a class="sub-nav__link" href="#payments">Payments</a></li>
+        <li><a class="sub-nav__link" href="#indexer">Indexer</a></li>
+        <li><a class="sub-nav__link" href="#verticals">Verticals</a></li>
+        <li><a class="sub-nav__link" href="#story">Customers</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============================= Main ============================= -->
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__matrix" id="dot-matrix"></div>
+        <div class="hero__noise"></div>
+      </div>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__content container-lg">
+        <span class="popbadge popbadge--color-violet">
+          <span class="popbadge__dot" aria-hidden="true"></span>Now live
+        </span>
+        <h1 class="h1 hero__title" id="hero-title">Smart wallet infrastructure for ecosystems and developers</h1>
+        <p class="body-16 hero__lede">Ship embedded accounts, one-tap value transfer across networks, and indexed
+          chain activity through a single, well-documented API layer.</p>
+        <div class="hero__cta">
+          <a class="btn btn--bold btn--lg" href="#cta">Get started</a>
+          <a class="btn btn--outline btn--lg" href="#">Read the docs
+            <svg class="icon icon-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <!-- Decorative wallet mock-up (pure CSS/SVG stand-in for the hero illustration) -->
+        <div class="hero-art" role="img" aria-label="Illustration of a stacked smart-wallet interface">
+          <div class="hero-art__card hero-art__card--back"></div>
+          <div class="hero-art__card hero-art__card--mid"></div>
+          <div class="hero-art__card hero-art__card--front">
+            <div class="hero-art__row hero-art__row--head">
+              <span class="hero-art__avatar"></span>
+              <span class="hero-art__lines"><i></i><i></i></span>
+              <span class="pill pill--mint"><span class="status-dot status-dot--pulse"></span>Connected</span>
+            </div>
+            <div class="hero-art__balance">
+              <span class="hero-art__amount mono">128.40</span>
+              <span class="hero-art__unit">ETH across 3 networks</span>
+            </div>
+            <div class="hero-art__row hero-art__row--actions">
+              <span class="hero-art__chip hero-art__chip--send">Send</span>
+              <span class="hero-art__chip hero-art__chip--swap">Swap</span>
+              <span class="hero-art__chip hero-art__chip--bridge">Bridge</span>
+            </div>
+            <svg class="hero-art__ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="url(#ringGrad)" stroke-width="6"
+                      stroke-dasharray="220 110" stroke-linecap="round"/>
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6C00F6"/>
+                  <stop offset="100%" stop-color="#4F46E5"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social proof -->
+    <section class="social-proof" aria-label="Scale">
+      <div class="container-md">
+        <p class="body-18 social-proof__line">Trusted to move value across millions of daily on-chain interactions,
+          from indie studios to global platforms.</p>
+      </div>
+    </section>
+
+    <!-- Product cards -->
+    <section class="products container-lg" aria-label="Products">
+
+      <article class="card card--raised product-card" id="wallets">
+        <div class="product-card__art" data-theme-art="wallets" aria-hidden="true"></div>
+        <div class="product-card__body">
+          <span class="popbadge popbadge--eyebrow popbadge--color-violet">Smart wallets</span>
+          <h2 class="h3">Accounts your users never have to think about</h2>
+          <p class="body-16 product-card__copy">Embedded signers, passkey login, and session keys wrapped in a
+            whitelabel interface that drops into any app in an afternoon.</p>
+          <ul class="check-list body-14">
+            <li>Fully non-custodial contract accounts</li>
+            <li>Passkeys and social recovery out of the box</li>
+            <li>Audited, upgrade-safe account contracts</li>
+          </ul>
+          <div class="product-card__cta">
+            <a class="btn btn--bold" href="#">Start free</a>
+            <a class="btn btn--outline" href="#">Explore wallets</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--raised product-card" id="payments">
+        <div class="product-card__art" data-theme-art="payments" aria-hidden="true"></div>
+        <div class="product-card__body">
+          <span class="popbadge popbadge--eyebrow popbadge--color-violet">Cross-chain payments</span>
+          <h2 class="h3">Move money anywhere in a single tap</h2>
+          <p class="body-16 product-card__copy">Checkout, settlement, and payout rails that abstract gas and bridging
+            so a transfer feels like any ordinary payment button.</p>
+          <ul class="check-list body-14">
+            <li>One-click checkout across supported networks</li>
+            <li>Gas sponsorship and fee abstraction built in</li>
+            <li>Fiat on-ramp hooks ready to wire up</li>
+          </ul>
+          <div class="product-card__cta">
+            <a class="btn btn--bold" href="#">Get started</a>
+            <a class="btn btn--outline" href="#">See payments</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card card--raised product-card" id="indexer">
+        <div class="product-card__art" data-theme-art="indexer" aria-hidden="true">
+          <div class="marquee marquee--chips" data-marquee>
+            <div class="marquee__track">
+              <span class="chip">Arbitrum</span>
+              <span class="chip">Avalanche</span>
+              <span class="chip">Base</span>
+              <span class="chip">Polygon</span>
+              <span class="chip">SKALE</span>
+              <span class="chip">Immutable</span>
+              <span class="chip">Xsolla</span>
+              <span class="chip">Ubisoft</span>
+              <span class="chip">Google Cloud</span>
+              <span class="chip">Take-Two</span>
+            </div>
+          </div>
+        </div>
+        <div class="product-card__body">
+          <span class="popbadge popbadge--eyebrow popbadge--color-violet">Data layer</span>
+          <h2 class="h3">Indexed, normalized activity for every chain you ship on</h2>
+          <p class="body-16 product-card__copy">Balances, transfers, and contract events surfaced through one query
+            surface, kept fresh by a continuously syncing pipeline.</p>
+          <ul class="check-list body-14">
+            <li>Sub-second reads over a unified schema</li>
+            <li>Webhooks for every account event</li>
+            <li>Historical and live views of token activity</li>
+          </ul>
+          <div class="product-card__cta">
+            <a class="btn btn--bold" href="#">Query the demo</a>
+            <a class="btn btn--outline" href="#">Browse chains</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Verticals -->
+    <section class="verticals" id="verticals" aria-labelledby="verticals-title">
+      <div class="container-lg">
+        <h2 class="h2 verticals__title" id="verticals-title">Built for every vertical</h2>
+        <div class="verticals__grid">
+          <article class="card card--raised vcard">
+            <svg class="vcard__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M7 12.5h3M8.5 11v3M15 11.6v.01M17.5 13.4v.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <h3 class="h6">Gaming</h3>
+            <p class="body-14 vcard__copy">Invisible wallets and instant item transfers that keep players inside the game.</p>
+          </article>
+          <article class="card card--raised vcard">
+            <svg class="vcard__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13m0 0-3-3m3 3-3 3M20 16H7m0 0 3-3m-3 3 3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 class="h6">DeFi</h3>
+            <p class="body-14 vcard__copy">Programmable accounts that compose with lending, staking, and exchange flows.</p>
+          </article>
+          <article class="card card--raised vcard">
+            <svg class="vcard__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5v9M14.8 9.4c-.5-.9-1.6-1.4-2.8-1.4-1.5 0-2.7.8-2.7 2s1 1.7 2.7 2c1.8.3 2.9.9 2.9 2.1 0 1.3-1.3 2-2.9 2-1.3 0-2.4-.5-2.9-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <h3 class="h6">Stablecoins</h3>
+            <p class="body-14 vcard__copy">Settlement-grade transfer rails priced for high-volume everyday payments.</p>
+          </article>
+          <article class="card card--raised vcard">
+            <svg class="vcard__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 11H6.2L5 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <h3 class="h6">Marketplaces</h3>
+            <p class="body-14 vcard__copy">Listings, custody, and payouts unified behind one checkout experience.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer story -->
+    <section class="customer-story" id="story" aria-labelledby="story-title">
+      <div class="container-lg">
+        <div class="customer-story__panel">
+          <div class="customer-story__mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" class="customer-story__glyph"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="56 20" stroke-linecap="round"/></svg>
+            <span class="customer-story__name">PARTNER STORY</span>
+          </div>
+          <blockquote class="customer-story__quote h4">
+            <p>“With embedded accounts and single-tap funding, new players reach first session in seconds —
+              their builder platform removed almost all of our onboarding friction.”</p>
+          </blockquote>
+          <p class="body-14 customer-story__attr">Ecosystem team · Gaming partner</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- End CTA -->
+    <section class="end-cta" id="cta" aria-labelledby="cta-title">
+      <div class="end-cta__scrim" aria-hidden="true"></div>
+      <div class="end-cta__inner container-md">
+        <span class="popbadge popbadge--small">Developer platform</span>
+        <h2 class="h2 end-cta__title" id="cta-title">Start building</h2>
+        <p class="body-16 end-cta__copy">Create an account, wire one SDK call into your app, and ship your first
+          smart-wallet flow today.</p>
+        <a class="btn btn--bold btn--lg" href="#">Talk with us</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================ Footer ============================ -->
+  <footer class="site-footer" aria-label="Footer">
+    <div class="footer-backdrop" aria-hidden="true"></div>
+    <div class="footer-grid container-xl">
+      <div class="footer-col footer-col--brand">
+        <a class="logo logo--footer" href="#" aria-label="Homepage">
+          <svg class="logo__mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+            <rect x="3" y="3" width="10" height="10" rx="3" fill="currentColor"></rect>
+            <rect x="15" y="9" width="10" height="10" rx="3" fill="currentColor" opacity="0.55"></rect>
+            <rect x="7" y="16" width="10" height="10" rx="3" fill="currentColor" opacity="0.3"></rect>
+          </svg>
+          <span class="logo__word">Sequence</span>
+        </a>
+        <p class="body-14 footer-col__tag">Open infrastructure for wallets, payments, and chain data.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Products">
+        <h3 class="footer-col__title text-13">Products</h3>
+        <ul>
+          <li><a href="#wallets">Smart wallets</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#indexer">Indexer</a></li>
+          <li><a href="#">Builder platform</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Solutions">
+        <h3 class="footer-col__title text-13">Solutions</h3>
+        <ul>
+          <li><a href="#verticals">Gaming</a></li>
+          <li><a href="#verticals">DeFi</a></li>
+          <li><a href="#verticals">Stablecoins</a></li>
+          <li><a href="#verticals">Marketplaces</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Company">
+        <h3 class="footer-col__title text-13">Company</h3>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h3 class="footer-col__title text-13">Resources</h3>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API reference</a></li>
+          <li><a href="#">Guides</a></li>
+          <li><a href="#">Support center</a></li>
+          <li><a href="#">Privacy policy</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom container-xl">
+      <p class="text-13 footer-fineprint">This site stores a preference cookie for its light or dark theme.
+        See the <a href="#">privacy notice</a> for details.</p>
+      <p class="text-13 footer-copy">© <span id="footer-year">2026</span> — Design study recreated from observation.</p>
+    </div>
+  </footer>
+
+  <script src="../../js/sequence/script.js"></script>
+</body>
+</html>

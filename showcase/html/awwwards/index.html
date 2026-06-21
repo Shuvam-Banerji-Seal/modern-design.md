@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Showcase recreation of a curated web design gallery — browse interactive site examples in a responsive card grid, filter by award, tag or color, and vote for your favorites.">
+  <title>Web &amp; Interactive — Websites | Awwwards Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23222222'/%3E%3Ctext x='16' y='22' font-family='Arial,sans-serif' font-size='15' font-weight='800' fill='%23FA5D29' text-anchor='middle'%3Eaw%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/awwwards/style.css">
+</head>
+<body>
+
+  <!-- Top-of-page progress loader -->
+  <div class="page-progress" aria-hidden="true"><span class="page-progress__bar"></span></div>
+
+  <!-- Geo hint present in original markup but visually hidden -->
+  <p class="eu-location">Looks like you are visiting from the European Union.</p>
+
+  <!-- Inline SVG sprite: bespoke flat icons drawn on a 20x20 grid -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ico-arrow-dd" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ico-lupe" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="ico-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 4.5L16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ico-hamburger" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="ico-close" viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+      <symbol id="ico-check-ok" viewBox="0 0 20 20"><path d="M4 10.5l4 4L16 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="ico-chevron-up" viewBox="0 0 20 20"><path d="M4 13l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ============ PROMO MARQUEE ============ -->
+  <div class="marquee-top" id="marqueeTop" data-controller="header-marquee">
+    <div class="marquee-top__wrapper is-visible" id="marqueeWrapper">
+      <div class="marquee-top__set">
+        <div class="marquee-top__item"><strong>Creative Pass</strong><svg class="marquee-top__ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg><span>Stream the full course library for $12 a month</span></div>
+        <div class="marquee-top__item"><strong>Creative Pass</strong><svg class="marquee-top__ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg><span>Stream the full course library for $12 a month</span></div>
+        <div class="marquee-top__item"><strong>Creative Pass</strong><svg class="marquee-top__ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg><span>Stream the full course library for $12 a month</span></div>
+      </div>
+      <div class="marquee-top__set" aria-hidden="true">
+        <div class="marquee-top__item"><strong>Creative Pass</strong><svg class="marquee-top__ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg><span>Stream the full course library for $12 a month</span></div>
+        <div class="marquee-top__item"><strong>Creative Pass</strong><svg class="marquee-top__ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg><span>Stream the full course library for $12 a month</span></div>
+        <div class="marquee-top__item"><strong>Creative Pass</strong><svg class="marquee-top__ico" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg><span>Stream the full course library for $12 a month</span></div>
+      </div>
+    </div>
+    <a href="#" class="item-link" aria-label="Learn more about the Creative Pass membership"></a>
+  </div>
+
+  <!-- ============ STICKY HEADER ============ -->
+  <header id="header" class="site-header">
+    <div class="inner header-main">
+
+      <button type="button" class="header-main__hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+        <svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-hamburger"></use></svg>
+      </button>
+
+      <a href="#" class="header-main__logo" aria-label="Awwwards showcase home">awwwards<span>.</span></a>
+
+      <nav class="nav-header-main" id="primaryNav" aria-label="Primary">
+        <ul class="nav-header-main__list">
+          <li class="nav-header-main__item has-dropdown">
+            <button type="button" class="nav-header-main__link js-explore-toggle" aria-expanded="false">Explore<svg class="ico-svg ico-dd" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow-dd"></use></svg></button>
+            <div class="nav-header-main__dropdown" id="exploreDropdown" hidden>
+              <div class="mega-tabs" role="tablist" aria-label="Explore sections">
+                <button type="button" class="mega-tab is-active" data-tab="awards" role="tab" aria-selected="true">Awards</button>
+                <button type="button" class="mega-tab" data-tab="websites" role="tab" aria-selected="false">Websites</button>
+                <button type="button" class="mega-tab" data-tab="inspo" role="tab" aria-selected="false">Inspirations</button>
+                <button type="button" class="mega-tab" data-tab="courses" role="tab" aria-selected="false">Courses</button>
+              </div>
+              <ul class="mega-panel is-active" data-panel="awards">
+                <li><a href="#">Site of the Day<small>6377</small></a></li>
+                <li><a href="#">Honorable Mention<small>25K</small></a></li>
+                <li><a href="#">Nominees<small>48K</small></a></li>
+              </ul>
+              <ul class="mega-panel" data-panel="websites">
+                <li><a href="#">All categories<small>11091</small></a></li>
+                <li><a href="#">Collections<small>11117</small></a></li>
+                <li><a href="#">Elements</a></li>
+              </ul>
+              <ul class="mega-panel" data-panel="inspo">
+                <li><a href="#">Curated galleries</a></li>
+                <li><a href="#">Color search</a></li>
+                <li><a href="#">Tag explorer</a></li>
+              </ul>
+              <ul class="mega-panel" data-panel="courses">
+                <li><a href="#">Course library</a></li>
+                <li><a href="#">Teachers</a></li>
+                <li><a href="#">Learning paths</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Awards</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link is-current" href="#" aria-current="page">Websites</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Collections</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Elements</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Academy</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Jobs</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Market</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Directory</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Conferences</a></li>
+          <li class="nav-header-main__item"><a class="nav-header-main__link" href="#">Magazine</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-main__search">
+        <form class="search-form" role="search">
+          <svg class="ico-svg search-form__lupe" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-lupe"></use></svg>
+          <input type="search" id="siteSearch" placeholder="Search sites" autocomplete="off">
+        </form>
+      </div>
+
+      <div class="header-main__right">
+        <a href="#" class="button button--small--outline--rounded">Sign in</a>
+        <a href="#" class="button button--small--rounded">Submit Website</a>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="mobile-drawer__head">
+        <span class="mobile-drawer__title">Menu</span>
+        <button type="button" class="mobile-drawer__close" id="drawerClose" aria-label="Close menu"><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-close"></use></svg></button>
+      </div>
+      <ul class="mobile-drawer__list">
+        <li><a href="#">Explore</a></li>
+        <li><a href="#">Awards</a></li>
+        <li><a href="#" class="is-current">Websites</a></li>
+        <li><a href="#">Collections</a></li>
+        <li><a href="#">Elements</a></li>
+        <li><a href="#">Academy</a></li>
+        <li><a href="#">Jobs</a></li>
+        <li><a href="#">Market</a></li>
+        <li><a href="#">Directory</a></li>
+        <li><a href="#">Conferences</a></li>
+        <li><a href="#">Magazine</a></li>
+      </ul>
+      <div class="mobile-drawer__cta">
+        <a href="#" class="button button--small--outline--rounded">Sign in</a>
+        <a href="#" class="button button--small--rounded">Submit Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO / PAGE TITLE ============ -->
+    <section class="hero inner" aria-labelledby="pageTitle">
+      <ul class="breadcrumb-filters__list">
+        <li><a href="#">Websites</a></li>
+      </ul>
+      <h1 class="breadcrumb-filters__title" id="pageTitle">Web &amp; Interactive
+        <span class="ani-count" id="entryCount" data-count="10336" title="entries"></span>
+      </h1>
+    </section>
+
+    <!-- ============ FILTER BAR ============ -->
+    <section class="l-filters inner" aria-label="Filters">
+      <div class="l-filters__left">
+        <p>A hand-picked selection of <em>web &amp; interactive</em> site examples, gathered to spark your next project.</p>
+        <p class="l-filters__more" id="moreCopy" hidden>Every entry passes a juried review across design, usability, creativity and content. The sites listed below earned recognition in this category during recent judging cycles.</p>
+        <button type="button" class="link-underlined" id="readMoreToggle">Read more</button>
+      </div>
+
+      <div class="l-filters__right">
+        <div class="grid-density" role="group" aria-label="Grid density">
+          <button type="button" class="density-btn js-density" data-cols="3" aria-label="Three column grid" aria-pressed="false">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="4.6" height="16" rx="1"/><rect x="7.7" y="2" width="4.6" height="16" rx="1"/><rect x="13.4" y="2" width="4.6" height="16" rx="1"/></svg>
+          </button>
+          <button type="button" class="density-btn is-active js-density" data-cols="4" aria-label="Four column grid" aria-pressed="true">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="3.6" height="7" rx="1"/><rect x="8.2" y="2" width="3.6" height="7" rx="1"/><rect x="14.4" y="2" width="3.6" height="7" rx="1"/><rect x="2" y="11" width="3.6" height="7" rx="1"/><rect x="8.2" y="11" width="3.6" height="7" rx="1"/><rect x="14.4" y="11" width="3.6" height="7" rx="1"/></svg>
+          </button>
+        </div>
+
+        <ul class="nav-filters__list" id="filterList">
+          <li class="nav-filters__item-wrap">
+            <button type="button" class="nav-filters__item js-nav-filters-item" aria-expanded="false">Awards<svg class="ico-svg ico-svg--dd" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow-dd"></use></svg></button>
+            <div class="nav-filters__dropdown" hidden>
+              <input type="text" class="nav-filters__search js-filter-search" placeholder="Filter awards" autocomplete="off">
+              <ul class="nav-filters__sublist js-filter-section">
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--purple"></span>Sites of the Day</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--slate"></span>Honorable Mention</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--dusky"></span>Nominees</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--terra"></span>Developer Award</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--purple"></span>Typography Honors</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-filters__item-wrap">
+            <button type="button" class="nav-filters__item js-nav-filters-item" aria-expanded="false">Countries<svg class="ico-svg ico-svg--dd" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow-dd"></use></svg></button>
+            <div class="nav-filters__dropdown" hidden>
+              <input type="text" class="nav-filters__search js-filter-search" placeholder="Filter countries" autocomplete="off">
+              <ul class="nav-filters__sublist js-filter-section">
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">France</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Japan</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Netherlands</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Spain</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">United States</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-filters__item-wrap">
+            <button type="button" class="nav-filters__item js-nav-filters-item" aria-expanded="false">Categories<svg class="ico-svg ico-svg--dd" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow-dd"></use></svg></button>
+            <div class="nav-filters__dropdown" hidden>
+              <input type="text" class="nav-filters__search js-filter-search" placeholder="Filter categories" autocomplete="off">
+              <ul class="nav-filters__sublist js-filter-section">
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Architecture</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">E-Commerce</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Portfolio</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Technology</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#">Web &amp; Interactive</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-filters__item-wrap">
+            <button type="button" class="nav-filters__item js-nav-filters-item" aria-expanded="false">Tags<svg class="ico-svg ico-svg--dd" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow-dd"></use></svg></button>
+            <div class="nav-filters__dropdown" hidden>
+              <input type="text" class="nav-filters__search js-filter-search" placeholder="Filter tags" autocomplete="off">
+              <ul class="nav-filters__sublist js-filter-section">
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--green"></span>Experimental</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--mustard"></span>Motion Design</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--yellow"></span>Typographic</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--blue"></span>WebGL</a></li>
+                <li class="js-filter-item"><a class="nav-filters__subitem" href="#"><span class="dot dot--orange"></span>Micro-interactions</a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-filters__item-wrap">
+            <button type="button" class="nav-filters__item js-nav-filters-item" aria-expanded="false">Colors<svg class="ico-svg ico-svg--dd" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow-dd"></use></svg></button>
+            <div class="nav-filters__dropdown nav-filters__dropdown--colors" hidden>
+              <ul class="nav-filters__swatches">
+                <li><button type="button" class="nav-filters__color" style="--swatch:#FFFFFF" aria-label="White"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#111111" aria-label="Black"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#9B9B9B" aria-label="Gray"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#F8F0EE" aria-label="Cream"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#14213D" aria-label="Navy"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#E23A2E" aria-label="Red"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#FA5D29" aria-label="Orange"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#FFF083" aria-label="Yellow"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#AAEEC4" aria-label="Lime"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#1E7F4F" aria-label="Green"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#49E3D0" aria-label="Cyan"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#49B3FC" aria-label="Blue"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#502BD8" aria-label="Indigo"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#726996" aria-label="Violet"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#C026D3" aria-label="Magenta"></button></li>
+                <li><button type="button" class="nav-filters__color" style="--swatch:#FF9EC3" aria-label="Pink"></button></li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ CARD GRID ============ -->
+    <section class="grid-section inner" aria-label="Featured websites">
+      <ul class="grid-cards" id="gridCards" data-cols="4" data-group="awards">
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-1">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Aurora Systems website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Aurora Systems</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--purple">MK</span><span class="avatar-name__meta"><span class="avatar-name__name">Mira Kobayashi</span><span class="chip chip-country">JP</span></span></div>
+              </div>
+              <figcaption class="sr-only">Dark violet interface with glowing mesh gradients</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--small--solid--black anim-shiny">Site of the Day</span></div>
+              <p class="card-site__byline">by Studio Halcyon · Japan</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-2">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Paper and Grain website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Paper &amp; Grain</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--orange">LB</span><span class="avatar-name__meta"><span class="avatar-name__name">Lucas Bernard</span><span class="chip chip-country">FR</span></span></div>
+              </div>
+              <figcaption class="sr-only">Warm cream editorial layout with bold rules</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--solid--black">Honorable Mention</span><span class="budget-tag budget-tag--dev">Developer</span></div>
+              <p class="card-site__byline">by Atelier Nord · France</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-3">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Verdant Labs website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Verdant Labs</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--green">AS</span><span class="avatar-name__meta"><span class="avatar-name__name">Ana Silva</span><span class="chip chip-country">ES</span></span></div>
+              </div>
+              <figcaption class="sr-only">Deep green tech page with lime glow accents</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--solid--black">Nominee</span></div>
+              <p class="card-site__byline">by Folha Digital · Spain</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-4">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Nimbus Cloudworks website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Nimbus Cloudworks</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--blue">DW</span><span class="avatar-name__meta"><span class="avatar-name__name">Dana Whitfield</span><span class="chip chip-country">US</span></span></div>
+              </div>
+              <figcaption class="sr-only">Airy blue SaaS landing with floating panels</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--small--solid--black anim-shiny">Site of the Day</span><span class="budget-tag budget-tag--purple">UX Honors</span></div>
+              <p class="card-site__byline">by Northwind Studio · United States</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-5">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Tangerine Riot website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Tangerine Riot</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--mustard">JV</span><span class="avatar-name__meta"><span class="avatar-name__name">Joost van Dijk</span><span class="chip chip-country">NL</span></span></div>
+              </div>
+              <figcaption class="sr-only">Loud orange brutalist layout with chunky bars</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--solid--black">Honorable Mention</span></div>
+              <p class="card-site__byline">by Studio Kanaal · Netherlands</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-6">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Rose Atelier website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Rosé Atelier</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--connect">CR</span><span class="avatar-name__meta"><span class="avatar-name__name">Chiara Rossi</span><span class="chip chip-country">IT</span></span></div>
+              </div>
+              <figcaption class="sr-only">Blush gradient fashion portfolio</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--small--solid--black anim-shiny">Site of the Day</span></div>
+              <p class="card-site__byline">by Casa Pixel · Italy</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-7">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Monolith Works website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Monolith Works</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--dusky">EK</span><span class="avatar-name__meta"><span class="avatar-name__name">Emil Krause</span><span class="chip chip-country">DE</span></span></div>
+              </div>
+              <figcaption class="sr-only">Stark monochrome portfolio with giant circle motif</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--dev">Developer</span></div>
+              <p class="card-site__byline">by Grau Raum · Germany</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-8">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Neon Circuit website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Neon Circuit</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--purple">RT</span><span class="avatar-name__meta"><span class="avatar-name__name">Rin Tanabe</span><span class="chip chip-country">JP</span></span></div>
+              </div>
+              <figcaption class="sr-only">Cyber grid scene in cyan and magenta</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--solid--black">Nominee</span></div>
+              <p class="card-site__byline">by Kagemusha Lab · Japan</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-9">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Bumble and Bloom website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Bumble &amp; Bloom</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--yellow">PO</span><span class="avatar-name__meta"><span class="avatar-name__name">Pia Ohman</span><span class="chip chip-country">FI</span></span></div>
+              </div>
+              <figcaption class="sr-only">Playful yellow brand page with dotted pattern</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--solid--black">Honorable Mention</span><span class="budget-tag budget-tag--slate">Small Craft</span></div>
+              <p class="card-site__byline">by Keltaiset Studio · Finland</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-10">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Tidal Finance website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Tidal Finance</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--blue">NM</span><span class="avatar-name__meta"><span class="avatar-name__name">Noah Mensah</span><span class="chip chip-country">GB</span></span></div>
+              </div>
+              <figcaption class="sr-only">Glassy teal fintech dashboard aesthetic</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--dev">Developer</span></div>
+              <p class="card-site__byline">by Harbour Type · United Kingdom</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-11">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Redline Motors website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Redline Motors</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--connect">DG</span><span class="avatar-name__meta"><span class="avatar-name__name">Diego Guerrero</span><span class="chip chip-country">MX</span></span></div>
+              </div>
+              <figcaption class="sr-only">High-contrast racing site with speed stripes</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--small--solid--black anim-shiny">Site of the Day</span></div>
+              <p class="card-site__byline">by Vórtice Web · Mexico</p>
+            </div>
+          </article>
+        </li>
+
+        <li class="col js-collectable">
+          <article class="card-site" data-card>
+            <figure class="figure-rollover thumb-12">
+              <a class="figure-rollover__link" href="#" aria-label="Preview Indigo Orbit website"></a>
+              <div class="figure-rollover__hover">
+                <div class="figure-rollover__left"><span class="eyebrow">Website</span><strong class="row-title">Indigo Orbit</strong></div>
+                <div class="figure-rollover__center"><button type="button" class="vote-button js-vote" aria-pressed="false"><span class="vote-label">Vote now</span><svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-arrow"></use></svg></button></div>
+                <div class="figure-rollover__right avatar-name"><span class="avatar avatar--green">SL</span><span class="avatar-name__meta"><span class="avatar-name__name">Sofie Lindqvist</span><span class="chip chip-country">SE</span></span></div>
+              </div>
+              <figcaption class="sr-only">Violet startup page with floating pill shapes</figcaption>
+            </figure>
+            <div class="card-site__info">
+              <div class="card-site__awards"><span class="budget-tag budget-tag--solid--black">Nominee</span></div>
+              <p class="card-site__byline">by Polar &amp; Co · Sweden</p>
+            </div>
+          </article>
+        </li>
+
+      </ul>
+
+      <div class="loader-grid" id="loaderGrid" aria-hidden="true"><div class="loader-grid__spinner"></div></div>
+      <p class="grid-end-note" id="gridEndNote" hidden>You have reached the end of this selection.</p>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer id="footer" class="footer">
+    <div class="inner footer__top">
+      <div class="footer__brand">
+        <svg class="footer__wordmark" width="30" height="16" viewBox="0 0 30 16" role="img" aria-label="aw monogram"><text x="-1" y="13" font-family="'Inter Tight',sans-serif" font-size="15" font-weight="800" letter-spacing="-1.5" fill="currentColor">aw</text></svg>
+      </div>
+      <div class="footer__wrapper">
+        <div class="footer__grid">
+          <ul class="footer__menu">
+            <li class="footer__menu-head">Websites</li>
+            <li><a href="#">Sites of the Day</a></li>
+            <li><a href="#">Collections</a></li>
+            <li><a href="#">Elements</a></li>
+          </ul>
+          <ul class="footer__menu">
+            <li class="footer__menu-head">Learn</li>
+            <li><a href="#">Academy</a></li>
+            <li><a href="#">Jobs</a></li>
+            <li><a href="#">Market</a></li>
+          </ul>
+          <ul class="footer__menu">
+            <li class="footer__menu-head">Community</li>
+            <li><a href="#">Directory</a></li>
+            <li><a href="#">Conferences</a></li>
+          </ul>
+          <ul class="footer__menu">
+            <li class="footer__menu-head">Company</li>
+            <li><a href="#">FAQs</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="inner footer__bottom">
+      <div class="footer__left">
+        <a href="#">Cookies</a>
+        <a href="#">Legal Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div class="footer__right">
+        <span class="footer__connect-label">Connect:</span>
+        <ul class="footer__social">
+          <li><a href="#" class="soc soc--ig" aria-label="Instagram"><span>Ig</span></a></li>
+          <li><a href="#" class="soc soc--li" aria-label="LinkedIn"><span>In</span></a></li>
+          <li><a href="#" class="soc soc--tw" aria-label="X"><span>X</span></a></li>
+          <li><a href="#" class="soc soc--fb" aria-label="Facebook"><span>Fb</span></a></li>
+          <li><a href="#" class="soc soc--yt" aria-label="YouTube"><span>Yt</span></a></li>
+          <li><a href="#" class="soc soc--tk" aria-label="TikTok"><span>Tk</span></a></li>
+          <li><a href="#" class="soc soc--pi" aria-label="Pinterest"><span>Pi</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back-to-top control -->
+  <button type="button" class="bt-nav is-hidden" id="backToTop" aria-label="Back to top">
+    <svg class="ico-svg" viewBox="0 0 20 20" aria-hidden="true"><use href="#ico-chevron-up"></use></svg>
+  </button>
+
+  <!-- Cookie consent popup -->
+  <div class="cookies-popup" id="cookiesPopup" role="dialog" aria-label="Cookie notice" hidden>
+    <p>We use cookies to understand how visitors move through the gallery and to improve the experience. You can opt out at any time.</p>
+    <button type="button" class="button button--small--white--rounded js-accept-cookies" id="acceptCookies">Accept cookies</button>
+  </div>
+
+  <script src="../../js/awwwards/script.js" defer></script>
+</body>
+</html>

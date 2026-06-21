@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A standalone design-study rebuild of the godly.website gallery: a quiet, monochrome index of curated interface work rendered as a masonry feed.">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Recent — Design Inspiration</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M9 24V15.5C9 11.9 11.9 9 15.5 9s6.5 2.9 6.5 6.5-2.9 6.5-6.5 6.5H13v2H9Z' fill='%23fff'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/godly/style.css">
+  <noscript><style>.masonry{opacity:1 !important}</style></noscript>
+</head>
+<body>
+
+  <svg style="display:none" aria-hidden="true">
+    <symbol id="i-mark" viewBox="0 0 32 32">
+      <path d="M6 28V15.5C6 9.149 11.149 4 17.5 4S29 9.149 29 15.5 23.851 27 17.5 27H12v1H6Z"/>
+      <rect x="6" y="28" width="20" height="4" rx="2"/>
+    </symbol>
+    <symbol id="i-flash" viewBox="0 0 64 64">
+      <path d="M36.6 3 12.9 37.6h13L21.4 61l29.7-35.4H37.2L36.6 3Z"/>
+    </symbol>
+    <symbol id="i-chev" viewBox="61 5 12 14">
+      <g fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M63 11l4-4 4 4"/>
+        <path d="M63 13l4 4 4-4"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 16 16">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round">
+        <path d="M4.7 11.3 11.3 4.7"/>
+        <path d="M5.6 4.7h5.7v5.7"/>
+      </g>
+    </symbol>
+    <symbol id="i-star" viewBox="0 0 24 24">
+      <path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 16 16">
+      <path d="M4 4l8 8M12 4l-8 8"/>
+    </symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24">
+      <path d="M21 14.4A9.2 9.2 0 1 1 9.6 3a7.4 7.4 0 0 0 11.4 11.4Z"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M20 4C10 4 4 10 4 20c10 0 16-6 16-16Z"/>
+    </symbol>
+    <symbol id="i-rings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M3 9.5c3-3.2 6 3.2 9 0s6 3.2 9 0"/>
+        <path d="M3 15.5c3-3.2 6 3.2 9 0s6 3.2 9 0"/>
+      </g>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+      <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+    </symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24">
+      <path d="M12 2.8 21.2 12 12 21.2 2.8 12Z"/>
+    </symbol>
+  </svg>
+
+  <main class="shell" id="top">
+
+    <aside class="sidebar">
+      <div class="side-brand">
+        <a class="brand" href="#top" aria-label="Recent — home">
+          <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#i-mark"/></svg>
+        </a>
+        <span class="online" id="online" aria-label="47 online now">
+          <span class="dot" aria-hidden="true"><span class="dot-ring"></span><span class="dot-core"></span></span>
+          <b id="online-count">47</b>&nbsp;online
+        </span>
+      </div>
+
+      <nav class="side-nav" aria-label="Gallery filters">
+        <a href="#" data-filter="all" class="is-active" aria-current="page">All</a>
+        <a href="#" data-filter="x">Best of X</a>
+        <a href="#" data-filter="website">Websites</a>
+        <a href="#" data-filter="appshot">App Screenshots</a>
+        <a href="#" data-filter="icon">App Icons</a>
+        <a href="#site-footer">Info</a>
+      </nav>
+
+      <div class="side-foot">
+        <p>A quiet, hand-kept index of striking screens, sites and icons — refreshed daily.</p>
+        <p><button class="subscribe-link" type="button" data-open-modal aria-haspopup="dialog" aria-expanded="false" aria-controls="subscribe-modal">Subscribe</button> to the weekly digest.</p>
+        <p class="copyright">© <span id="year">2026</span> Recent Labs</p>
+      </div>
+    </aside>
+
+    <div class="feed" id="feed">
+
+      <header class="hero">
+        <p class="hero-eyebrow">Curated by hand · Updated daily</p>
+        <h1>A running feed of fresh interface design.</h1>
+        <p class="hero-sub">Sites, screens, loops and icons worth a second glance — gathered from around the web and filed here, newest first.</p>
+        <div class="chips">
+          <span class="chip"><b id="count-items">33</b> pieces</span>
+          <span class="chip"><b id="count-new">6</b> fresh today</span>
+        </div>
+      </header>
+
+      <div class="sortbar">
+        <p class="updated">Last updated <time id="last-updated">3h ago</time></p>
+        <div class="sort" id="sort">
+          <button class="sort-btn" id="sort-btn" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="sort-menu">
+            <span id="sort-label">Recent</span>
+            <svg viewBox="61 5 12 14" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+          <ul class="sort-menu" id="sort-menu" role="listbox" aria-label="Sort items" hidden>
+            <li role="option" tabindex="-1" data-sort="recent" aria-selected="true">Recent</li>
+            <li role="option" tabindex="-1" data-sort="liked" aria-selected="false">Most liked</li>
+            <li role="option" tabindex="-1" data-sort="viewed" aria-selected="false">Most viewed</li>
+          </ul>
+        </div>
+      </div>
+
+      <section class="gallery" data-section aria-labelledby="h-latest">
+        <h2 class="sec-title" id="h-latest" data-reveal>Latest picks <span>· 12</span></h2>
+        <div class="masonry">
+
+          <article class="card" data-cat="website" data-new data-ts="12" data-likes="912" data-views="18400" data-reveal style="--ar:1440/2012;--g1:#FF7A59;--g2:#31126B">
+            <button class="zoom" type="button" aria-label="Open Editorial portfolio concept">
+              <span class="thumb site dark va" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk hero"></span><span class="blk w62"></span><span class="blk w38"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#FFC53D;--b:#E4572E"></i>Mara</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="5 slides">5</span>
+          </article>
+
+          <article class="card" data-cat="x" data-ts="34" data-likes="1543" data-views="26100" data-reveal style="--ar:16/9;--g1:#0FD9A9;--g2:#084C61;--dur:6.4s">
+            <button class="zoom" type="button" aria-label="Open Gradient loop study">
+              <span class="thumb video" aria-hidden="true">
+                <span class="eq"><i></i><i></i><i></i></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#34D0C6;--b:#12708F"></i>Bimo</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="58" data-likes="733" data-views="12100" data-reveal style="--ar:2400/1350;--g1:#F5D547;--g2:#2B2D42">
+            <button class="zoom" type="button" aria-label="Open Command palette landing page">
+              <span class="thumb site light vb" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk half"></span><span class="blk half"></span><span class="blk wide"></span><span class="blk slim"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#FFE066;--b:#F4845F"></i>Lance</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card tweet-card" data-cat="x" data-ts="96" data-likes="2210" data-views="30400" data-reveal>
+            <button class="zoom" type="button" aria-label="Open post about spacing systems">
+              <span class="thumb tweet" aria-hidden="true">
+                <span class="thead"><i class="ava lg" style="--a:#90CDF4;--b:#2C5282"></i><span class="tl nm"></span></span>
+                <span class="tl w95"></span><span class="tl w88"></span><span class="tl w64"></span>
+                <span class="quote"><span class="tl w80"></span><span class="tl w55"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#F6AD55;--b:#9B2C2C"></i>Sha</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="appshot" data-ts="71" data-likes="480" data-views="8600" data-reveal style="--ar:1284/2778;--g1:#6C63FF;--g2:#2F2359">
+            <button class="zoom" type="button" aria-label="Open Agent notes app screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w46"></span><span class="blk w80"></span>
+                <span class="tile"></span>
+                <span class="blk w66"></span><span class="blk w52"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#B3B3F1;--b:#5A4FCF"></i>Finn</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="3 slides">3</span>
+          </article>
+
+          <article class="card" data-cat="x" data-ts="120" data-likes="398" data-views="6400" data-reveal style="--ar:16/9;--g1:#B388EB;--g2:#3A1C71;--dur:8.2s">
+            <button class="zoom" type="button" aria-label="Open Type specimen reel">
+              <span class="thumb video" aria-hidden="true">
+                <span class="eq"><i></i><i></i><i></i></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#D8B4FE;--b:#7E22CE"></i>Guillaume</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="140" data-likes="655" data-views="9800" data-reveal style="--ar:4/3;--g1:#F1E3D3;--g2:#A4502C">
+            <button class="zoom" type="button" aria-label="Open Bakery brand site">
+              <span class="thumb site light vc" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="orb"></span><span class="blk w50"></span><span class="blk w70"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#F4D8A8;--b:#B4632C"></i>Joran</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="appshot" data-ts="160" data-likes="356" data-views="5900" data-reveal style="--ar:1242/2688;--g1:#9BE8C8;--g2:#0F6B4F">
+            <button class="zoom" type="button" aria-label="Open Ledger finance app screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w52"></span><span class="blk w74"></span>
+                <span class="tile"></span>
+                <span class="blk w60"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#B7F0D0;--b:#14795A"></i>Nia</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="7 slides">7</span>
+          </article>
+
+          <article class="card tweet-card" data-cat="x" data-ts="180" data-likes="1290" data-views="17800" data-reveal>
+            <button class="zoom" type="button" aria-label="Open post about motion easing">
+              <span class="thumb tweet" aria-hidden="true">
+                <span class="thead"><i class="ava lg" style="--a:#FBB6CE;--b:#702459"></i><span class="tl nm"></span></span>
+                <span class="tl w92"></span><span class="tl w84"></span>
+                <span class="quote"><span class="tl w72"></span><span class="tl w48"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#F687B3;--b:#7A1E4B"></i>Hieu</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="210" data-likes="512" data-views="7300" data-reveal style="--ar:3/4;--g1:#101C3D;--g2:#4EA8DE">
+            <button class="zoom" type="button" aria-label="Open Night mode dashboard concept">
+              <span class="thumb site dark vc" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="orb"></span><span class="blk w50"></span><span class="blk w70"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#7FB8E8;--b:#123B66"></i>Daksh</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="x" data-ts="240" data-likes="287" data-views="4200" data-reveal style="--ar:16/9;--g1:#B8F2C9;--g2:#1B5124;--dur:7.1s">
+            <button class="zoom" type="button" aria-label="Open Organic motion loop">
+              <span class="thumb video" aria-hidden="true">
+                <span class="eq"><i></i><i></i><i></i></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#A7E8BD;--b:#256B39"></i>Henry</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="300" data-likes="431" data-views="6100" data-reveal style="--ar:16/10;--g1:#FFC2CE;--g2:#8E2F4C">
+            <button class="zoom" type="button" aria-label="Open Lookbook commerce site">
+              <span class="thumb site light va" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk hero"></span><span class="blk w62"></span><span class="blk w38"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#FFD3DA;--b:#B04A62"></i>Petra</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="gallery" data-section aria-labelledby="h-websites">
+        <h2 class="sec-title" id="h-websites" data-reveal>Websites <span>· 8</span></h2>
+        <div class="masonry">
+
+          <article class="card" data-cat="website" data-ts="45" data-likes="820" data-views="14300" data-reveal style="--ar:1440/1024;--g1:#14213D;--g2:#5B8DEF">
+            <button class="zoom" type="button" aria-label="Open Studio archive site">
+              <span class="thumb site dark vb" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk half"></span><span class="blk half"></span><span class="blk wide"></span><span class="blk slim"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#8FB8F2;--b:#1D3461"></i>Noor</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="88" data-likes="468" data-views="7200" data-reveal style="--ar:1200/1500;--g1:#F6EDE4;--g2:#B08968">
+            <button class="zoom" type="button" aria-label="Open Type foundry specimen site">
+              <span class="thumb site light vc" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="orb"></span><span class="blk w50"></span><span class="blk w70"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#EAD9C6;--b:#8A6246"></i>Kaz</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="132" data-likes="1040" data-views="16700" data-reveal style="--ar:1920/1080;--g1:#FF7B54;--g2:#9B2F67">
+            <button class="zoom" type="button" aria-label="Open Travel journal landing page">
+              <span class="thumb site dark va" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk hero"></span><span class="blk w62"></span><span class="blk w38"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#FFAB91;--b:#AD1457"></i>Ivo</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="6 slides">6</span>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="175" data-likes="389" data-views="5400" data-reveal style="--ar:1000/1250;--g1:#D8F3DC;--g2:#2D6A4F">
+            <button class="zoom" type="button" aria-label="Open Illustration shop site">
+              <span class="thumb site light va" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk hero"></span><span class="blk w62"></span><span class="blk w38"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#B7E4C7;--b:#1B4332"></i>Lena</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="220" data-likes="902" data-views="13900" data-reveal style="--ar:1600/900;--g1:#111111;--g2:#4D4D4D">
+            <button class="zoom" type="button" aria-label="Open Monochrome portfolio site">
+              <span class="thumb site dark vb" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk half"></span><span class="blk half"></span><span class="blk wide"></span><span class="blk slim"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#9E9E9E;--b:#212121"></i>Theo</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="265" data-likes="577" data-views="8100" data-reveal style="--ar:1100/1400;--g1:#E2D9FF;--g2:#6D4AC9">
+            <button class="zoom" type="button" aria-label="Open Music label microsite">
+              <span class="thumb site light vc" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="orb"></span><span class="blk w50"></span><span class="blk w70"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#C9B8F5;--b:#5B32B4"></i>Sol</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="310" data-likes="344" data-views="4800" data-reveal style="--ar:1366/1024;--g1:#F4E0C3;--g2:#A47148">
+            <button class="zoom" type="button" aria-label="Open Ceramics studio shop">
+              <span class="thumb site light vb" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk half"></span><span class="blk half"></span><span class="blk wide"></span><span class="blk slim"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#EBD3AE;--b:#8C5A2B"></i>Reu</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="website" data-ts="360" data-likes="761" data-views="11200" data-reveal style="--ar:900/1125;--g1:#04364A;--g2:#64CCC5">
+            <button class="zoom" type="button" aria-label="Open Ocean research institute site">
+              <span class="thumb site dark va" aria-hidden="true">
+                <span class="chrome"><i></i><i></i><i></i><span class="url"></span></span>
+                <span class="body"><span class="blk hero"></span><span class="blk w62"></span><span class="blk w38"></span></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#8FE3DB;--b:#0B5E63"></i>Aya</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="gallery" data-section aria-labelledby="h-shots">
+        <h2 class="sec-title" id="h-shots" data-reveal>App Screenshots <span>· 5</span></h2>
+        <div class="masonry">
+
+          <article class="card" data-cat="appshot" data-ts="52" data-likes="640" data-views="10200" data-reveal style="--ar:1179/2556;--g1:#2B134E;--g2:#7B5EA7">
+            <button class="zoom" type="button" aria-label="Open Sleep tracker screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w46"></span><span class="blk w80"></span>
+                <span class="tile"></span>
+                <span class="blk w66"></span><span class="blk w52"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#C3AEE8;--b:#4C2A85"></i>Zara</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="4 slides">4</span>
+          </article>
+
+          <article class="card" data-cat="appshot" data-ts="105" data-likes="521" data-views="8700" data-reveal style="--ar:1284/2778;--g1:#0B3C49;--g2:#39A9A0">
+            <button class="zoom" type="button" aria-label="Open Run club app screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w52"></span><span class="blk w74"></span>
+                <span class="tile"></span>
+                <span class="blk w60"></span><span class="blk w44"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#7ED8D0;--b:#0E5550"></i>Otto</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="2 slides">2</span>
+          </article>
+
+          <article class="card" data-cat="appshot" data-ts="150" data-likes="1105" data-views="19600" data-reveal style="--ar:1242/2688;--g1:#141414;--g2:#E0B84C">
+            <button class="zoom" type="button" aria-label="Open Wallet app screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w46"></span><span class="blk w70"></span>
+                <span class="tile"></span>
+                <span class="blk w58"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#F0D48A;--b:#8A6D1F"></i>Ravi</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="appshot" data-ts="205" data-likes="298" data-views="4300" data-reveal style="--ar:1170/2532;--g1:#14532D;--g2:#86EFAC">
+            <button class="zoom" type="button" aria-label="Open Plant care app screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w50"></span><span class="blk w78"></span>
+                <span class="tile"></span>
+                <span class="blk w64"></span><span class="blk w48"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#B5E8C0;--b:#1E7A43"></i>Mei</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </article>
+
+          <article class="card" data-cat="appshot" data-ts="255" data-likes="836" data-views="12800" data-reveal style="--ar:1290/2796;--g1:#0A2540;--g2:#00B4D8">
+            <button class="zoom" type="button" aria-label="Open Flight deals app screenshot">
+              <span class="thumb shot" aria-hidden="true">
+                <span class="status"><i></i><i class="cam"></i></span>
+                <span class="blk w54"></span><span class="blk w76"></span>
+                <span class="tile"></span>
+                <span class="blk w62"></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#90E0EF;--b:#05537A"></i>Ali</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="badge" aria-label="6 slides">6</span>
+          </article>
+
+        </div>
+      </section>
+
+      <section class="gallery" data-section aria-labelledby="h-icons">
+        <h2 class="sec-title" id="h-icons" data-reveal>App Icons <span>· 8</span></h2>
+        <div class="masonry">
+
+          <article class="card icon-card" data-cat="icon" data-new data-ts="20" data-likes="1480" data-views="24800" data-reveal style="--ar:1/1;--g1:#1B1B3A;--g2:#693668">
+            <button class="zoom" type="button" aria-label="Open Doze sleep app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-moon"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#8E7CC3;--b:#3D2B56"></i>Doze</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.4 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.4</b><span>(95.5K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-new data-ts="26" data-likes="1210" data-views="20100" data-reveal style="--ar:1/1;--g1:#7F1D1D;--g2:#F97316">
+            <button class="zoom" type="button" aria-label="Open Ember utility app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-bolt"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#FDBA74;--b:#9A3412"></i>Ember</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.8 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.8</b><span>(12.3K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-ts="66" data-likes="694" data-views="10800" data-reveal style="--ar:1/1;--g1:#052E16;--g2:#22C55E">
+            <button class="zoom" type="button" aria-label="Open Fern gardening app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-leaf"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#86EFAC;--b:#166534"></i>Fern</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.6 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.6</b><span>(48K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-ts="112" data-likes="452" data-views="6900" data-reveal style="--ar:1/1;--g1:#4C1D95;--g2:#C4B5FD">
+            <button class="zoom" type="button" aria-label="Open Plum journaling app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-rings"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#DDD6FE;--b:#6D28D9"></i>Plum</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.1 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.1</b><span>(3.2K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-new data-ts="38" data-likes="1330" data-views="22400" data-reveal style="--ar:1/1;--g1:#0C4A6E;--g2:#67E8F9">
+            <button class="zoom" type="button" aria-label="Open Tide weather app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wave"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#A5F3FC;--b:#155E75"></i>Tide</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.7 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.7</b><span>(22K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-ts="185" data-likes="512" data-views="7600" data-reveal style="--ar:1/1;--g1:#713F12;--g2:#FBBF24">
+            <button class="zoom" type="button" aria-label="Open Honey recipes app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-sun"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#FDE68A;--b:#A16207"></i>Honey</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 3.9 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>3.9</b><span>(1.8K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-ts="230" data-likes="603" data-views="9100" data-reveal style="--ar:1/1;--g1:#1F2937;--g2:#94A3B8">
+            <button class="zoom" type="button" aria-label="Open Slate launcher app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-grid"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#CBD5E1;--b:#334155"></i>Slate</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.2 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.2</b><span>(9.1K)</span></span>
+          </article>
+
+          <article class="card icon-card" data-cat="icon" data-new data-ts="30" data-likes="1690" data-views="27600" data-reveal style="--ar:1/1;--g1:#3B0764;--g2:#E879F9">
+            <button class="zoom" type="button" aria-label="Open Echo audio app icon">
+              <span class="thumb appicon" aria-hidden="true">
+                <span class="squircle"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-diamond"/></svg></span>
+              </span>
+            </button>
+            <a class="pill" href="#" data-ext><i class="ava" style="--a:#F5D0FE;--b:#86198F"></i>Echo</a>
+            <a class="fab" href="#" data-ext aria-label="View post"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <span class="rating" aria-label="Rated 4.9 out of 5"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-star"/></svg><b>4.9</b><span>(130K)</span></span>
+          </article>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <p class="f-brand">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#i-mark"/></svg>
+      Recent — a standalone design study
+    </p>
+    <nav class="f-links" aria-label="Footer">
+      <a href="#top">Back to top</a>
+      <button type="button" data-open-modal aria-haspopup="dialog" aria-expanded="false" aria-controls="subscribe-modal">Subscribe</button>
+      <a href="#top">All items</a>
+    </nav>
+    <p class="f-note">Rebuilt from public observation of godly.website for the showcase. Not affiliated with the original gallery.</p>
+    <p class="f-copy">© <span id="year-footer">2026</span> Recent Labs</p>
+  </footer>
+
+  <div class="scrim" id="scrim" hidden></div>
+
+  <div class="modal" id="subscribe-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <button class="modal-x" type="button" data-close-modal aria-label="Close dialog">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <div class="marks" aria-hidden="true">
+      <span class="mk-black"><svg viewBox="0 0 64 64" fill="currentColor"><use href="#i-flash"/></svg></span>
+      <span class="mk-white"><svg viewBox="0 0 32 32" fill="currentColor"><use href="#i-mark"/></svg></span>
+    </div>
+    <h2 class="modal-title" id="modal-title">Godly is now Recent</h2>
+    <p>The gallery you knew as Godly continues under a new name, with wider coverage across sites, apps and screenshots.</p>
+    <p>Same daily curation, broader lens.</p>
+    <form id="sub-form" novalidate>
+      <input id="email" name="email" type="email" placeholder="design@god.com" autocomplete="email" spellcheck="false" aria-label="Email address">
+      <button id="sub-btn" type="submit" disabled>Subscribe</button>
+    </form>
+    <p class="success" id="sub-ok" hidden>You're on the list — the next digest lands Friday.</p>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Item preview" hidden>
+    <button class="lb-x" type="button" data-close-lb aria-label="Close preview">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-x"/></svg>
+    </button>
+    <figure class="lb-stage" id="lb-stage"></figure>
+  </div>
+
+  <script src="../../js/godly/script.js"></script>
+</body>
+</html>

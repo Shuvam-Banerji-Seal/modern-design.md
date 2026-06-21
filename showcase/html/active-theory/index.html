@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Active Theory · Creative Digital Experiences</title>
+  <meta name="description" content="Standalone showcase recreation of the Active Theory studio homepage — a dark single-stage WebGL experience with particle fields, inertial motion, cyan loader dots and an azure accent system." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3 L21 21 H16.6 L12 11.4 L7.4 21 H3 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='12' cy='17.2' r='1.6' fill='%2300FFFF'/%3E%3C/svg%3E" />
+
+  <!-- Fonts: the original self-hosts "nbarchitekt" (not publicly available).
+       Chakra Petch stands in as the closest squared-techno grotesque on Google
+       Fonts; IBM Plex Mono covers the mono/debug voice. The CSS still spells
+       "nbarchitekt" first in every stack. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Three.js r149 UMD — drives the full-bleed #Stage scene
+       (r149 is the last non-deprecated global build, keeping the console clean) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+
+  <link rel="stylesheet" href="../../css/active-theory/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- Offscreen feature-detect node (reads safe-area env vars, mirrors the live site) -->
+  <div class="feature-detects" aria-hidden="true"></div>
+
+  <!-- ===================== LOADER ===================== -->
+  <div id="loader" class="loader" role="status" aria-live="polite" aria-label="Loading">
+    <div class="loader-row">
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-dot"></span>
+      <span class="loader-caret" aria-hidden="true"></span>
+      <span class="loader-text" id="loader-text">Loading&nbsp;&nbsp;000%</span>
+    </div>
+  </div>
+
+  <!-- ===================== WEBGL STAGE ===================== -->
+  <canvas id="stage-canvas" class="stage-canvas" aria-hidden="true"></canvas>
+  <div class="stage-vignette" aria-hidden="true"></div>
+  <noscript>
+    <p class="noscript-note">Please enable javascript.</p>
+  </noscript>
+
+  <!-- Custom cursor (pointer-fine devices only) -->
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- ===================== NAV ===================== -->
+  <header id="site-nav" class="site-nav">
+    <a class="nav-logo" href="#hero" aria-label="Active Theory — back to top">
+      <svg class="nav-logo-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3 L21 21 H16.6 L12 11.4 L7.4 21 H3 Z" fill="currentColor" />
+        <circle cx="12" cy="17.2" r="1.6" fill="#00FFFF" />
+      </svg>
+      <span class="nav-wordmark">Active&nbsp;Theory<span class="nav-caret" aria-hidden="true"></span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="nav-link" href="#work" data-cursor>Work</a>
+      <a class="nav-link" href="#studio" data-cursor>Studio</a>
+      <a class="nav-link" href="#awards" data-cursor>Awards</a>
+      <button class="nav-cta" id="nav-contact" type="button" data-cursor>Contact</button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="hero" aria-label="Introduction">
+      <p class="hero-kicker reveal-fade">Los Angeles &middot; Est. 2012</p>
+      <h1 class="hero-title reveal-fade">
+        Real&#8209;time worlds,<br />
+        <span class="hero-title-accent">built in&#8209;house.</span>
+      </h1>
+      <p class="hero-lede reveal-fade">
+        A creative production studio pairing story, art and engineering
+        to ship award-winning interactive work on the open web.
+      </p>
+      <div class="hero-actions reveal-fade">
+        <a class="btn btn-primary" href="#work" data-cursor>Explore the work</a>
+        <button class="btn btn-ghost js-open-contact" type="button" data-cursor>Start a project</button>
+      </div>
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span class="hero-scroll-label">Scroll</span>
+        <span class="hero-scroll-line"></span>
+      </div>
+      <div class="hero-meta" aria-hidden="true">
+        <span>WebGL2</span>
+        <span>60 fps</span>
+        <span>Hydra engine</span>
+      </div>
+    </section>
+
+    <!-- ===================== TICKER ===================== -->
+    <div class="ticker-band" aria-hidden="true">
+      <div class="ticker" id="ticker-top">
+        <div class="ticker-seq">
+          <span class="chip">Realtime WebGL</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Custom Engines</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Shader Craft</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Spatial Audio</span><span class="chip-sep">&middot;</span>
+          <span class="chip">AI Interfaces</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Installations</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Creative Direction</span><span class="chip-sep">&middot;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== WORK ===================== -->
+    <section id="work" class="work" aria-label="Selected work">
+      <header class="section-head" data-reveal>
+        <p class="kicker">Selected Work</p>
+        <h2 class="section-title">Recent transmissions</h2>
+        <p class="section-note">Six studies in realtime craft &mdash; hover to interrogate the signal.</p>
+      </header>
+
+      <ul class="work-grid">
+        <li class="work-card" data-reveal data-scene="neon">
+          <a class="work-card-link" href="#work" aria-label="Neon Circuit — automotive launch, 2025" data-cursor>
+            <span class="work-card-visual" aria-hidden="true"></span>
+            <span class="work-card-index">01</span>
+            <span class="work-card-body">
+              <span class="work-card-title">Neon Circuit</span>
+              <span class="work-card-meta">Automotive launch</span>
+            </span>
+            <span class="work-card-year">2025</span>
+          </a>
+        </li>
+        <li class="work-card" data-reveal data-scene="tidal">
+          <a class="work-card-link" href="#work" aria-label="Tidal Shift — data installation, 2025" data-cursor>
+            <span class="work-card-visual" aria-hidden="true"></span>
+            <span class="work-card-index">02</span>
+            <span class="work-card-body">
+              <span class="work-card-title">Tidal Shift</span>
+              <span class="work-card-meta">Data installation</span>
+            </span>
+            <span class="work-card-year">2025</span>
+          </a>
+        </li>
+        <li class="work-card" data-reveal data-scene="orbital">
+          <a class="work-card-link" href="#work" aria-label="Orbital Echo — music visualizer, 2024" data-cursor>
+            <span class="work-card-visual" aria-hidden="true"></span>
+            <span class="work-card-index">03</span>
+            <span class="work-card-body">
+              <span class="work-card-title">Orbital Echo</span>
+              <span class="work-card-meta">Music visualizer</span>
+            </span>
+            <span class="work-card-year">2024</span>
+          </a>
+        </li>
+        <li class="work-card" data-reveal data-scene="phantom">
+          <a class="work-card-link" href="#work" aria-label="Phantom Signal — brand platform, 2024" data-cursor>
+            <span class="work-card-visual" aria-hidden="true"></span>
+            <span class="work-card-index">04</span>
+            <span class="work-card-body">
+              <span class="work-card-title">Phantom Signal</span>
+              <span class="work-card-meta">Brand platform</span>
+            </span>
+            <span class="work-card-year">2024</span>
+          </a>
+        </li>
+        <li class="work-card" data-reveal data-scene="chrome">
+          <a class="work-card-link" href="#work" aria-label="Chrome Bloom — product reel, 2023" data-cursor>
+            <span class="work-card-visual" aria-hidden="true"></span>
+            <span class="work-card-index">05</span>
+            <span class="work-card-body">
+              <span class="work-card-title">Chrome Bloom</span>
+              <span class="work-card-meta">Product reel</span>
+            </span>
+            <span class="work-card-year">2023</span>
+          </a>
+        </li>
+        <li class="work-card" data-reveal data-scene="static">
+          <a class="work-card-link" href="#work" aria-label="Static Field — museum exhibit, 2023" data-cursor>
+            <span class="work-card-visual" aria-hidden="true"></span>
+            <span class="work-card-index">06</span>
+            <span class="work-card-body">
+              <span class="work-card-title">Static Field</span>
+              <span class="work-card-meta">Museum exhibit</span>
+            </span>
+            <span class="work-card-year">2023</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================== AWARDS BAND ===================== -->
+    <section id="awards" class="awards" aria-label="Recognition">
+      <div class="awards-grid">
+        <div class="award" data-reveal>
+          <span class="award-value" id="stat-fwa" data-count="126">000</span>
+          <span class="award-label">FWA honors</span>
+        </div>
+        <div class="award" data-reveal>
+          <span class="award-value" id="stat-lions" data-count="24">00</span>
+          <span class="award-label">Cannes Lions</span>
+        </div>
+        <div class="award" data-reveal>
+          <span class="award-value" id="stat-clio" data-count="15">00</span>
+          <span class="award-label">CLIO awards</span>
+        </div>
+        <div class="award" data-reveal>
+          <span class="award-value" id="stat-founded" data-count="2012">0000</span>
+          <span class="award-label">Founded</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STUDIO ===================== -->
+    <section id="studio" class="studio" aria-label="Studio">
+      <header class="section-head" data-reveal>
+        <p class="kicker">The Studio</p>
+        <h2 class="section-title">One team, zero handoffs.</h2>
+      </header>
+
+      <div class="studio-columns">
+        <div class="studio-copy" data-reveal>
+          <p>
+            Strategy, design, engineering and audio sit in one room. Tools are
+            written internally, so every frame that ships is owned end to end
+            &mdash; from shader to server.
+          </p>
+          <p>
+            The result is work that loads fast, holds sixty frames per second,
+            and survives contact with real audiences on real devices.
+          </p>
+        </div>
+
+        <ul class="capability-list" data-reveal aria-label="Capabilities">
+          <li class="capability"><span class="capability-num">01</span>Realtime 3D &amp; WebGL</li>
+          <li class="capability"><span class="capability-num">02</span>Custom engines &amp; tooling</li>
+          <li class="capability"><span class="capability-num">03</span>Spatial audio systems</li>
+          <li class="capability"><span class="capability-num">04</span>Motion &amp; shader craft</li>
+          <li class="capability"><span class="capability-num">05</span>AI-native interfaces</li>
+          <li class="capability"><span class="capability-num">06</span>Physical installations</li>
+        </ul>
+      </div>
+
+      <ol class="process" data-reveal aria-label="Process">
+        <li class="process-step">
+          <span class="process-kicker">Phase 01</span>
+          <span class="process-name">Prototype early</span>
+          <span class="process-note">Risks get tested in the first week, not the last.</span>
+        </li>
+        <li class="process-step">
+          <span class="process-kicker">Phase 02</span>
+          <span class="process-name">Build proprietary</span>
+          <span class="process-note">In-house frameworks keep every millisecond accounted for.</span>
+        </li>
+        <li class="process-step">
+          <span class="process-kicker">Phase 03</span>
+          <span class="process-name">Ship performant</span>
+          <span class="process-note">Budgeted frames, measured on target hardware.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================== SECOND TICKER ===================== -->
+    <div class="ticker-band ticker-band--footer" aria-hidden="true">
+      <div class="ticker" id="ticker-bottom">
+        <div class="ticker-seq">
+          <span class="chip">Story</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Art</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Technology</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Since 2012</span><span class="chip-sep">&middot;</span>
+          <span class="chip">Made in Los Angeles</span><span class="chip-sep">&middot;</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ===================== FOOTER / CONTACT ===================== -->
+  <footer id="contact" class="site-footer" aria-label="Contact and colophon">
+    <div class="footer-cta" data-reveal>
+      <p class="kicker">Contact</p>
+      <h2 class="footer-title">Have something impossible?</h2>
+      <p class="footer-note">Tell us what you are building. We will tell you how fast it can run.</p>
+      <button class="btn btn-primary btn-large js-open-contact" type="button" data-cursor>Open a channel</button>
+      <p class="footer-mail">hello&#64;studio.example</p>
+    </div>
+
+    <div class="footer-base">
+      <a class="footer-logo" href="#hero" aria-label="Back to top" data-cursor>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3 L21 21 H16.6 L12 11.4 L7.4 21 H3 Z" fill="currentColor" />
+          <circle cx="12" cy="17.2" r="1.6" fill="#00FFFF" />
+        </svg>
+      </a>
+
+      <ul class="social-list" aria-label="Social channels">
+        <li><a class="social-link" href="#contact" aria-label="Instagram" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="16.6" cy="7.4" r="1" fill="currentColor" stroke="none" />
+          </svg></a></li>
+        <li><a class="social-link" href="#contact" aria-label="Video channel" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3.5" y="6" width="13" height="12" rx="3" /><path d="M16.5 10.5 L20.5 8 V16 L16.5 13.5 Z" />
+          </svg></a></li>
+        <li><a class="social-link" href="#contact" aria-label="Professional network" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="3" /><path d="M8.4 10.6 V16 M8.4 8 V8.01 M12 16 V12.8 C12 11.6 13 10.8 14.1 10.8 C15.3 10.8 16 11.7 16 13 V16" />
+          </svg></a></li>
+        <li><a class="social-link" href="#contact" aria-label="Website" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" /><path d="M4 12 H20 M12 4 C9.5 6.6 9.5 17.4 12 20 C14.5 17.4 14.5 6.6 12 4 Z" />
+          </svg></a></li>
+        <li><a class="social-link" href="#hero" aria-label="Star the studio" data-cursor>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M12 4 L14.2 9.6 L20 10.1 L15.6 14 L17 19.8 L12 16.6 L7 19.8 L8.4 14 L4 10.1 L9.8 9.6 Z" />
+          </svg></a></li>
+      </ul>
+
+      <p class="colophon">
+        Independent showcase recreation of activetheory.net &mdash; not affiliated.
+        &copy; 2026 study build.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================== CONTACT OVERLAY ===================== -->
+  <div id="contact-overlay" class="contact-overlay" role="dialog" aria-modal="true" aria-labelledby="overlay-title" hidden>
+    <div class="contact-backdrop" id="contact-backdrop"></div>
+    <div class="contact-panel">
+      <button class="contact-close" id="contact-close" type="button" aria-label="Close contact panel" data-cursor>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M6 6 L18 18 M18 6 L6 18" />
+        </svg>
+      </button>
+      <p class="kicker">New business</p>
+      <h3 class="overlay-title" id="overlay-title">Open a channel</h3>
+      <form id="contact-form" class="contact-form" novalidate>
+        <label class="field">
+          <span class="field-label">Name</span>
+          <input class="field-input" type="text" name="name" autocomplete="name" placeholder="Ada Lovelace" required />
+        </label>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input class="field-input" type="email" name="email" autocomplete="email" placeholder="you@company.com" required />
+        </label>
+        <label class="field">
+          <span class="field-label">Project</span>
+          <textarea class="field-input field-input--area" name="message" rows="4" placeholder="Timeline, budget, ambition&hellip;" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" data-cursor>Send transmission</button>
+          <p class="form-status" id="form-status" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../js/active-theory/script.js" defer></script>
+</body>
+</html>

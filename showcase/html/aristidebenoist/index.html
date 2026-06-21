@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=5">
+  <meta name="description" content="Standalone recreation of a dark, single-canvas creative-developer portfolio: a WebGL horizontal slider of thirty case studies with per-project colour systems, kinetic type and an editorial monochrome voice.">
+  <meta name="theme-color" content="#171717">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Aristide Benoist — Independent Developer (Recreation)">
+  <title>Aristide Benoist — Independent Developer (Recreation)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23171717'/%3E%3Crect x='4' y='3' width='2' height='10' fill='%23B9C6B8'/%3E%3Crect x='7' y='3' width='2' height='10' fill='%23B9C6B8'/%3E%3Crect x='10' y='3' width='2' height='10' fill='%23B9C6B8'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/aristidebenoist/style.css">
+</head>
+<body>
+
+  <!-- ================= LOADER ================= -->
+  <div id="load" aria-hidden="true">
+    <div id="load-n">
+      <span class="ld-col"><span class="ld-d">0</span></span>
+      <span class="ld-col"><span class="ld-d">0</span></span>
+      <span class="ld-col"><span class="ld-d">0</span></span>
+    </div>
+    <div id="load-bar"><span></span></div>
+  </div>
+
+  <noscript>
+    <div class="iss-w">Please enable JavaScript to view this website.</div>
+  </noscript>
+
+  <main id="app">
+
+    <!-- ============ WEBGL SURFACE ============ -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- ============ HERO : HOME SLIDER (mode "out") ============ -->
+    <section id="hero" aria-label="Selected projects slider">
+      <ul id="li"><!-- 30 <li> slides injected by script.js --></ul>
+
+      <a id="p" href="#" aria-label="Projects overview">
+        <span id="p-s" aria-hidden="true">
+          <svg viewBox="0 0 14 14">
+            <g class="ic-plus">
+              <polygon points="7,11.042 6.08,11.042 6.08,7.889 2.958,7.889 2.958,6.096 6.08,6.096 6.08,2.958 7.921,2.958 7.921,6.096 11.042,6.096 11.042,7.889 7.921,7.889 7.921,11.042"></polygon>
+            </g>
+            <g class="ic-cross">
+              <polygon points="9.207,10.508 10.509,9.207 7.921,6.62 10.509,4.033 9.207,2.731 6.62,5.319 4.033,2.731 2.731,4.033 5.319,6.62 2.731,9.207 4.033,10.508 6.62,7.921"></polygon>
+            </g>
+          </svg>
+        </span>
+        <span id="p-l" aria-hidden="true"></span>
+        <span id="p-t"><span class="pt-w"><span>PROJECTS</span></span></span>
+      </a>
+
+      <a id="v" href="#" rel="noopener" aria-label="Visit external profile">
+        <span class="pt-w"><span>VISIT SITE</span><em>&#8599;</em></span>
+      </a>
+    </section>
+
+    <!-- ============ WORK DETAIL (mode "w") ============ -->
+    <section id="work" hidden aria-label="Project detail">
+      <div id="w-head">
+        <h2 id="w-title">PROJECT</h2>
+        <p id="w-count">01 / 10</p>
+      </div>
+      <div id="w-l">
+        <div class="w-l-bg"></div>
+        <!-- preview image layers injected by script.js -->
+      </div>
+      <div id="w-s-w" aria-label="Media thumbnails"><!-- .w-s thumbs injected --></div>
+      <button id="w-a" type="button" aria-label="Next media">
+        <svg viewBox="0 0 14 14" aria-hidden="true">
+          <polygon points="4.5,2.5 10,7 4.5,11.5 4.5,9.2 7.2,7 4.5,4.8"></polygon>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ============ ABOUT OVERLAY (mode "a") ============ -->
+    <section id="about" hidden aria-label="About">
+      <div id="a-left">
+        <div id="a-nif-w" aria-label="Wordmark">
+          <div class="a-nif"><span>E</span><span>S</span><span>Y</span><span>6</span><span>8</span></div>
+          <div class="a-nif"><span>3</span><span>3</span><span>0</span><span>9</span><span>8</span><span>L</span></div>
+        </div>
+        <p id="a-p">
+          <span class="ap-l"><span>A DEVELOPER WORKING ACROSS MOTION,</span></span>
+          <span class="ap-l"><span>INTERACTION AND REAL-TIME GRAPHICS.</span></span>
+          <span class="ap-l"><span>AS AN INDEPENDENT, HE PARTNERS WITH</span></span>
+          <span class="ap-l"><span>TEAMS AND INDIVIDUALS WORLDWIDE.</span></span>
+        </p>
+      </div>
+
+      <div id="a-social">
+        <div><a href="#">EMAIL <em>&#8599;</em></a></div>
+        <div><a href="#" rel="noopener">INSTAGRAM <em>&#8599;</em></a></div>
+        <div><a href="#" rel="noopener">TWITTER <em>&#8599;</em></a></div>
+        <div><a href="#" rel="noopener">BEHANCE <em>&#8599;</em></a></div>
+        <div><a href="#" rel="noopener">DRIBBBLE <em>&#8599;</em></a></div>
+        <div><a href="#" rel="noopener">LINKEDIN <em>&#8599;</em></a></div>
+        <div><a href="#" rel="noopener">GITHUB <em>&#8599;</em></a></div>
+      </div>
+
+      <ul id="a-list">
+        <li class="a-list">
+          <h3>CLIENTS</h3>
+          <ul class="a-li">
+            <li style="top:0px">A STUDIO</li>
+            <li style="top:26px">BEAR PROJECT</li>
+            <li style="top:52px">COMMUNITY PLATFORM</li>
+            <li style="top:78px">DESIGN FIRM</li>
+            <li style="top:104px">GLOBAL SEARCH CO.</li>
+            <li style="top:130px">HEALTH STARTUP</li>
+            <li style="top:156px">IMAGE NETWORK</li>
+            <li style="top:182px">LUXURY EYEWEAR</li>
+            <li style="top:208px">MOVIE STUDIO</li>
+            <li style="top:234px">STREAMING SERVICE</li>
+            <li style="top:260px">FOUNDATION</li>
+            <li style="top:286px">DELIVERY APP</li>
+            <li style="top:312px">COLLECTIVE</li>
+            <li style="top:338px">LIVE PLATFORM</li>
+            <li style="top:364px">DIGITAL AGENCY</li>
+          </ul>
+        </li>
+        <li class="a-list">
+          <h3>AWWWARDS</h3>
+          <ul class="a-li">
+            <li style="top:0px">DEVELOPER AWARD &#215; 27</li>
+            <li style="top:26px">INDEPENDENT OF THE YEAR &#215; 2</li>
+            <li style="top:52px">MOBILE EXCELLENCE &#215; 22</li>
+            <li style="top:78px">MOBILE OF THE WEEK &#215; 6</li>
+            <li style="top:104px">SITE OF THE DAY &#215; 30</li>
+            <li style="top:130px">SITE OF THE MONTH &#215; 3</li>
+          </ul>
+        </li>
+        <li class="a-list a-col-3">
+          <h3>FWA</h3>
+          <ul class="a-li">
+            <li style="top:0px">FWA OF THE DAY &#215; 22</li>
+            <li style="top:26px">FWA OF THE MONTH &#215; 1</li>
+            <li style="top:52px">FWAWWWARD &#215; 2</li>
+          </ul>
+        </li>
+        <li class="a-list a-col-4">
+          <h3>BEHANCE</h3>
+          <ul class="a-li">
+            <li style="top:0px">GALLERY &#215; 7</li>
+            <li style="top:26px">GRAPHIC DESIGN &#215; 1</li>
+            <li style="top:52px">INTERACTION &#215; 11</li>
+          </ul>
+        </li>
+      </ul>
+
+      <a id="a-design" href="#" rel="noopener">DESIGN BY JW.S (JON WAY STUDIO) <em>&#8599;</em></a>
+
+      <footer id="footer">
+        <div>ALL RIGHTS RESERVED</div>
+        <div>ARISTIDE BENOIST 2026&#174;</div>
+      </footer>
+
+      <a id="a-enter" class="e" href="#">
+        <span class="e-t"><span class="pt-w"><span>ENTER</span></span></span>
+        <span class="e-l"></span>
+        <span class="e-s">
+          <svg viewBox="0 0 14 14" aria-hidden="true">
+            <polygon points="7,11.042 6.08,11.042 6.08,7.889 2.958,7.889 2.958,6.096 6.08,6.096 6.08,2.958 7.921,2.958 7.921,6.096 11.042,6.096 11.042,7.889 7.921,7.889 7.921,11.042"></polygon>
+          </svg>
+        </span>
+      </a>
+    </section>
+
+    <!-- ============ NAVIGATION ============ -->
+    <nav id="nav" aria-label="Primary">
+      <a id="n0" href="#" aria-label="Home">
+        <span><span>A</span></span><span><span>R</span></span><span><span>I</span></span><span><span>S</span></span><span><span>T</span></span><span><span>I</span></span><span><span>D</span></span><span><span>E</span></span>
+      </a>
+      <div class="n1">
+        <a id="n1-0" href="#">ABOUT</a>
+        <a id="n1-1" href="#" hidden>CLOSE</a>
+      </div>
+      <a id="n2" href="#">
+        <span>INDEPENDENT DEVELOPER</span>
+        <span>OPEN FOR SELECT WORK<em>&#8599;</em></span>
+      </a>
+      <div id="n3">
+        <a href="#">EMAIL <em>&#8599;</em></a>
+        <a href="#" rel="noopener">INSTAGRAM <em>&#8599;</em></a>
+        <a href="#" rel="noopener">TWITTER <em>&#8599;</em></a>
+      </div>
+    </nav>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="../../js/aristidebenoist/script.js"></script>
+</body>
+</html>

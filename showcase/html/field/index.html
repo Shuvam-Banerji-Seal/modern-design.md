@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Design study recreation of field.io — a global creative, design and innovation studio. Built as a standalone HTML/CSS/JS showcase from a structured design specification.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230000FF'/%3E%3C/svg%3E">
+  <title>FIELD.IO — Design Recreation</title>
+
+  <!-- DM Sans variable + DM Mono, matching the source type stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../../css/field/style.css">
+</head>
+<body id="top">
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============================== HEADER ============================== -->
+  <header class="site-header" id="siteHeader" data-header>
+    <div class="header-inner max-grid">
+      <a class="logo" href="#top" aria-label="FIELD.IO home">FIELD.IO</a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <ul>
+          <li><a class="nav-link" href="#work">Work</a></li>
+          <li><a class="nav-link" href="#profile">Profile</a></li>
+          <li><a class="nav-link" href="#impact">Impact</a></li>
+          <li><a class="nav-link" href="#practice">Practice</a></li>
+          <li><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile menu overlay -->
+  <div class="mobile-menu" id="mobileMenu" data-mobile-menu hidden>
+    <nav aria-label="Mobile">
+      <ul>
+        <li><a class="menu-link" href="#work"><span class="idx">01</span>Work</a></li>
+        <li><a class="menu-link" href="#profile"><span class="idx">02</span>Profile</a></li>
+        <li><a class="menu-link" href="#impact"><span class="idx">03</span>Impact</a></li>
+        <li><a class="menu-link" href="#practice"><span class="idx">04</span>Practice</a></li>
+        <li><a class="menu-link" href="#contact"><span class="idx">05</span>Contact</a></li>
+      </ul>
+    </nav>
+    <p class="menu-foot mono-label">Global Creative, Design + Innovation Studio</p>
+  </div>
+
+  <main id="main">
+
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-label="Featured projects">
+      <div class="hero-stage" data-hero-stage>
+
+        <article class="hero-slide is-active" data-slide>
+          <div class="slide-media media-kia" aria-hidden="true"></div>
+          <a class="slide-tag pill-tag" href="#work" aria-label="Kia Global — Journey of Projection">
+            <span class="tag-client">Kia Global</span><span class="dot-sep">·</span><span class="tag-title">Journey of Projection</span>
+          </a>
+        </article>
+
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <div class="slide-media media-grammy" aria-hidden="true"></div>
+          <a class="slide-tag pill-tag" href="#work" tabindex="-1" aria-label="IBM x GRAMMY Museum — Music Discovery Interface">
+            <span class="tag-client">IBM x GRAMMY Museum&reg;</span><span class="dot-sep">·</span><span class="tag-title">Music Discovery Interface</span>
+          </a>
+        </article>
+
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <div class="slide-media media-applied" aria-hidden="true"></div>
+          <a class="slide-tag pill-tag" href="#work" tabindex="-1" aria-label="Applied Intuition — Seeing in Gamma">
+            <span class="tag-client">Applied Intuition</span><span class="dot-sep">·</span><span class="tag-title">Seeing in Gamma</span>
+          </a>
+        </article>
+
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <div class="slide-media media-meta" aria-hidden="true"></div>
+          <a class="slide-tag pill-tag" href="#work" tabindex="-1" aria-label="Meta — Brand System">
+            <span class="tag-client">Meta</span><span class="dot-sep">·</span><span class="tag-title">Brand System</span>
+          </a>
+        </article>
+
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <div class="slide-media media-on" aria-hidden="true"></div>
+          <a class="slide-tag pill-tag" href="#work" tabindex="-1" aria-label="On — Retail Flagship Language">
+            <span class="tag-client">On</span><span class="dot-sep">·</span><span class="tag-title">Retail Flagship Language</span>
+          </a>
+        </article>
+
+        <article class="hero-slide" data-slide aria-hidden="true">
+          <div class="slide-media media-chopard" aria-hidden="true"></div>
+          <a class="slide-tag pill-tag" href="#work" tabindex="-1" aria-label="Chopard — The Sound of Eternity">
+            <span class="tag-client">Chopard</span><span class="dot-sep">·</span><span class="tag-title">The Sound of Eternity</span>
+          </a>
+        </article>
+
+      </div>
+
+      <div class="hero-overlay">
+        <h1 class="hero-title" data-hero-title>Designing intelligent systems<br>for a world in motion</h1>
+
+        <div class="hero-hint" data-hero-hint aria-hidden="true">
+          <span class="mono-label">Scroll</span>
+          <span class="hint-line"></span>
+        </div>
+
+        <div class="hero-progress" data-hero-progress role="tablist" aria-label="Hero slides">
+          <button class="progress-dot is-active" role="tab" aria-selected="true" aria-label="Slide 1" data-dot></button>
+          <button class="progress-dot" role="tab" aria-selected="false" aria-label="Slide 2" data-dot></button>
+          <button class="progress-dot" role="tab" aria-selected="false" aria-label="Slide 3" data-dot></button>
+          <button class="progress-dot" role="tab" aria-selected="false" aria-label="Slide 4" data-dot></button>
+          <button class="progress-dot" role="tab" aria-selected="false" aria-label="Slide 5" data-dot></button>
+          <button class="progress-dot" role="tab" aria-selected="false" aria-label="Slide 6" data-dot></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== INTRO ============================== -->
+    <section class="intro section" id="profile" aria-labelledby="intro-heading">
+      <div class="max-grid grid-12">
+        <div class="intro-block reveal" data-reveal>
+          <p class="kicker mono-label" id="intro-heading">Studio — LDN / BER</p>
+          <h2 class="lede">We craft spaces and creative systems for what comes next &mdash; environments built to anticipate, inspire, and evolve alongside a shifting world.</h2>
+          <p class="intro-sub text-md">A global studio working across brand, spatial experience, film and applied AI &mdash; pairing editorial restraint with engineering depth.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WORK ============================== -->
+    <section class="work section" id="work" aria-labelledby="work-heading">
+      <div class="max-grid">
+        <header class="section-head reveal" data-reveal>
+          <h2 class="section-title mono-label" id="work-heading">Selected Work</h2>
+          <p class="section-count mono-label" data-work-count>14 Projects</p>
+        </header>
+
+        <div class="chip-row reveal" data-reveal role="group" aria-label="Filter projects by discipline">
+          <button class="pill-btn chip is-active" data-filter="all">All</button>
+          <button class="pill-btn chip" data-filter="automotive">Automotive</button>
+          <button class="pill-btn chip" data-filter="culture">Culture</button>
+          <button class="pill-btn chip" data-filter="retail">Retail</button>
+          <button class="pill-btn chip" data-filter="tech">Tech</button>
+        </div>
+
+        <ul class="project-grid grid-12" data-project-grid>
+
+          <li class="project-card span-lg-6 reveal" data-reveal data-category="automotive" style="--enter-delay:.0s; --enter-dur:.5s">
+            <a class="card-link" href="#work" aria-label="Kia Global — Journey of Projection">
+              <figure class="card-media">
+                <div class="media media-kia"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Kia Global</span><span class="dot-sep">·</span><span class="tag-title">Journey of Projection</span></p>
+                <p class="card-year mono-label">2026</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-6 reveal" data-reveal data-category="tech" style="--enter-delay:.15s; --enter-dur:1s">
+            <a class="card-link" href="#work" aria-label="IBM x GRAMMY Museum — Music Discovery Interface">
+              <figure class="card-media">
+                <div class="media media-grammy"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">IBM x GRAMMY Museum&reg;</span><span class="dot-sep">·</span><span class="tag-title">Music Discovery Interface</span></p>
+                <p class="card-year mono-label">2026</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-4 reveal" data-reveal data-category="automotive" style="--enter-delay:.3s; --enter-dur:1.5s">
+            <a class="card-link" href="#work" aria-label="Applied Intuition — Seeing in Gamma">
+              <figure class="card-media">
+                <div class="media media-applied"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Applied Intuition</span><span class="dot-sep">·</span><span class="tag-title">Seeing in Gamma</span></p>
+                <p class="card-year mono-label">2025</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-4 reveal" data-reveal data-category="tech" style="--enter-delay:.45s; --enter-dur:.5s">
+            <a class="card-link" href="#work" aria-label="Meta — Brand System">
+              <figure class="card-media">
+                <div class="media media-meta"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Meta</span><span class="dot-sep">·</span><span class="tag-title">Brand System</span></p>
+                <p class="card-year mono-label">2025</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-4 reveal" data-reveal data-category="retail" style="--enter-delay:.6s; --enter-dur:1s">
+            <a class="card-link" href="#work" aria-label="On — Retail Flagship Language">
+              <figure class="card-media">
+                <div class="media media-on"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">On</span><span class="dot-sep">·</span><span class="tag-title">Retail Flagship Language</span></p>
+                <p class="card-year mono-label">2025</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-6 reveal" data-reveal data-category="culture" style="--enter-delay:.75s; --enter-dur:1.5s">
+            <a class="card-link" href="#work" aria-label="Chopard — The Sound of Eternity">
+              <figure class="card-media">
+                <div class="media media-chopard"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Chopard</span><span class="dot-sep">·</span><span class="tag-title">The Sound of Eternity</span></p>
+                <p class="card-year mono-label">2024</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-6 reveal" data-reveal data-category="culture" style="--enter-delay:.9s; --enter-dur:.5s">
+            <a class="card-link" href="#work" aria-label="Google — A Space for Being">
+              <figure class="card-media">
+                <div class="media media-google"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Google</span><span class="dot-sep">·</span><span class="tag-title">A Space for Being</span></p>
+                <p class="card-year mono-label">2024</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-4 reveal" data-reveal data-category="retail" style="--enter-delay:1.05s; --enter-dur:1s">
+            <a class="card-link" href="#work" aria-label="Nike — A Global Retail Language">
+              <figure class="card-media">
+                <div class="media media-nike"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Nike</span><span class="dot-sep">·</span><span class="tag-title">A Global Retail Language</span></p>
+                <p class="card-year mono-label">2023</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-4 reveal" data-reveal data-category="tech" style="--enter-delay:1.2s; --enter-dur:1.5s">
+            <a class="card-link" href="#work" aria-label="Circle — Networks in Focus">
+              <figure class="card-media">
+                <div class="media media-circle"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">Circle</span><span class="dot-sep">·</span><span class="tag-title">Networks in Focus</span></p>
+                <p class="card-year mono-label">2023</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card span-lg-4 reveal" data-reveal data-category="automotive" style="--enter-delay:1.35s; --enter-dur:.5s">
+            <a class="card-link" href="#work" aria-label="IBM x Ferrari — Performance Intelligence">
+              <figure class="card-media">
+                <div class="media media-ferrari"></div>
+              </figure>
+              <div class="card-caption">
+                <p class="card-tagline"><span class="tag-client">IBM Ferrari</span><span class="dot-sep">·</span><span class="tag-title">Performance Intelligence</span></p>
+                <p class="card-year mono-label">2023</p>
+              </div>
+            </a>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================== PRACTICE / IMPACT ============================== -->
+    <section class="practice section" id="practice" aria-labelledby="practice-heading">
+      <div class="max-grid grid-12">
+        <div class="practice-intro reveal" data-reveal>
+          <p class="kicker mono-label">Practice</p>
+          <h2 class="lede" id="practice-heading">One team across strategy, design and engineering.</h2>
+          <p class="text-serif quote">&ldquo;Every system we ship is designed to be felt before it is understood.&rdquo;</p>
+        </div>
+
+        <ol class="discipline-list" id="impact">
+          <li class="discipline reveal" data-reveal>
+            <span class="d-index mono-label">01</span>
+            <div>
+              <h3 class="d-name">Spatial Experience</h3>
+              <p class="d-desc text-sm">Exhibition environments, flagship retail and responsive architecture that react to presence and light.</p>
+            </div>
+          </li>
+          <li class="discipline reveal" data-reveal>
+            <span class="d-index mono-label">02</span>
+            <div>
+              <h3 class="d-name">Brand Systems</h3>
+              <p class="d-desc text-sm">Identity languages engineered to flex across products, places and screens without losing their voice.</p>
+            </div>
+          </li>
+          <li class="discipline reveal" data-reveal>
+            <span class="d-index mono-label">03</span>
+            <div>
+              <h3 class="d-name">Applied AI</h3>
+              <p class="d-desc text-sm">Machine perception, generative tools and realtime systems embedded directly into visitor experiences.</p>
+            </div>
+          </li>
+          <li class="discipline reveal" data-reveal>
+            <span class="d-index mono-label">04</span>
+            <div>
+              <h3 class="d-name">Film + Motion</h3>
+              <p class="d-desc text-sm">Direction, simulation and sound for launch films that carry a concept far beyond the gallery wall.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="ticker" data-ticker aria-hidden="true">
+        <div class="ticker-track" data-ticker-track>
+          <span class="ticker-item">Kia Global</span><span class="ticker-item">IBM</span><span class="ticker-item">Meta</span><span class="ticker-item">Google</span><span class="ticker-item">Nike</span><span class="ticker-item">On</span><span class="ticker-item">Chopard</span><span class="ticker-item">Circle</span><span class="ticker-item">Applied Intuition</span><span class="ticker-item">113 Spring</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== CONTACT CTA ============================== -->
+    <section class="contact section" id="contact" aria-labelledby="contact-heading">
+      <div class="max-grid grid-12">
+        <div class="contact-block reveal" data-reveal>
+          <p class="kicker mono-label" id="contact-heading">Contact</p>
+          <h2 class="lede">Have a space, a system or a story to build? Write to us.</h2>
+          <div class="cta-row">
+            <a class="pill-btn" href="mailto:hello@field.io">hello@field.io</a>
+            <a class="pill-btn" href="mailto:enquiries@field.io">enquiries@field.io</a>
+            <a class="pill-btn" href="mailto:press@field.io">press@field.io</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================== FOOTER ============================== -->
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="max-grid grid-12 footer-grid">
+      <address class="footer-address not-italic" data-reveal>
+        London<br>Hackney Depot 5<br>Sheep Lane<br>London E8 4QS<br>United Kingdom
+      </address>
+      <address class="footer-address not-italic" data-reveal>
+        Berlin<br>Studio GmbH &amp; Co KG<br>Niemetzstra&szlig;e 47&ndash;49<br>12055 Berlin<br>Germany
+      </address>
+      <div class="footer-note" data-reveal>
+        <p class="text-sm">Independent studio for brands, buildings and machines.<br>New business, collaborations and press welcome.</p>
+      </div>
+    </div>
+    <div class="max-grid footer-bottom">
+      <p class="copyright text-sm">&copy; FIELD.IO <span data-year>2026</span>. Design study &mdash; not affiliated with the original site.</p>
+      <ul class="social-row text-sm" aria-label="Social links">
+        <li><a href="#top">Instagram</a></li>
+        <li><a href="#top">LinkedIn</a></li>
+        <li><a href="#top">X</a></li>
+        <li><a href="#top">Privacy</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ============================== COOKIE NOTICE ============================== -->
+  <aside class="cookie-note" data-cookie hidden role="dialog" aria-live="polite" aria-label="Cookie notice">
+    <p class="cookie-text text-sm">This demonstration stores nothing and tracks no one. Local preferences only.</p>
+    <div class="cookie-actions">
+      <button class="pill-btn cm-btn" data-cookie-ok>Okay</button>
+      <button class="pill-btn cm-btn" data-cookie-no>Decline</button>
+    </div>
+  </aside>
+
+  <script src="../../js/field/script.js"></script>
+</body>
+</html>

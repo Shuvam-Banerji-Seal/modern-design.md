@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Standalone sample rebuild of a daily web-design awards gallery: a quiet grey canvas, hairline-ruled timeline of honoured sites, an etched day-number hero, and slow easeOutExpo motion. Educational recreation, not affiliated with the original programme.">
+  <title>The FWA — Awards Gallery Rebuild Sample</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ECECEC'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='%23DC4333'%3EF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Stand-in faces for the self-hosted Good Pro family described in the spec:
+       Source Sans 3 (humanist sans, 300–700) + Roboto Condensed (condensed companion). -->
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;700&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/thefwa/style.css">
+</head>
+<body class="preload">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ============ Fixed top header (61px) ============ -->
+  <header class="header-main" id="headerMain">
+    <div class="app-container header-main__inner">
+      <div class="header-main__logo-area">
+        <button class="burger-icon" id="burgerButton" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="globalnav">
+          <span class="burger-icon__bars"><i></i><i></i><i></i></span>
+        </button>
+        <a class="header-main__logo" href="#" aria-label="Awards gallery home">FW<em>A</em></a>
+        <button class="multiselect__activator" id="filterActivator" type="button" aria-expanded="false" aria-controls="filterPanel">
+          Filters<span class="multiselect__count" id="filterCount" hidden>0</span>
+        </button>
+      </div>
+
+      <div class="header-main__search-area">
+        <button class="search-toggle" id="searchToggle" type="button" aria-label="Open search" aria-controls="searchPage" aria-expanded="false">
+          <span class="search-toggle__lens" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="header-main__promo-area" aria-hidden="true">
+        <div class="slider" id="promoSlider">
+          <div class="slider-slide slider-slide--active"><span class="promo-mark promo-mark--1">Atelier&nbsp;Nine</span></div>
+          <div class="slider-slide"><span class="promo-mark promo-mark--2">Northwind&nbsp;Digital</span></div>
+          <div class="slider-slide"><span class="promo-mark promo-mark--3">MONOLITH</span></div>
+          <div class="slider-slide"><span class="promo-mark promo-mark--4">Halftone&nbsp;Co.</span></div>
+          <div class="slider-slide"><span class="promo-mark promo-mark--5">Studio&nbsp;Vessel</span></div>
+          <div class="slider-slide"><span class="promo-mark promo-mark--6">Meridian&nbsp;Labs</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ Slide-down context menu ============ -->
+  <nav class="globalnav" id="globalnav" aria-label="Primary navigation" aria-hidden="true">
+    <div class="globalnav__bar">
+      <span class="globalnav__bar-title">Index</span>
+      <span class="globalnav__bar-meta">One honoured site per day since 2000 &mdash; sample rebuild</span>
+    </div>
+    <div class="globalnav__inner app-container">
+      <div class="mainmenu__nav">
+        <ul class="mainmenu__menu-link-list">
+          <li><a href="#">Awards</a></li>
+          <li><a href="#">Live Judging</a></li>
+          <li><a href="#">Profiles</a></li>
+          <li><a href="#">Editorial</a></li>
+          <li><a href="#">Jobs</a></li>
+          <li><a href="#">About</a></li>
+        </ul>
+        <ul class="mainmenu__menu-link-list mainmenu__menu-link-list--secondary">
+          <li><a href="#">Hall of Fame</a></li>
+          <li><a href="#">Jury</a></li>
+          <li><a href="#">Sponsors</a></li>
+          <li><a href="#">Club 100</a></li>
+        </ul>
+      </div>
+      <aside class="globalnav-sidebar">
+        <h2 class="sidebar-heading">Featured case</h2>
+        <a class="sidebar-feature" href="#">
+          <span class="sidebar-feature__art case-art case-art--7 pixel-pattern" aria-hidden="true"></span>
+          <span class="sidebar-feature__title">Murmuration</span>
+          <span class="sidebar-feature__studio">Fieldnotes Studio</span>
+        </a>
+        <h2 class="sidebar-heading">Latest jobs</h2>
+        <ul class="sidebar-jobs">
+          <li><a href="#"><strong>Creative Developer</strong><span>Bureau Parallel</span></a></li>
+          <li><a href="#"><strong>Motion Designer</strong><span>Halftone Co.</span></a></li>
+          <li><a href="#"><strong>Interaction Designer</strong><span>Meridian Labs</span></a></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="globalnav__footer">
+      <button class="button button--go" type="button" data-demo-action="submit">Submit a case <span class="arrow" aria-hidden="true"></span></button>
+      <button class="button button--ghost" type="button" data-demo-action="signin">Sign in</button>
+    </div>
+  </nav>
+
+  <!-- ============ Filter panel (.multiselect) ============ -->
+  <section class="multiselect" id="filterPanel" aria-label="Timeline filters" aria-hidden="true">
+    <div class="app-container multiselect__options">
+      <fieldset class="multiselect__group">
+        <legend><h3>Awards</h3></legend>
+        <label class="custom-checkbox"><input type="checkbox" name="award" value="fotd"><span class="custom-checkbox__pseudo"></span>FWA of the Day</label>
+        <label class="custom-checkbox"><input type="checkbox" name="award" value="fotm"><span class="custom-checkbox__pseudo"></span>FWA of the Month</label>
+        <label class="custom-checkbox"><input type="checkbox" name="award" value="foty"><span class="custom-checkbox__pseudo"></span>FWA of the Year</label>
+        <label class="custom-checkbox"><input type="checkbox" name="award" value="pca"><span class="custom-checkbox__pseudo"></span>People&rsquo;s Choice Award</label>
+        <label class="custom-checkbox"><input type="checkbox" name="award" value="club100"><span class="custom-checkbox__pseudo"></span>Club 100</label>
+      </fieldset>
+      <fieldset class="multiselect__group">
+        <legend><h3>Editorial</h3></legend>
+        <label class="custom-checkbox"><input type="checkbox" name="editorial" value="spotlight"><span class="custom-checkbox__pseudo"></span>Agency spotlights</label>
+        <label class="custom-checkbox"><input type="checkbox" name="editorial" value="articles"><span class="custom-checkbox__pseudo"></span>Articles</label>
+        <label class="custom-checkbox"><input type="checkbox" name="editorial" value="pioneers"><span class="custom-checkbox__pseudo"></span>Digital pioneers</label>
+        <label class="custom-checkbox"><input type="checkbox" name="editorial" value="interviews"><span class="custom-checkbox__pseudo"></span>Interviews</label>
+      </fieldset>
+      <fieldset class="multiselect__group">
+        <legend><h3>Project types</h3></legend>
+        <label class="custom-checkbox"><input type="checkbox" name="type" value="ai"><span class="custom-checkbox__pseudo"></span>AI experience</label>
+        <label class="custom-checkbox"><input type="checkbox" name="type" value="installation"><span class="custom-checkbox__pseudo"></span>Installation</label>
+        <label class="custom-checkbox"><input type="checkbox" name="type" value="website"><span class="custom-checkbox__pseudo"></span>Website</label>
+        <label class="custom-checkbox"><input type="checkbox" name="type" value="others"><span class="custom-checkbox__pseudo"></span>Others</label>
+      </fieldset>
+      <div class="multiselect__group multiselect__group--dates">
+        <h3>Date</h3>
+        <div class="multiselect__date-list" id="dateList"><!-- month checkboxes injected by script --></div>
+      </div>
+      <div class="multiselect__actions">
+        <button class="button" id="filterApply" type="button">Apply filters</button>
+        <button class="button button--quiet" id="filterClear" type="button">Clear</button>
+        <button class="close-x multiselect__close" id="filterClose" type="button" aria-label="Close filters"><i></i><i></i></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Search page overlay ============ -->
+  <section class="search-page" id="searchPage" aria-label="Search the timeline" aria-hidden="true">
+    <div class="app-container">
+      <div class="search-page__head">
+        <h2>Search</h2>
+        <button class="close-x" id="searchClose" type="button" aria-label="Close search"><i></i><i></i></button>
+      </div>
+      <input class="search-page__input" id="searchInput" type="search" placeholder="Type to filter the timeline" autocomplete="off" aria-label="Search cases">
+      <p class="search-page__result-head" id="searchResultHead" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ============ Main ============ -->
+  <main id="main" class="main-container">
+    <div class="app-container">
+
+      <!-- Hero — current award of the day -->
+      <section class="timeline-hero" aria-labelledby="heroTitle">
+        <div class="timeline-hero__intro">
+          <div class="timeline-hero__details-top" data-intro>
+            <p class="timeline-hero__intro-date">
+              <span class="pixel-text"><span class="pixel-text__text" id="heroDay">01</span></span>
+              <span class="pixel-text pixel-text--tail"><span class="pixel-text__text" id="heroMonth">January</span></span>
+            </p>
+            <p class="timeline-hero__details-category">Website &mdash; Experimental</p>
+          </div>
+
+          <div class="timeline-hero__details" data-intro>
+            <h1 class="timeline-hero__title" id="heroTitle">Monolith &mdash; An Interactive Portfolio</h1>
+            <p class="timeline-hero__excerpt">A monochrome portfolio arranged around one slow vertical scroll, where each project unfolds as a sequence of parallax plates and quiet typography.</p>
+          </div>
+
+          <div class="timeline-hero__details-description" data-intro>
+            <div class="timeline-hero__meta-scorecard">
+              <div class="scorecard-cell" tabindex="0">
+                <span class="scorecard-cell__number">91.2</span>
+                <span class="scorecard-cell__title">Average score</span>
+                <span class="tooltip" role="tooltip">Jurors rate every case out of 100 across design, usability, creativity and content.</span>
+              </div>
+              <div class="scorecard-cell" tabindex="0">
+                <span class="scorecard-cell__number">08</span>
+                <span class="scorecard-cell__title">Days in voting</span>
+                <span class="tooltip" role="tooltip">Each case stays open for jury and public voting for roughly ten days.</span>
+              </div>
+              <div class="scorecard-cell" tabindex="0">
+                <span class="scorecard-cell__number">214</span>
+                <span class="scorecard-cell__title">Jury votes</span>
+                <span class="tooltip" role="tooltip">Votes cast by invited industry jurors during the public voting window.</span>
+              </div>
+              <div class="scorecard-cell" tabindex="0">
+                <span class="scorecard-cell__number">1,208</span>
+                <span class="scorecard-cell__title">Public votes</span>
+                <span class="tooltip" role="tooltip">Votes cast by visitors; they inform the people&rsquo;s choice standings.</span>
+              </div>
+            </div>
+            <div class="timeline-hero__meta-row">
+              <p class="timeline-hero__meta-credit">
+                <span class="credit-studio">Atelier Nine</span>
+                <button class="button button--credit" type="button" data-demo-action="credits">Credits</button>
+              </p>
+              <a class="button button--go" href="#" data-demo-action="visit">Go <span class="arrow" aria-hidden="true"></span></a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="timeline-hero__slider-holder" data-intro>
+          <span class="ribbon ribbon--fotd" aria-label="Awarded site of the day">Site of the Day</span>
+          <div class="hero-art pixel-pattern" role="img" aria-label="Abstract gradient preview artwork for the featured case">
+            <button class="coda-play trigger-play" type="button" aria-label="Play the case walkthrough video"><span class="coda-play__triangle"></span></button>
+          </div>
+          <figcaption class="visually-hidden">Featured case preview artwork</figcaption>
+        </figure>
+      </section>
+
+      <button class="timeline-hero__down" id="heroArrowWrap" type="button" aria-label="Scroll to recent cases">
+        <span class="timeline-hero__down__arrow" id="heroArrow" aria-hidden="true"></span>
+      </button>
+
+      <!-- Timeline grid -->
+      <section class="timeline-section" aria-labelledby="timelineHeading">
+        <h2 class="section-heading" id="timelineHeading">Recent cases</h2>
+        <p class="section-subheading" id="timelineCount" role="status">Showing 6 of 18 entries</p>
+
+        <div class="timeline" id="timeline">
+
+          <article class="timeline-case reveal">
+            <div class="timeline-case__row">
+              <p class="timeline-case__date"><span class="timeline-case__date--day">22</span><span class="timeline-case__date--month">Aug</span></p>
+              <a class="timeline-case__glitter-img" href="#">
+                <span class="case-art case-art--1 pixel-pattern" aria-hidden="true"></span>
+                <span class="ribbon ribbon--fotd ribbon--small" aria-hidden="true">Site of the Day</span>
+                <span class="timeline-case__glitter-img__buttons-container"><span class="view-btn">View case</span></span>
+              </a>
+              <div class="timeline-case__glitter-scorecard">
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__score">91.2</span><span class="glitter-scorecard__label">Avg score</span></p>
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__days">08</span><span class="glitter-scorecard__label">Days in voting</span></p>
+              </div>
+            </div>
+            <div class="timeline-case__details">
+              <h3 class="timeline-case__title"><a href="#">Monolith &mdash; Interactive Portfolio</a></h3>
+              <p class="timeline-case__profile">Atelier Nine</p>
+              <span class="timeline-case__details-award">FWA of the Day</span>
+            </div>
+          </article>
+
+          <article class="timeline-case reveal">
+            <div class="timeline-case__row">
+              <p class="timeline-case__date"><span class="timeline-case__date--day">21</span><span class="timeline-case__date--month">Aug</span></p>
+              <a class="timeline-case__glitter-img" href="#">
+                <span class="case-art case-art--2 pixel-pattern" aria-hidden="true"></span>
+                <span class="ribbon ribbon--fotm ribbon--small" aria-hidden="true">Site of the Month</span>
+                <span class="timeline-case__glitter-img__buttons-container"><span class="view-btn">View case</span></span>
+              </a>
+              <div class="timeline-case__glitter-scorecard">
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__score">89.4</span><span class="glitter-scorecard__label">Avg score</span></p>
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__days">14</span><span class="glitter-scorecard__label">Days in voting</span></p>
+              </div>
+            </div>
+            <div class="timeline-case__details">
+              <h3 class="timeline-case__title"><a href="#">Paper Planets</a></h3>
+              <p class="timeline-case__profile">Northwind Digital</p>
+              <span class="timeline-case__details-award">FWA of the Month</span>
+            </div>
+          </article>
+
+          <article class="timeline-case reveal">
+            <div class="timeline-case__row">
+              <p class="timeline-case__date"><span class="timeline-case__date--day">20</span><span class="timeline-case__date--month">Aug</span></p>
+              <a class="timeline-case__glitter-img" href="#">
+                <span class="case-art case-art--3 pixel-pattern" aria-hidden="true"></span>
+                <span class="ribbon ribbon--fotd ribbon--small" aria-hidden="true">Site of the Day</span>
+                <span class="timeline-case__glitter-img__buttons-container"><span class="view-btn">View case</span></span>
+              </a>
+              <div class="timeline-case__glitter-scorecard">
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__score">84.7</span><span class="glitter-scorecard__label">Avg score</span></p>
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__days">03</span><span class="glitter-scorecard__label">Days in voting</span></p>
+              </div>
+            </div>
+            <div class="timeline-case__details">
+              <h3 class="timeline-case__title"><a href="#">Signal &amp; Noise &mdash; Audio Explorer</a></h3>
+              <p class="timeline-case__profile">Fieldnotes Studio</p>
+              <span class="timeline-case__details-award">FWA of the Day</span>
+            </div>
+          </article>
+
+          <article class="timeline-case reveal">
+            <div class="timeline-case__row">
+              <p class="timeline-case__date"><span class="timeline-case__date--day">19</span><span class="timeline-case__date--month">Aug</span></p>
+              <a class="timeline-case__glitter-img" href="#">
+                <span class="case-art case-art--4 pixel-pattern" aria-hidden="true"></span>
+                <span class="ribbon ribbon--pca ribbon--small" aria-hidden="true">People&rsquo;s Choice</span>
+                <span class="timeline-case__glitter-img__buttons-container"><span class="view-btn">View case</span></span>
+              </a>
+              <div class="timeline-case__glitter-scorecard">
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__score">82.1</span><span class="glitter-scorecard__label">Avg score</span></p>
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__days">11</span><span class="glitter-scorecard__label">Days in voting</span></p>
+              </div>
+            </div>
+            <div class="timeline-case__details">
+              <h3 class="timeline-case__title"><a href="#">Glasshouse &mdash; Architecture Archive</a></h3>
+              <p class="timeline-case__profile">Bureau Parallel</p>
+              <span class="timeline-case__details-award">People&rsquo;s Choice Award</span>
+            </div>
+          </article>
+
+          <article class="timeline-case reveal">
+            <div class="timeline-case__row">
+              <p class="timeline-case__date"><span class="timeline-case__date--day">18</span><span class="timeline-case__date--month">Aug</span></p>
+              <a class="timeline-case__glitter-img" href="#">
+                <span class="case-art case-art--5 pixel-pattern" aria-hidden="true"></span>
+                <span class="ribbon ribbon--fotd ribbon--small" aria-hidden="true">Site of the Day</span>
+                <span class="timeline-case__glitter-img__buttons-container"><span class="view-btn">View case</span></span>
+              </a>
+              <div class="timeline-case__glitter-scorecard">
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__score">80.9</span><span class="glitter-scorecard__label">Avg score</span></p>
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__days">05</span><span class="glitter-scorecard__label">Days in voting</span></p>
+              </div>
+            </div>
+            <div class="timeline-case__details">
+              <h3 class="timeline-case__title"><a href="#">Nightjar &mdash; Brand Identity System</a></h3>
+              <p class="timeline-case__profile">Halftone Co.</p>
+              <span class="timeline-case__details-award">FWA of the Day</span>
+            </div>
+          </article>
+
+          <article class="timeline-case reveal">
+            <div class="timeline-case__row">
+              <p class="timeline-case__date"><span class="timeline-case__date--day">17</span><span class="timeline-case__date--month">Aug</span></p>
+              <a class="timeline-case__glitter-img" href="#">
+                <span class="case-art case-art--6 pixel-pattern" aria-hidden="true"></span>
+                <span class="ribbon ribbon--pca ribbon--small" aria-hidden="true">People&rsquo;s Choice</span>
+                <span class="timeline-case__glitter-img__buttons-container"><span class="view-btn">View case</span></span>
+              </a>
+              <div class="timeline-case__glitter-scorecard">
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__score">78.3</span><span class="glitter-scorecard__label">Avg score</span></p>
+                <p class="glitter-scorecard__item"><span class="glitter-scorecard__days">09</span><span class="glitter-scorecard__label">Days in voting</span></p>
+              </div>
+            </div>
+            <div class="timeline-case__details">
+              <h3 class="timeline-case__title"><a href="#">Tidal &mdash; Living Data Story</a></h3>
+              <p class="timeline-case__profile">Meridian Labs</p>
+              <span class="timeline-case__details-award">People&rsquo;s Choice Award</span>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="infinitescroll-trigger pixel-pattern" id="infinitescrollTrigger" role="button" tabindex="0" aria-label="Load more cases">
+          <span class="infinitescroll-trigger__label" id="triggerLabel">Load more</span>
+          <svg class="spinner" viewBox="0 0 50 50" hidden aria-hidden="true"><circle class="spinner__path" cx="25" cy="25" r="20"/></svg>
+        </div>
+      </section>
+
+      <!-- Editorial -->
+      <section class="editorial-section" aria-labelledby="editorialHeading">
+        <h2 class="section-heading" id="editorialHeading">Editorial</h2>
+        <div class="editorial-grid">
+          <article class="editorial-card reveal">
+            <div class="editorial-card__art case-art case-art--4 pixel-pattern" aria-hidden="true"></div>
+            <p class="editorial-card__kicker">Agency spotlight</p>
+            <h3 class="editorial-card__title">Bureau Parallel on building calm interfaces</h3>
+            <a class="read-more" href="#">Read more <span class="arrow" aria-hidden="true"></span></a>
+          </article>
+          <article class="editorial-card reveal">
+            <div class="editorial-card__art case-art case-art--8 pixel-pattern" aria-hidden="true"></div>
+            <p class="editorial-card__kicker">Article</p>
+            <h3 class="editorial-card__title">Why the slow web keeps winning over juries</h3>
+            <a class="read-more" href="#">Read more <span class="arrow" aria-hidden="true"></span></a>
+          </article>
+          <article class="editorial-card reveal">
+            <div class="editorial-card__art case-art case-art--10 pixel-pattern" aria-hidden="true"></div>
+            <p class="editorial-card__kicker">Digital pioneers</p>
+            <h3 class="editorial-card__title">Two decades of the daily award, remembered</h3>
+            <a class="read-more" href="#">Read more <span class="arrow" aria-hidden="true"></span></a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Jobs -->
+      <section class="jobs-section" aria-labelledby="jobsHeading">
+        <h2 class="section-heading" id="jobsHeading">Jobs</h2>
+        <ul class="jobs-list">
+          <li class="job-row reveal"><a href="#"><span class="job-row__role">Senior Creative Developer</span><span class="job-row__company">Meridian Labs</span><span class="job-row__place">Remote</span><span class="job-row__cta">View <span class="arrow" aria-hidden="true"></span></span></a></li>
+          <li class="job-row reveal"><a href="#"><span class="job-row__role">Interaction Designer</span><span class="job-row__company">Halftone Co.</span><span class="job-row__place">Amsterdam</span><span class="job-row__cta">View <span class="arrow" aria-hidden="true"></span></span></a></li>
+          <li class="job-row reveal"><a href="#"><span class="job-row__role">WebGL Engineer</span><span class="job-row__company">Nightshift Collective</span><span class="job-row__place">Berlin</span><span class="job-row__cta">View <span class="arrow" aria-hidden="true"></span></span></a></li>
+          <li class="job-row reveal"><a href="#"><span class="job-row__role">Motion Designer</span><span class="job-row__company">Studio Vessel</span><span class="job-row__place">London</span><span class="job-row__cta">View <span class="arrow" aria-hidden="true"></span></span></a></li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="footer-container">
+    <div class="app-container footer-container__inner">
+      <a class="footer-container__logo" href="#" aria-label="Back to top">FW<em>A</em></a>
+      <ul class="footer-social">
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Journal</a></li>
+      </ul>
+      <ul class="footer-nav">
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Cookie policy</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+      <p class="footer-container__note">Independent study rebuild. Not affiliated with the original awards programme.</p>
+    </div>
+  </footer>
+
+  <!-- ============ Error toaster ============ -->
+  <div class="error-toaster" id="errorToaster" role="status" aria-live="polite"><p>An error occurred &mdash; please retry.</p></div>
+
+  <!-- ============ Cookie notice ============ -->
+  <div class="cookie-notice" id="cookieNotice" role="region" aria-label="Storage notice" hidden>
+    <p>This sample stores a single preference so it can remember this notice. No tracking, no third parties.</p>
+    <button class="button button--inverse" id="cookieAccept" type="button">Accept</button>
+  </div>
+
+  <!-- ============ Video modal ============ -->
+  <div class="youtube-overlay" id="videoOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Case walkthrough video">
+    <button class="youtube-overlay__close" id="videoClose" type="button" aria-label="Close video">Close</button>
+    <div class="youtube-overlay__player" aria-hidden="true">
+      <div class="yt-art pixel-pattern"></div>
+      <div class="yt-bars"><i></i><i></i><i></i><i></i></div>
+      <p class="yt-caption">Walkthrough &mdash; Monolith</p>
+    </div>
+  </div>
+
+  <script src="../../js/thefwa/script.js" defer></script>
+</body>
+</html>

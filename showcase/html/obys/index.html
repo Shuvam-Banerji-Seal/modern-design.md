@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Recreation of the Obys agency portfolio site — an austere, editorial, single-page studio experience with a WebGL paper canvas, masked line reveals and three work-showcase layouts." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>Obys — Concept-Driven Design Studio (Recreation)</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20256%20256'%3E%3Cpath%20d='M64%20128a40%2040%200%200%201%2040-40h48a40%2040%200%200%201%200%2080h-48a40%2040%200%200%201-40-40Z'%20fill='none'%20stroke='%23000'%20stroke-width='18'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/obys/style.css" />
+  <noscript>
+    <style>
+      #preloader, #prg { display: none !important; }
+      body.lock { overflow: auto !important; }
+      .wo-it, .gw-c, .hw-c { opacity: 1 !important; transform: none !important; }
+      [data-rv] .ln { transform: none !important; }
+      #header { opacity: 1 !important; transform: none !important; }
+      #logo svg { width: 13rem !important; }
+    </style>
+  </noscript>
+</head>
+<body id="top">
+
+  <a class="skip" href="#work">Skip to work</a>
+
+  <!-- top travel bar -->
+  <div id="prg" aria-hidden="true"><div></div></div>
+
+  <!-- preloader -->
+  <div id="preloader" role="status" aria-live="polite" aria-label="Loading">
+    <div id="preloader-bg"></div>
+    <div id="preloader-prg"><span id="pp-n">00</span><i class="caret" aria-hidden="true"></i></div>
+  </div>
+
+  <!-- webgl paper canvas -->
+  <canvas id="gl" aria-hidden="true"></canvas>
+
+  <!-- film grain -->
+  <div id="grain" aria-hidden="true"></div>
+
+  <!-- red column overlay (toggle with G) -->
+  <div id="g_" aria-hidden="true">
+    <div id="g">
+      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div>
+      <div></div><div></div><div></div><div></div>
+    </div>
+  </div>
+
+  <!-- centered emblem -->
+  <div id="logo" class="is-intro" aria-hidden="true">
+    <svg viewBox="0 0 400 400" focusable="false">
+      <g id="logo-l">
+        <circle cx="126" cy="200" r="54" />
+        <circle cx="126" cy="200" r="26" />
+      </g>
+      <g id="logo-r">
+        <circle cx="274" cy="200" r="54" />
+        <circle cx="274" cy="200" r="26" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- fixed header -->
+  <header id="header">
+    <a id="header-title" href="#top" aria-label="Obys — back to top">
+      <svg viewBox="0 0 251 68" role="img" aria-hidden="true" focusable="false">
+        <text x="2" y="55">OBYS</text>
+      </svg>
+    </a>
+    <div id="header-right">
+      <nav id="header-menu" aria-label="Primary">
+        <a class="hm-a u" href="#work"><span class="u-t">Work,</span><span class="u-l"></span></a>
+        <a class="hm-a u" href="#about"><span class="u-t">About</span><span class="u-l"></span></a>
+      </nav>
+      <div id="header-time" aria-label="Central European Time">
+        <span class="ht-l">CET</span>
+        <span class="ht-t"><span class="ht-h">00</span><i class="co">:</i><span class="ht-m">00</span>&nbsp;<span class="ht-ap">AM</span></span>
+      </div>
+      <div id="header-contact_">
+        <a id="header-contact" class="u" href="mailto:info@obys.agency"><span class="u-t">Contact</span><span class="u-l"></span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page_">
+      <div class="page">
+
+        <!-- ============ HERO / MANIFESTO ============ -->
+        <section id="fix" class="sec" aria-label="Studio introduction">
+          <p class="sec-la ln_" data-rv style="--i:0"><span class="ln">Independent design studio — est. 2018</span></p>
+          <h1 id="fix-ti">
+            <span class="ln_" data-rv style="--i:1"><span class="ln">Concept-driven</span></span>
+            <span class="ln_" data-rv style="--i:2"><span class="ln">design &amp; development</span></span>
+          </h1>
+          <div id="fix-cols">
+            <p class="fix-p ln_" data-rv style="--i:3"><span class="ln">A small team that cares about the process as much as the outcome — every detail has to earn its place on the page.</span></p>
+            <p class="fix-p ln_" data-rv style="--i:4"><span class="ln">Each commission becomes a case study, developed with care from the first sketch to the final deploy.</span></p>
+            <div id="fix-co" class="ln_" data-rv style="--i:5">
+              <span class="ln"><span class="sec-la">Contact:</span>
+              <a class="u fix-em" href="mailto:info@obys.agency"><span class="u-t">info@obys.agency</span><span class="u-l"></span></a></span>
+            </div>
+          </div>
+          <div id="fix-scroll" aria-hidden="true">
+            <span class="fs-line"></span>
+            <span class="fs-t">Scroll</span>
+          </div>
+        </section>
+
+        <!-- ============ WORK SHOWCASE ============ -->
+        <section id="ho-wo" class="sec" aria-label="Selected work">
+
+          <!-- mode 0 · vertical index -->
+          <ul id="ho-wo-0" class="wo-mode is-on">
+            <li class="wo-it" data-name="Makhno" data-cat="Architecture, Interiors" data-year="2019" style="--ar:1;--tn:1">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Makhno — architecture and interiors">
+                <span class="wo-ix">01</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Makhno</span><span class="wo-ct">Architecture, Interiors — 01</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Source Unknown" data-cat="Web Design, Development" data-year="2019" style="--ar:0.8;--tn:2">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Source Unknown — web design and development">
+                <span class="wo-ix">02</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Source Unknown</span><span class="wo-ct">Web Design, Development — 02</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Autex" data-cat="E-commerce, Art Direction" data-year="2020" style="--ar:1;--tn:3">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Autex — e-commerce and art direction">
+                <span class="wo-ix">03</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Autex</span><span class="wo-ct">E-commerce, Art Direction — 03</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Odin's Crow" data-cat="Branding, Web Design" data-year="2020" style="--ar:0.67;--tn:4">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Odin's Crow — branding and web design">
+                <span class="wo-ix">04</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Odin's Crow</span><span class="wo-ct">Branding, Web Design — 04</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Olga Prudka" data-cat="Portfolio, Development" data-year="2021" style="--ar:1.5;--tn:5">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Olga Prudka — portfolio and development">
+                <span class="wo-ix">05</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Olga Prudka</span><span class="wo-ct">Portfolio, Development — 05</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Yulia" data-cat="Fashion, Web Design" data-year="2021" style="--ar:1;--tn:6">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Yulia — fashion and web design">
+                <span class="wo-ix">06</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Yulia</span><span class="wo-ct">Fashion, Web Design — 06</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Ways of Working" data-cat="Editorial, Identity" data-year="2021" style="--ar:0.8;--tn:1">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Ways of Working — editorial and identity">
+                <span class="wo-ix">07</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Ways of Working</span><span class="wo-ct">Editorial, Identity — 07</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Design Education" data-cat="Lectures, Curation" data-year="2022" style="--ar:1;--tn:2">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Design Education — lectures and curation">
+                <span class="wo-ix">08</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Design Education</span><span class="wo-ct">Lectures, Curation — 08</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Studio Books" data-cat="Print, Editorial" data-year="2022" style="--ar:0.67;--tn:3">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Studio Books — print and editorial">
+                <span class="wo-ix">09</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Studio Books</span><span class="wo-ct">Print, Editorial — 09</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Eminente" data-cat="Packaging, Web Design" data-year="2022" style="--ar:1.5;--tn:4">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Eminente — packaging and web design">
+                <span class="wo-ix">10</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Eminente</span><span class="wo-ct">Packaging, Web Design — 10</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Abetka" data-cat="Type Design, Culture" data-year="2023" style="--ar:1;--tn:5">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Abetka — type design and culture">
+                <span class="wo-ix">11</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Abetka</span><span class="wo-ct">Type Design, Culture — 11</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Black Sheep" data-cat="Restaurant, Identity" data-year="2023" style="--ar:0.8;--tn:6">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Black Sheep — restaurant and identity">
+                <span class="wo-ix">12</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Black Sheep</span><span class="wo-ct">Restaurant, Identity — 12</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Salience Labs" data-cat="Technology, Web Design" data-year="2023" style="--ar:1;--tn:1">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Salience Labs — technology and web design">
+                <span class="wo-ix">13</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Salience Labs</span><span class="wo-ct">Technology, Web Design — 13</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Modernism Archive" data-cat="Exhibition, Digital" data-year="2024" style="--ar:0.67;--tn:2">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Modernism Archive — exhibition and digital">
+                <span class="wo-ix">14</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Modernism Archive</span><span class="wo-ct">Exhibition, Digital — 14</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Glyphic Bio" data-cat="Biotech, Web Design" data-year="2024" style="--ar:1.5;--tn:3">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Glyphic Bio — biotech and web design">
+                <span class="wo-ix">15</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Glyphic Bio</span><span class="wo-ct">Biotech, Web Design — 15</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Grand Tourer" data-cat="Automotive, Campaign" data-year="2024" style="--ar:1;--tn:4">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Grand Tourer — automotive campaign">
+                <span class="wo-ix">16</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Grand Tourer</span><span class="wo-ct">Automotive, Campaign — 16</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Atmos Lamp" data-cat="Product, E-commerce" data-year="2025" style="--ar:0.8;--tn:5">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Atmos Lamp — product e-commerce">
+                <span class="wo-ix">17</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Atmos Lamp</span><span class="wo-ct">Product, E-commerce — 17</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="Grids" data-cat="Tooling, Development" data-year="2025" style="--ar:1;--tn:6">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="Grids — tooling and development">
+                <span class="wo-ix">18</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">Grids</span><span class="wo-ct">Tooling, Development — 18</span></span>
+              </a>
+            </li>
+            <li class="wo-it" data-name="After Lindbergh" data-cat="Photography, Gallery" data-year="2025" style="--ar:0.67;--tn:1">
+              <a class="wo-a" href="#ho-wo" data-noop aria-label="After Lindbergh — photography gallery">
+                <span class="wo-ix">19</span>
+                <span class="wo-fig" aria-hidden="true"></span>
+                <span class="wo-me"><span class="wo-nm">After Lindbergh</span><span class="wo-ct">Photography, Gallery — 19</span></span>
+              </a>
+            </li>
+          </ul>
+
+          <!-- mode 1 · horizontal strip (built by JS) -->
+          <div id="ho-wo-1" class="wo-mode" tabindex="0" aria-label="Horizontal strip of projects — drag to explore">
+            <div id="hw-track"></div>
+          </div>
+
+          <!-- mode 2 · scattered grid (built by JS) -->
+          <div id="ho-wo-2" class="wo-mode">
+            <div id="gw-grid"></div>
+          </div>
+
+          <!-- center hover preview -->
+          <figure id="ho-r" aria-hidden="true">
+            <div class="ho-r-i"></div>
+            <figcaption class="ho-r-c"><span class="hr-n"></span><span class="hr-ix"></span></figcaption>
+          </figure>
+
+          <!-- layout switcher -->
+          <div id="ho-wo-mo" role="tablist" aria-label="Showcase layout">
+            <button class="mo-b is-on" type="button" role="tab" aria-selected="true" data-mo="0">Vertical,</button>
+            <button class="mo-b" type="button" role="tab" aria-selected="false" data-mo="1">Horizontal,</button>
+            <button class="mo-b" type="button" role="tab" aria-selected="false" data-mo="2">Grid</button>
+          </div>
+        </section>
+
+        <!-- ============ ABOUT ============ -->
+        <section id="about" class="sec" aria-label="About the studio">
+          <p class="sec-la ln_" data-rv style="--i:0"><span class="ln">About</span></p>
+          <ul id="ab-fo">
+            <li class="ab-f" data-f="0" tabindex="0">
+              <span class="af-n ln_" data-rv style="--i:1"><span class="ln">Viacheslav Olianishyn</span></span>
+              <span class="af-r ln_" data-rv style="--i:2"><span class="ln">Design Director</span></span>
+            </li>
+            <li class="ab-f" data-f="1" tabindex="0">
+              <span class="af-n ln_" data-rv style="--i:3"><span class="ln">Olha Olianishyna</span></span>
+              <span class="af-r ln_" data-rv style="--i:4"><span class="ln">Managing Director</span></span>
+            </li>
+          </ul>
+          <div id="ab-fo-hover" aria-hidden="true">
+            <div class="afh-i" data-f="0"><span class="afh-glyph">VO</span></div>
+            <div class="afh-i" data-f="1"><span class="afh-glyph">OO</span></div>
+          </div>
+          <dl id="ab-meta">
+            <div class="ab-row ln_" data-rv style="--i:5"><dt>Services:</dt><dd>Art Direction, Identity, Web Design, Web Development, Motion</dd></div>
+            <div class="ab-row ln_" data-rv style="--i:6"><dt>Industries:</dt><dd>Architecture, Culture, Fashion, Technology, Product</dd></div>
+            <div class="ab-row ln_" data-rv style="--i:7"><dt>Selected Awards:</dt><dd>35+ site-of-the-day mentions · 4× studio-of-the-year shortlists</dd></div>
+          </dl>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer id="footer" aria-label="Footer">
+          <div id="ft-top">
+            <div class="ft-col">
+              <span class="ft-la">Socials:</span>
+              <a class="u ft-a" href="#top" data-noop><span class="u-t">Instagram</span><span class="u-l"></span></a>
+              <a class="u ft-a" href="#top" data-noop><span class="u-t">Behance</span><span class="u-l"></span></a>
+              <a class="u ft-a" href="#top" data-noop><span class="u-t">X</span><span class="u-l"></span></a>
+              <a class="u ft-a" href="#top" data-noop><span class="u-t">Dribbble</span><span class="u-l"></span></a>
+            </div>
+            <div class="ft-col">
+              <span class="ft-la">Contact:</span>
+              <a class="u ft-a" href="mailto:info@obys.agency"><span class="u-t">info@obys.agency</span><span class="u-l"></span></a>
+              <span class="ft-city">Ukraine — working worldwide</span>
+            </div>
+            <div class="ft-col ft-up">
+              <button id="to-top" class="u" type="button"><span class="u-t">Back&nbsp;↑</span><span class="u-l"></span></button>
+            </div>
+          </div>
+          <div id="ft-mark" aria-hidden="true">OBYS</div>
+          <div id="ho-cp"><span>All rights reserved.</span><span>©2026 Obys — recreation for study</span></div>
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer crossorigin="anonymous"></script>
+  <script src="../../js/obys/script.js" defer></script>
+</body>
+</html>

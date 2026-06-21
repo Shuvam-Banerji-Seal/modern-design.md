@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Design recreation of the Hello Monday studio homepage: an editorial white-cream layout with serif display type, a days-until-Monday counter, a rotating hero headline, a three-column case grid, and a dark deep-dive pitch block."
+  />
+  <title>Hello Monday — Creative Studio (Design Recreation)</title>
+
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23AFEEEE'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23191919'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Besley stands in for ClarendonBTWXX-Light; Work Sans stands in for NB International Pro -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Besley:wght@300;400;500&family=Work+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../../css/hellomonday/style.css" />
+</head>
+
+<body id="top">
+  <!-- Fixed six-column debug-style grid lines behind everything -->
+  <div class="grid-overlay sizeBlock" aria-hidden="true">
+    <div class="col-2"></div>
+    <div class="col-2"></div>
+    <div class="col-2"></div>
+  </div>
+
+  <!-- Corner logo + burger -->
+  <header class="site-header">
+    <a href="#top" class="logo" data-nav data-color-target="#ffffff" aria-label="Studio home">
+      <svg class="wordmark" viewBox="0 0 1076 610" width="68" height="39" aria-hidden="true">
+        <text x="8" y="238" class="wm-text">HELLO</text>
+        <text x="8" y="556" class="wm-text">MONDAY</text>
+      </svg>
+    </a>
+    <button
+      class="mobile-burger"
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="menuOverlay"
+    >
+      <svg class="burger" viewBox="0 0 17 10" width="17" height="10" aria-hidden="true">
+        <rect x="0" y="0" width="16" height="1.6"></rect>
+        <rect x="0" y="4.2" width="16" height="1.6"></rect>
+        <rect x="0" y="8.4" width="12" height="1.6"></rect>
+      </svg>
+      <svg class="closeX" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true">
+        <path class="line1" d="M6 6 L28 28 L25 31 L3 9 Z"></path>
+        <path class="line2" d="M28 6 L31 9 L9 31 L6 28 Z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Canvas holder the menu curtain paints into -->
+  <nav class="MainMenu" aria-hidden="true"><canvas></canvas></nav>
+
+  <!-- Full-screen open-menu nav -->
+  <nav class="container items menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-left">
+      <span class="staticLogo">
+        <svg viewBox="0 0 1076 610" width="68" height="39" aria-hidden="true">
+          <text x="8" y="238" class="wm-text">HELLO</text>
+          <text x="8" y="556" class="wm-text">MONDAY</text>
+        </svg>
+      </span>
+      <p class="menu-tag">A small studio making big, joyful things.</p>
+    </div>
+    <div class="menu-right">
+      <ul class="menu-list">
+        <li><a class="menu-link" href="#work" data-nav><span class="dotContainer"><span class="dot"></span></span><p class="label">Work</p></a></li>
+        <li><a class="menu-link" href="#services" data-nav><span class="dotContainer"><span class="dot"></span></span><p class="label">Services</p></a></li>
+        <li><a class="menu-link" href="#about" data-nav><span class="dotContainer"><span class="dot"></span></span><p class="label">About</p></a></li>
+        <li><a class="menu-link" href="#stories" data-nav><span class="dotContainer"><span class="dot"></span></span><p class="label">Stories</p></a></li>
+        <li><a class="menu-link" href="#product" data-nav><span class="dotContainer"><span class="dot"></span></span><p class="label">Product</p></a></li>
+      </ul>
+      <ul class="socials">
+        <li><a href="#top" data-nav>Social one</a></li>
+        <li><a href="#top" data-nav>Social two</a></li>
+        <li><a href="#top" data-nav>Social three</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Paper-wipe transition layer -->
+  <canvas class="PageWipe" width="1440" height="900" aria-hidden="true"></canvas>
+
+  <main id="TemplateLayer">
+
+    <!-- ============ HERO ============ -->
+    <section class="HeroModule module reveal" data-module="HeroModule" data-color="#ffffff" id="hero">
+      <div class="container">
+        <div class="innerContainer">
+          <div class="countdown" aria-live="polite">
+            <svg class="circle" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true">
+              <rect x="1.5" y="4.5" width="19" height="13" rx="1.6" class="env"></rect>
+              <path d="M2 6 L11 12 L20 6" class="flap"></path>
+              <circle cx="17.2" cy="15.8" r="3.4" class="note"></circle>
+              <path d="M17.2 12.4 L17.2 15.8" class="stem"></path>
+            </svg>
+            <span class="display" id="countdownDisplay">&mdash; days until Monday</span>
+          </div>
+
+          <div class="animationContainer" aria-hidden="true">
+            <canvas id="HeroCanvas"></canvas>
+          </div>
+
+          <div class="headline">
+            <h3 class="lead">We make digital (and magical)&hellip;</h3>
+            <h1 class="rotator" id="heroWord" data-words="Branding|Products|Experiences|Stories">Branding</h1>
+          </div>
+
+          <div class="scrollIndicator" aria-hidden="true">
+            <span class="dot-track"><span class="dot-runner"></span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PAGE INTRO BAND ============ -->
+    <section class="PageIntroModule module reveal" data-module="PageIntroModule" data-color="#f8f6f5" id="about">
+      <div class="container">
+        <div class="innerColumn">
+          <h2>We shape joyful ideas into products, identities, and experiences people remember.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CASE GRID ============ -->
+    <section class="CaseGridModule module reveal" data-module="CaseGridModule" data-color="#ffffff" id="work">
+      <div class="container">
+        <div class="innerContainer">
+          <div class="grid-managed">
+            <article class="case-card col-2 tint-aqua">
+              <a href="#work" class="case-link" data-nav>
+                <div class="cover" aria-hidden="true">
+                  <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">
+                    <circle cx="100" cy="78" r="52" fill="#FFFFFF"></circle>
+                    <circle cx="100" cy="78" r="24" fill="#191919"></circle>
+                    <circle cx="108" cy="70" r="8" fill="#FFFFFF"></circle>
+                    <rect x="18" y="118" width="164" height="6" rx="3" fill="#191919" opacity="0.85"></rect>
+                  </svg>
+                </div>
+                <div class="meta">
+                  <p class="tags">Identity &middot; Motion &middot; Web</p>
+                  <h3 class="case-title">An eyeball that follows you home</h3>
+                </div>
+              </a>
+            </article>
+
+            <article class="case-card col-2 tint-pink">
+              <a href="#work" class="case-link" data-nav>
+                <div class="cover" aria-hidden="true">
+                  <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">
+                    <path d="M30 120 Q100 10 170 120 Z" fill="#FFFFFF"></path>
+                    <circle cx="100" cy="86" r="16" fill="#191919"></circle>
+                    <rect x="60" y="126" width="80" height="6" rx="3" fill="#FFFFFF" opacity="0.9"></rect>
+                  </svg>
+                </div>
+                <div class="meta">
+                  <p class="tags">Product &middot; App &middot; Brand</p>
+                  <h3 class="case-title">A tent-making app for rainy-day campers</h3>
+                </div>
+              </a>
+            </article>
+
+            <article class="case-card col-2 tint-coral">
+              <a href="#work" class="case-link" data-nav>
+                <div class="cover" aria-hidden="true">
+                  <svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice">
+                    <rect x="42" y="26" width="116" height="98" rx="10" fill="#FFFFFF"></rect>
+                    <rect x="58" y="46" width="52" height="8" rx="4" fill="#191919"></rect>
+                    <rect x="58" y="64" width="84" height="8" rx="4" fill="#191919" opacity="0.55"></rect>
+                    <rect x="58" y="82" width="68" height="8" rx="4" fill="#191919" opacity="0.35"></rect>
+                    <circle cx="138" cy="102" r="12" fill="#191919"></circle>
+                  </svg>
+                </div>
+                <div class="meta">
+                  <p class="tags">Campaign &middot; Film &middot; Social</p>
+                  <h3 class="case-title">Paper planes for a paper-free bank</h3>
+                </div>
+              </a>
+            </article>
+          </div>
+
+          <div class="spacer" aria-hidden="true"></div>
+
+          <div class="all">
+            <a href="#work" class="view-all" data-nav>View all projects<span class="arrow">&rarr;</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES STRIP ============ -->
+    <section class="ServicesModule module reveal" data-module="ServicesModule" data-color="#f8f6f5" id="services">
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-inner">
+          <span>Strategy</span><span class="sep">&bull;</span>
+          <span>Design</span><span class="sep">&bull;</span>
+          <span>Technology</span><span class="sep">&bull;</span>
+          <span>Motion</span><span class="sep">&bull;</span>
+          <span>Strategy</span><span class="sep">&bull;</span>
+          <span>Design</span><span class="sep">&bull;</span>
+          <span>Technology</span><span class="sep">&bull;</span>
+          <span>Motion</span><span class="sep">&bull;</span>
+        </div>
+      </div>
+      <p class="services-note">Four crafts, one team &mdash; from first sketch to shipped product.</p>
+    </section>
+
+    <!-- ============ DEEP DIVE SPLASH ============ -->
+    <section class="DeepDiveSplashModule module reveal" data-module="DeepDiveSplashModule" data-color="#191919" id="product">
+      <div class="container">
+        <div class="innerContainer">
+          <h3 class="splash-title">A booster rocket<br />for product teams.</h3>
+          <div class="spacer" aria-hidden="true"></div>
+          <div class="imageContainer ratio-16-9" id="deepDiveVisual" aria-hidden="true">
+            <div class="drift drift-a"></div>
+            <div class="drift drift-b"></div>
+            <div class="drift drift-c"></div>
+          </div>
+          <button class="play-pause" type="button" aria-label="Pause background motion" aria-pressed="false">
+            <svg viewBox="0 0 19 15" width="19" height="15" aria-hidden="true">
+              <rect class="bar b1" x="0" y="0" width="16" height="2.6" rx="1.3"></rect>
+              <rect class="bar b2" x="0" y="6.2" width="16" height="2.6" rx="1.3"></rect>
+              <rect class="bar b3" x="0" y="12.4" width="10" height="2.6" rx="1.3"></rect>
+            </svg>
+          </button>
+          <p class="body-l">
+            An embedded squad that plugs into your roadmap, prototypes fast,
+            and ships the version everyone said would take a year.
+          </p>
+          <p class="cta"><a href="#product" class="discover" data-nav>Discover more</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="Footer module" data-module="Footer" data-color="#f8f6f5" id="stories">
+    <div class="container">
+      <div class="grid content">
+        <div class="left col-2">
+          <p class="footer-mark" aria-hidden="true">&#9786;</p>
+        </div>
+        <div class="right col-4">
+          <div class="section">
+            <p class="ask">Want to collaborate?</p>
+            <a class="mail" href="mailto:newbusiness@example.com">newbusiness@example.com</a>
+          </div>
+          <div class="section">
+            <p class="ask">Want to say hi?</p>
+            <a class="mail" href="mailto:hello@example.com">hello@example.com</a>
+          </div>
+          <div class="section">
+            <p class="ask">Want to join us?</p>
+            <a class="mail" href="#stories" data-nav>Apply here</a>
+          </div>
+          <div class="section">
+            <p class="ask">Want to learn?</p>
+            <a class="mail" href="#stories" data-nav>Intern with us</a>
+          </div>
+          <div class="section">
+            <p class="ask">Find us on maps</p>
+            <div class="offices">
+              <a class="office" href="#stories" data-nav>
+                <p class="city">New York</p>
+                <p class="address">20 Somewhere St, Floor 6<br />New York, NY 10003</p>
+              </a>
+              <a class="office" href="#stories" data-nav>
+                <p class="city">Copenhagen</p>
+                <p class="address">Harbor Lane 6E, 2nd<br />1411 Copenhagen K</p>
+              </a>
+              <a class="office" href="#stories" data-nav>
+                <p class="city">Aarhus</p>
+                <p class="address">Station Square 20A, 1.TV<br />8000 Aarhus C</p>
+              </a>
+              <a class="office" href="#stories" data-nav>
+                <p class="city">Amsterdam</p>
+                <p class="address">General Vetterstraat 66<br />1059 BW Amsterdam</p>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="innerContainer bottom">
+      <svg class="bulge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,56 C240,10 480,2 720,2 C960,2 1200,10 1440,56 Z" fill="#000000"></path>
+      </svg>
+      <button class="back-to-top" type="button">
+        <span class="label">Back to top</span>
+      </button>
+      <a class="privacy-link" href="#stories" data-nav>Privacy</a>
+      <p class="copyright">&copy; <span id="year">2026</span> &mdash; a study recreation</p>
+    </div>
+  </footer>
+
+  <!-- Intro splash, fades once -->
+  <div class="Intro" id="introOverlay" aria-hidden="true">
+    <p class="title">Hello Monday</p>
+    <p class="body">A joyful little corner of the internet, rebuilt for study.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+  <script src="../../js/hellomonday/script.js"></script>
+</body>
+</html>

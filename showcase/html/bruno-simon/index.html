@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" class="input-filter-intro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bruno Simon — design.md recreation</title>
+<meta name="description" content="A faithful standalone recreation of bruno-simon.com: a single-page WebGL driving-game portfolio with a dark plum radial backdrop, a small white vehicle idling on a wooden platform, and a radial menu overlay with seven content sections.">
+<meta name="theme-color" content="#251F2B">
+
+<!--
+  Recreation of https://bruno-simon.com/ per websites/bruno-simon/design.md.
+  This is a design-specification reconstruction, not the original source.
+  All copy is paraphrased; all visuals are rebuilt from CSS / SVG / Three.js.
+  Pally (Bruno's custom family) is omitted — visible production UI uses
+  Nunito (body) and Amatic SC (display) per the design spec.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@400;700;900&display=block" rel="stylesheet">
+
+<!-- Inline SVG favicon (white-stroke hand-drawn wheel glyph) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='%23ffffff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffffff'/%3E%3Cpath d='M16 9v4M16 19v4M9 16h4M19 16h4' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<!-- Libraries via CDN (Three.js r128, GSAP 3.12.5, Howler 2.2.4) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+<link rel="stylesheet" href="../../css/bruno-simon/style.css">
+</head>
+<body>
+
+<main id="main">
+<!-- ============ GAME (the 3D world) ============ -->
+<div class="game">
+  <canvas class="js-canvas"></canvas>
+</div>
+
+<!-- ============ MENU TRIGGER (top-right hamburger) ============ -->
+<button class="js-menu-trigger menu-trigger" aria-label="Open menu" type="button">
+  <span class="button-inner">
+    <span class="icon-container">
+      <span class="icon">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+      </span>
+    </span>
+  </span>
+</button>
+
+<!-- ============ MAP TRIGGER (top-right, below menu) ============ -->
+<button class="js-map-trigger map-trigger" aria-label="Open map" type="button">
+  <span class="button-inner">
+    <span class="icon-container">
+      <svg class="map-icon" viewBox="0 0 26 26" width="26" height="26" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 6l6-2 8 3 6-2v15l-6 2-8-3-6 2z"/>
+        <path d="M9 4v15M17 7v15"/>
+      </svg>
+    </span>
+  </span>
+</button>
+
+<!-- ============ MENU (the radial panel) ============ -->
+<div class="js-menu menu" aria-hidden="true">
+  <div class="inner">
+
+    <!-- Navigation rail (left column of icon buttons) -->
+    <nav class="navigation" aria-label="Menu sections">
+      <button class="nav-item is-active" data-name="home" type="button" aria-label="Home">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-home" viewBox="0 0 23 21" width="23" height="21" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 9l8.5-7 8.5 7v9a1 1 0 0 1-1 1h-4v-6h-7v6h-4a1 1 0 0 1-1-1z"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Home</span>
+      </button>
+
+      <button class="nav-item" data-name="options" type="button" aria-label="Options">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-gear" viewBox="0 0 22 24" width="22" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="12" r="3.5"/>
+              <path d="M11 1.5l1.8 3 3.4-.6-.6 3.4 3 1.8-3 1.8.6 3.4-3.4-.6-1.8 3-1.8-3-3.4.6.6-3.4-3-1.8 3-1.8-.6-3.4 3.4.6z"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Options</span>
+      </button>
+
+      <button class="nav-item" data-name="controls" type="button" aria-label="Controls">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-controller" viewBox="0 0 34 22" width="34" height="22" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 4h16a6 6 0 0 1 6 6v2a4 4 0 0 1-7 2.6L22 12h-10l-2 2.6A4 4 0 0 1 3 12v-2a6 6 0 0 1 6-6z"/>
+              <path d="M10 9v2M9 10h2M24 9h2M25 10h-2"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Controls</span>
+      </button>
+
+      <button class="nav-item" data-name="achievements" type="button" aria-label="Achievements">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-medal" viewBox="0 0 20 24" width="20" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 1h10l-3 7a4 4 0 1 1-4 0z"/>
+              <circle cx="10" cy="16" r="2.5"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Achievements</span>
+      </button>
+
+      <button class="nav-item" data-name="circuit" type="button" aria-label="Circuit">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-wheel" viewBox="0 0 31 24" width="31" height="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M12 2v7M22 12h-7M12 17v5M2 12h7"/>
+              <path d="M25 6l4 4-4 4-4-4z" fill="#ffffff"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Circuit</span>
+      </button>
+
+      <button class="nav-item" data-name="whispers" type="button" aria-label="Whispers">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-whisper" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2c5 0 9 3 9 7s-4 7-9 7l-4 4v-4.5C6 14 5 11.5 5 9c0-4 4-7 9-7z"/>
+              <path d="M10 9h8M10 12h5" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Whispers</span>
+      </button>
+
+      <button class="nav-item" data-name="behindTheScene" type="button" aria-label="Behind the scene">
+        <span class="button-inner">
+          <span class="icon-container">
+            <svg class="icon icon-question" viewBox="0 0 15 23" width="15" height="23" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 7a2.5 2.5 0 0 1 5 0c0 2-2.5 2.5-2.5 4.5"/>
+              <circle cx="7.5" cy="18" r="1.2" fill="#ffffff" stroke="none"/>
+            </svg>
+          </span>
+        </span>
+        <span class="label">Behind the scene</span>
+      </button>
+    </nav>
+
+    <!-- Container: previews (left half) + contents (right half) -->
+    <div class="container">
+
+      <!-- Previews (left half) -->
+      <div class="previews">
+        <div class="preview is-visible" data-name="home">
+          <div class="background" style="background:radial-gradient(circle at 50% 60%, #4a3a5a 0%, #251F2B 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <rect x="180" y="380" width="240" height="40" fill="#3d2b1a" rx="4"/>
+              <rect x="220" y="320" width="60" height="60" fill="#ffffff" rx="6"/>
+              <rect x="320" y="320" width="60" height="60" fill="#ffffff" rx="6"/>
+              <circle cx="250" cy="310" r="6" fill="#FFCECA"/>
+              <circle cx="350" cy="310" r="6" fill="#FFCECA"/>
+              <path d="M100 460 Q300 380 500 460" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.4"/>
+              <path d="M120 200 L160 160 L180 200 Z" fill="#1D1721" stroke="#ffffff" stroke-width="2"/>
+              <path d="M420 180 L460 140 L480 180 Z" fill="#1D1721" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="preview" data-name="options">
+          <div class="background" style="background:radial-gradient(circle at 50% 50%, #3a2540 0%, #1D1721 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <circle cx="300" cy="300" r="80" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="300" cy="300" r="20" fill="#C21515"/>
+              <g stroke="#ffffff" stroke-width="2" fill="none">
+                <path d="M300 180 L320 220 L340 200"/>
+                <path d="M420 300 L380 320 L400 340"/>
+                <path d="M300 420 L280 380 L260 400"/>
+                <path d="M180 300 L220 280 L200 260"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="preview" data-name="controls">
+          <div class="background" style="background:radial-gradient(circle at 50% 50%, #2a3540 0%, #1D1721 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <rect x="150" y="240" width="300" height="120" rx="20" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="220" cy="300" r="30" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <circle cx="380" cy="300" r="30" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <rect x="208" y="288" width="24" height="24" fill="#ffffff" opacity="0.3"/>
+              <circle cx="380" cy="300" r="8" fill="#FF6A7C"/>
+              <circle cx="410" cy="270" r="8" fill="#D5FF95"/>
+              <circle cx="350" cy="330" r="8" fill="#FFC67B"/>
+            </svg>
+          </div>
+        </div>
+        <div class="preview" data-name="achievements">
+          <div class="background" style="background:radial-gradient(circle at 50% 50%, #4a3a2a 0%, #1D1721 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <path d="M250 200h100l-30 70a40 40 0 1 1-40 0z" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="300" cy="320" r="25" fill="#FFC67B"/>
+              <rect x="220" y="180" width="60" height="60" rx="4" fill="#C21515"/>
+              <rect x="320" y="180" width="60" height="60" rx="4" fill="#ffffff"/>
+              <rect x="220" y="420" width="60" height="60" rx="4" fill="#1D1721" stroke="#ffffff" stroke-width="2"/>
+              <rect x="320" y="420" width="60" height="60" rx="4" fill="#FF6A7C"/>
+            </svg>
+          </div>
+        </div>
+        <div class="preview" data-name="circuit">
+          <div class="background" style="background:radial-gradient(circle at 50% 50%, #2a2a40 0%, #1D1721 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <path d="M150 450 Q150 200 300 200 Q450 200 450 350 Q450 450 350 450 Q250 450 250 350 Q250 280 320 280" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+              <rect x="140" y="430" width="30" height="20" fill="#C21515" rx="3"/>
+              <path d="M440 340 L460 360 L440 380 Z" fill="#D5FF95"/>
+            </svg>
+          </div>
+        </div>
+        <div class="preview" data-name="whispers">
+          <div class="background" style="background:radial-gradient(circle at 50% 50%, #3a2540 0%, #1D1721 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <path d="M300 150c60 0 110 35 110 80s-50 80-110 80l-50 45v-50c-40-15-60-40-60-75s50-80 110-80z" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <path d="M260 220h80M260 245h50" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="300" cy="300" r="3" fill="#FFCECA"/>
+              <circle cx="340" cy="320" r="3" fill="#FFCECA"/>
+              <circle cx="260" cy="340" r="3" fill="#FFCECA"/>
+            </svg>
+          </div>
+        </div>
+        <div class="preview" data-name="behindTheScene">
+          <div class="background" style="background:radial-gradient(circle at 50% 50%, #2a2540 0%, #1D1721 70%);">
+            <svg viewBox="0 0 600 600" width="100%" height="100%" aria-hidden="true">
+              <g fill="#ffffff">
+                <circle cx="150" cy="120" r="1.5"/><circle cx="220" cy="80" r="1"/>
+                <circle cx="300" cy="140" r="2"/><circle cx="380" cy="100" r="1"/>
+                <circle cx="450" cy="160" r="1.5"/><circle cx="120" cy="200" r="1"/>
+                <circle cx="480" cy="220" r="2"/><circle cx="180" cy="260" r="1.5"/>
+                <circle cx="420" cy="300" r="1"/><circle cx="100" cy="340" r="1.5"/>
+                <circle cx="500" cy="380" r="1"/><circle cx="240" cy="400" r="2"/>
+                <circle cx="360" cy="440" r="1.5"/><circle cx="140" cy="460" r="1"/>
+              </g>
+              <path d="M280 350h40v30h-30v20h30v30h-40" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="320" cy="320" r="3" fill="#FFCECA"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contents (right half) -->
+      <div class="contents">
+
+        <!-- HOME -->
+        <div class="content is-visible" data-name="home">
+          <div class="content-inner">
+            <h2 class="title">Welcome!</h2>
+            <p>This corner of the web is a portfolio shaped like a small driving game. Steer the little car around a hand-built miniature world and bump into the various regions to read about the person who made it.</p>
+            <p>The whole thing is rendered live in the browser with Three.js, lit by a procedural day-and-night cycle, and held together by a physics engine so the vehicle reacts to every bump in the road.</p>
+            <p>Take your time, poke around, and try not to break too many lanterns on the way.</p>
+            <p class="text-muted">Use the menu on the left to jump straight to any section, or just keep driving.</p>
+          </div>
+        </div>
+
+        <!-- OPTIONS -->
+        <div class="content" data-name="options">
+          <div class="content-inner">
+            <h2 class="title">Options</h2>
+            <div class="option-row">
+              <span class="option-label">Audio</span>
+              <button class="js-audio-toggle button is-small" type="button" aria-pressed="true">
+                <span class="state-on">On</span><span class="state-off">Off</span>
+              </button>
+            </div>
+            <div class="option-row">
+              <span class="option-label">Quality</span>
+              <button class="js-quality-toggle button is-small" type="button" aria-pressed="true">
+                <span class="state-on">High</span><span class="state-off">Low</span>
+              </button>
+            </div>
+            <div class="option-row">
+              <span class="option-label">Renderer</span>
+              <button class="js-renderer-toggle button is-small" type="button" aria-pressed="false">
+                <span class="state-on">WebGPU</span><span class="state-off">WebGL</span>
+              </button>
+            </div>
+            <div class="option-row">
+              <span class="option-label">Server</span>
+              <span class="text-danger">Pending</span>
+            </div>
+            <div class="option-actions">
+              <button class="button is-small" type="button">Respawn</button>
+              <button class="button is-small is-danger" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="content" data-name="controls">
+          <div class="content-inner">
+            <h2 class="title">Controls</h2>
+            <div class="js-tabs tabs">
+              <div class="tabs-navigation">
+                <button class="tab is-active" data-tabs-name="mouse-keyboard" type="button">
+                  <span class="active-background"></span>
+                  <span class="icon-container">
+                    <svg class="icon icon-mouse-keyboard" viewBox="0 0 36 22" width="36" height="22" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                      <rect x="1" y="2" width="14" height="18" rx="7"/>
+                      <path d="M8 6v4"/><rect x="20" y="2" width="14" height="18" rx="2"/>
+                      <path d="M23 6h8M23 10h8M23 14h4"/>
+                    </svg>
+                  </span>
+                  <span class="label">Mouse &amp; Keyboard</span>
+                </button>
+                <button class="tab" data-tabs-name="touch" type="button">
+                  <span class="active-background"></span>
+                  <span class="icon-container">
+                    <svg class="icon icon-touch" viewBox="0 0 16 26" width="16" height="26" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                      <rect x="1" y="1" width="14" height="24" rx="3"/>
+                      <path d="M5 20h6"/>
+                    </svg>
+                  </span>
+                  <span class="label">Mobile &amp; Tablet</span>
+                </button>
+                <button class="tab" data-tabs-name="gamepad" type="button">
+                  <span class="active-background"></span>
+                  <span class="icon-container">
+                    <svg class="icon icon-gamepad" viewBox="0 0 34 22" width="34" height="22" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                      <path d="M9 4h16a6 6 0 0 1 6 6v2a4 4 0 0 1-7 2.6L22 12h-10l-2 2.6A4 4 0 0 1 3 12v-2a6 6 0 0 1 6-6z"/>
+                      <path d="M10 9v2M9 10h2M24 9h2"/>
+                    </svg>
+                  </span>
+                  <span class="label">Gamepad</span>
+                </button>
+              </div>
+              <div class="tabs-content">
+                <div class="tabs-content-item is-active" data-tabs-name="mouse-keyboard">
+                  <table>
+                    <tbody>
+                      <tr><td>Move</td><td><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span></td></tr>
+                      <tr><td>Boost</td><td><span class="key">Shift</span></td></tr>
+                      <tr><td>Brake</td><td><span class="key">Ctrl</span> or <span class="key">B</span></td></tr>
+                      <tr><td>Jump</td><td><span class="key">Space</span></td></tr>
+                      <tr><td>Interact</td><td><span class="key">Enter</span></td></tr>
+                      <tr><td>Map</td><td><span class="key">M</span></td></tr>
+                      <tr><td>Mute</td><td><span class="key">L</span></td></tr>
+                      <tr><td>Respawn</td><td><span class="key">R</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tabs-content-item" data-tabs-name="touch">
+                  <table>
+                    <tbody>
+                      <tr><td>Move</td><td>On-screen joystick</td></tr>
+                      <tr><td>Boost</td><td>Interact button (hold)</td></tr>
+                      <tr><td>Jump</td><td>Jump button</td></tr>
+                      <tr><td>Interact</td><td>Interact button</td></tr>
+                      <tr><td>Menu</td><td>Top-right trigger</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tabs-content-item" data-tabs-name="gamepad">
+                  <table>
+                    <tbody>
+                      <tr><td>Move</td><td>Left stick</td></tr>
+                      <tr><td>Boost</td><td>Right trigger (R2)</td></tr>
+                      <tr><td>Brake</td><td>Left trigger (L2)</td></tr>
+                      <tr><td>Jump</td><td>A / Cross</td></tr>
+                      <tr><td>Interact</td><td>Y / Triangle</td></tr>
+                      <tr><td>Map</td><td>View / Share</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACHIEVEMENTS -->
+        <div class="content" data-name="achievements">
+          <div class="content-inner">
+            <h2 class="title">Achievements</h2>
+            <p class="progress-line">Global progress: <strong class="js-progress-time">0h 00min 00s</strong></p>
+            <h3 class="subtitle">Rewards</h3>
+            <div class="rewards">
+              <button class="reward is-unlocked" type="button" data-reward="red">
+                <span class="picture" style="background:#C21515;"></span>
+              </button>
+              <button class="reward is-unlocked" type="button" data-reward="orange">
+                <span class="picture" style="background:#FFC67B;"></span>
+              </button>
+              <button class="reward is-unlocked" type="button" data-reward="white">
+                <span class="picture" style="background:#ffffff;"></span>
+              </button>
+              <button class="reward is-locked" type="button" data-reward="black">
+                <span class="picture" style="background:#1D1721;border:1px solid rgba(255,255,255,0.35);"></span>
+                <span class="lock">
+                  <svg viewBox="0 0 16 22" width="16" height="22" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="9" width="12" height="11" rx="1"/>
+                    <path d="M5 9V6a3 3 0 0 1 6 0v3"/>
+                  </svg>
+                </span>
+                <span class="tooltip">Reach the dark grove at night</span>
+              </button>
+              <button class="reward is-locked" type="button" data-reward="flames">
+                <span class="picture" style="background:linear-gradient(135deg,#FF6A7C,#FFC67B);"></span>
+                <span class="lock">
+                  <svg viewBox="0 0 16 22" width="16" height="22" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="9" width="12" height="11" rx="1"/>
+                    <path d="M5 9V6a3 3 0 0 1 6 0v3"/>
+                  </svg>
+                </span>
+                <span class="tooltip">Set off three explosive crates</span>
+              </button>
+              <button class="reward is-locked" type="button" data-reward="abyssal">
+                <span class="picture" style="background:radial-gradient(circle,#46123B,#1D1721);"></span>
+                <span class="lock">
+                  <svg viewBox="0 0 16 22" width="16" height="22" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true">
+                    <rect x="2" y="9" width="12" height="11" rx="1"/>
+                    <path d="M5 9V6a3 3 0 0 1 6 0v3"/>
+                  </svg>
+                </span>
+                <span class="tooltip">Find the abyssal star</span>
+              </button>
+            </div>
+            <h3 class="subtitle">Recent</h3>
+            <ul class="js-items items">
+              <li><span class="check">
+                <svg viewBox="0 0 17 13" width="17" height="13" fill="none" stroke="#D5FF95" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 6l5 5L16 1"/></svg>
+              </span> Took the first drive around the playground</li>
+              <li><span class="check">
+                <svg viewBox="0 0 17 13" width="17" height="13" fill="none" stroke="#D5FF95" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M1 6l5 5L16 1"/></svg>
+              </span> Honked the horn for the first time</li>
+              <li class="is-locked"><span class="check">
+                <svg viewBox="0 0 16 22" width="14" height="18" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><rect x="2" y="9" width="12" height="11" rx="1"/><path d="M5 9V6a3 3 0 0 1 6 0v3"/></svg>
+              </span> Leave a whisper in the world</li>
+            </ul>
+            <button class="js-reset-achievements button is-small is-danger" type="button">Reset achievements</button>
+          </div>
+        </div>
+
+        <!-- CIRCUIT -->
+        <div class="content" data-name="circuit">
+          <div class="content-inner">
+            <h2 class="title">Circuit</h2>
+            <p>A short time-trial loop around the playground. Beat the leaderboard or just enjoy the lap.</p>
+            <p class="text-danger">
+              <svg viewBox="0 0 28 22" width="16" height="13" fill="none" stroke="#FF87A2" stroke-width="2" aria-hidden="true" style="vertical-align:middle;">
+                <path d="M14 1L1 21h26z"/><path d="M14 8v5"/><circle cx="14" cy="17" r="1" fill="#FF87A2"/>
+              </svg>
+              Server currently offline — times are stored locally only.
+            </p>
+            <div class="circuit-actions">
+              <button class="js-circuit-restart button is-small" type="button">
+                <svg class="icon icon-restart" viewBox="0 0 20 24" width="20" height="24" fill="#ffffff" aria-hidden="true">
+                  <path d="M10 2a8 8 0 1 1-7.4 5L4 8a6 6 0 1 0 6-4V1L3 4l7 3V2z"/>
+                </svg>
+                Restart
+              </button>
+              <button class="js-circuit-end button is-small" type="button">
+                <svg class="icon icon-flag" viewBox="0 0 23 20" width="23" height="20" fill="#ffffff" aria-hidden="true">
+                  <path d="M1 1v18M1 2h18l-3 4 3 4H1"/>
+                </svg>
+                End
+              </button>
+              <button class="js-circuit-controls button is-small" type="button">
+                <svg class="icon icon-controller" viewBox="0 0 34 22" width="34" height="22" fill="#ffffff" aria-hidden="true">
+                  <path d="M9 4h16a6 6 0 0 1 6 6v2a4 4 0 0 1-7 2.6L22 12h-10l-2 2.6A4 4 0 0 1 3 12v-2a6 6 0 0 1 6-6z"/>
+                </svg>
+                Controls
+              </button>
+            </div>
+            <p class="text-muted">Best lap: not yet recorded.</p>
+          </div>
+        </div>
+
+        <!-- WHISPERS -->
+        <div class="content" data-name="whispers">
+          <div class="content-inner">
+            <h2 class="title">Whispers</h2>
+            <p>Leave a short message floating in the world for the next visitor to find. Keep it kind, keep it short, no slurs.</p>
+            <form class="js-input-group input-group is-message" autocomplete="off">
+              <span class="input-flag" aria-hidden="true">
+                <svg viewBox="0 0 54 36" width="40" height="27" aria-hidden="true">
+                  <rect x="1" y="1" width="18" height="34" fill="#0055A4"/>
+                  <rect x="19" y="1" width="16" height="34" fill="#ffffff"/>
+                  <rect x="35" y="1" width="18" height="34" fill="#EF4135"/>
+                </svg>
+              </span>
+              <input class="input-text js-whisper-input" type="text" maxlength="30" placeholder="Your message here (max 30 characters)" aria-label="Whisper message">
+              <button class="submit has-icon" type="submit" aria-label="Submit whisper">
+                <svg viewBox="0 0 39 38" width="39" height="38" fill="none" stroke="#FFCECA" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 19L37 2 22 37l-5-13z"/>
+                  <path d="M2 19l20 5"/>
+                </svg>
+              </button>
+            </form>
+            <p class="text-muted">Recent whispers appear as little flames dotted around the world. Drive close to read them.</p>
+          </div>
+        </div>
+
+        <!-- BEHIND THE SCENE -->
+        <div class="content" data-name="behindTheScene">
+          <div class="content-inner">
+            <h2 class="title">Behind the scene</h2>
+            <p>This world is built entirely with open web tech. The renderer is Three.js (r183) with the new WebGPU backend and TSL shading language. Physics are handled by Rapier, a fast Rust-based engine compiled to WebAssembly. Audio runs through Howler.js.</p>
+            <p>The display type is Amatic SC, body copy is Nunito, both from Google Fonts. The whole thing is bundled with Vite and weighs in around five megabytes of JavaScript.</p>
+            <h3 class="subtitle">Credits</h3>
+            <ul class="credits">
+              <li>Three.js — the WebGL renderer and TSL</li>
+              <li>Rapier — physics simulation</li>
+              <li>Howler.js — audio playback</li>
+              <li>GSAP — interface motion</li>
+              <li>Amatic SC &amp; Nunito — typography</li>
+            </ul>
+            <p class="text-muted">— Bruno</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="js-modals modals">
+
+  <!-- Discord modal -->
+  <div class="js-modal modal" data-name="discord" aria-hidden="true">
+    <div class="container">
+      <div class="content">
+        <button class="js-close close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+        <div class="title-container">
+          <span class="line left"></span>
+          <svg class="discord-icon" viewBox="0 0 42 42" width="42" height="42" fill="#ffffff" aria-hidden="true">
+            <path d="M35 9c-3-2-6-3-9-3l-1 2c3 1 5 2 7 3-3-1-6-2-9-2s-6 1-9 2c2-1 4-2 7-3l-1-2c-3 0-6 1-9 3-3 5-4 11-4 17 3 2 6 3 9 3l2-3c-2-1-4-2-5-3 1 0 2 1 3 1 4 1 7 1 11 0 1 0 2-1 3-1-1 1-3 2-5 3l2 3c3 0 6-1 9-3 0-6-1-12-4-17z"/>
+          </svg>
+          <h2 class="title">Discord</h2>
+          <span class="line right"></span>
+        </div>
+        <div class="discord-columns">
+          <div class="discord-col">
+            <p class="text-muted">Public server</p>
+            <button class="button" type="button">Join server</button>
+          </div>
+          <div class="discord-col">
+            <p class="text-muted">Private messages</p>
+            <button class="button" type="button">Start chating</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Map modal -->
+  <div class="js-modal modal" data-name="map" aria-hidden="true">
+    <div class="js-map-container map-container">
+      <div class="map-grid" aria-hidden="true"></div>
+      <div class="js-texture texture" aria-hidden="true">
+        <svg viewBox="0 0 800 600" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+          <rect width="800" height="600" fill="#1D1721"/>
+          <path d="M100 500 Q100 200 400 200 Q700 200 700 400 Q700 550 500 550 Q300 550 300 400 Q300 280 450 280" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.3"/>
+          <g fill="#ffffff" opacity="0.15">
+            <circle cx="200" cy="150" r="3"/><circle cx="350" cy="120" r="2"/><circle cx="500" cy="180" r="3"/>
+            <circle cx="650" cy="140" r="2"/><circle cx="150" cy="300" r="2"/><circle cx="600" cy="320" r="3"/>
+            <circle cx="250" cy="450" r="2"/><circle cx="450" cy="420" r="3"/><circle cx="650" cy="480" r="2"/>
+          </g>
+          <rect x="380" y="270" width="40" height="30" fill="#3d2b1a" opacity="0.6"/>
+          <text x="400" y="290" fill="#ffffff" font-size="10" text-anchor="middle" opacity="0.4">platform</text>
+        </svg>
+      </div>
+      <div class="js-player player is-bouncing" aria-hidden="true">
+        <span class="player-dot"></span>
+      </div>
+      <button class="js-close close" type="button" aria-label="Close map">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Circuit end modal -->
+  <div class="js-modal modal" data-name="circuit-end" aria-hidden="true">
+    <div class="container">
+      <div class="content">
+        <button class="js-close close" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </button>
+        <h2 class="title">Race finished</h2>
+        <p>Your time: <strong class="js-race-time">0:00.00</strong></p>
+        <form class="js-input-group input-group is-name-tag" autocomplete="off">
+          <input class="input-text js-name-tag" type="text" maxlength="3" placeholder="AAA" aria-label="Name tag (3 letters)">
+          <button class="submit" type="submit">Submit</button>
+        </form>
+        <div class="circuit-actions">
+          <button class="js-circuit-restart button is-small" type="button">Restart</button>
+          <button class="js-circuit-end button is-small" type="button">End</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ============ NOTIFICATIONS ============ -->
+<div class="js-notifications notifications" aria-live="polite"></div>
+
+<!-- ============ TOUCH BUTTONS (mobile HUD) ============ -->
+<div class="touch-buttons" aria-hidden="true">
+  <div class="overlay"></div>
+  <div class="touch-grid">
+    <button class="touch-btn js-touch-left" type="button" aria-label="Steer left">◀</button>
+    <button class="touch-btn js-touch-right" type="button" aria-label="Steer right">▶</button>
+    <button class="touch-btn js-touch-forward" type="button" aria-label="Accelerate">▲</button>
+    <button class="touch-btn js-touch-back" type="button" aria-label="Reverse">▼</button>
+    <button class="touch-btn js-touch-interact" type="button" aria-label="Interact">✦</button>
+    <button class="touch-btn js-touch-menu" type="button" aria-label="Open menu">☰</button>
+  </div>
+</div>
+
+<!-- ============ LOADER (briefly visible on boot) ============ -->
+<div class="js-loader loader">
+  <div class="loader-inner">
+    <div class="loader-bar"><span></span></div>
+    <p class="text-muted">Loading the world…</p>
+  </div>
+</div>
+</main>
+
+<script src="../../js/bruno-simon/script.js"></script>
+</body>
+</html>

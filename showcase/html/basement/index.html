@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-flip="false">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sample recreation of an interactive studio site — a dark, grid-driven portfolio concept rebuilt as a static design study.">
+  <title>basement.studio — sample recreation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000000'/%3E%3Crect x='3' y='6' width='10' height='4' fill='%23FF4D00'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/basement/style.css">
+</head>
+<body>
+
+  <!-- BSMNT-DOS style boot loader -->
+  <div id="dos-loader" aria-hidden="true">
+    <p class="dos-line">Loading BSMNT-DOS<span class="dos-cursor">_</span></p>
+    <div class="dos-bar"><span></span></div>
+  </div>
+
+  <!-- Fixed top navigation -->
+  <nav class="site-nav" id="site-nav" aria-label="Primary">
+    <div class="grid-layout nav-grid">
+      <a href="#top" class="wordmark nav-col-brand" aria-label="basement.studio — home">
+        <span class="wordmark-text">basement<i>.</i>studio</span>
+      </a>
+      <ul class="nav-links nav-col-links" aria-label="Sections">
+        <li><a href="#top"><span class="actionable">Home</span></a></li>
+        <li><a href="#capabilities"><span class="actionable">Services</span></a></li>
+        <li><a href="#projects"><span class="actionable">Showcase</span></a></li>
+        <li><a href="#footer"><span class="actionable">People</span></a></li>
+        <li><a href="#footer"><span class="actionable">Blog</span></a></li>
+        <li><a href="#clients"><span class="actionable">Lab</span></a></li>
+      </ul>
+      <div class="nav-utils nav-col-utils">
+        <button type="button" class="music-toggle" id="music-toggle" aria-pressed="false" aria-label="Turn music on">
+          <svg viewBox="0 0 22 15" width="22" height="15" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="13" width="2" height="2"></rect>
+            <rect x="5" y="9" width="2" height="6"></rect>
+            <rect x="10" y="5" width="2" height="10"></rect>
+            <rect x="15" y="9" width="2" height="6"></rect>
+            <rect x="20" y="13" width="2" height="2"></rect>
+          </svg>
+          <span class="visually-hidden">Toggle ambience</span>
+        </button>
+        <button type="button" class="nav-contact" id="nav-contact">
+          <span class="actionable">Contact Us</span>
+        </button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="menu-label">Menu</span>
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+        <li><a href="#top">Home</a></li>
+        <li><a href="#capabilities">Services</a></li>
+        <li><a href="#projects">Showcase</a></li>
+        <li><a href="#footer">People</a></li>
+        <li><a href="#footer">Blog</a></li>
+        <li><a href="#clients">Lab</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero canvas: wireframe studio scene drawn on canvas -->
+  <div class="canvas-container" id="hero-canvas-wrap">
+    <canvas id="scene-canvas" aria-hidden="true"></canvas>
+    <div class="hero-frame with-dots" aria-hidden="true">
+      <span class="hero-frame-tag">CANVAS-01 // WIREFRAME OFFICE</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <div class="layout-container" id="layout-container">
+
+      <!-- Hero copy -->
+      <section class="section hero-copy grid-layout" id="top">
+        <h1 class="text-f-h0" data-reveal>We shape brands and build web experiences that hit hard.</h1>
+        <p class="hero-sub text-f-p" data-reveal>An independent interactive studio pairing bold visual identity with engineering that performs at scale.</p>
+      </section>
+
+      <!-- Trusted by -->
+      <section class="section trusted grid-layout" id="clients" aria-labelledby="trusted-title">
+        <h3 class="eyebrow text-f-h3" id="trusted-title" data-reveal>Trusted by Visionaries</h3>
+        <ul class="client-grid">
+          <li class="client-cell"><span>Vercel</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Next.js</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Linear</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Cursor</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Scale</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>World Labs</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Eleven Labs</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Mintlify</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Harvey</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Baseten</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Black Forest Labs</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Profound</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Rox</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Factory</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Until Labs</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Speakeasy</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Xbow</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Krea</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Apollo GraphQL</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Cal.com</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Trunk</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Replicate</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Graphite</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Spiral</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Applied Compute</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Zero Matter</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Solana</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Flox</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>Daylight</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>EDGLRD</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>KidSuper</span><i class="cell-overlay with-diagonal-lines"></i></li>
+          <li class="client-cell"><span>MrBeast</span><i class="cell-overlay with-diagonal-lines"></i></li>
+        </ul>
+      </section>
+
+      <!-- Featured projects: sticky stacking rail -->
+      <section class="section projects" id="projects" aria-labelledby="projects-title">
+        <div class="grid-layout projects-head">
+          <h2 class="text-f-h1" id="projects-title" data-reveal>Featured Projects</h2>
+        </div>
+        <article class="project-card" data-reveal>
+          <div class="project-media media-a" role="img" aria-label="Abstract project artwork for a conference platform"><span class="media-glyph">01</span></div>
+          <div class="project-body">
+            <p class="project-tag text-f-p">Web Platform / Event Identity</p>
+            <p class="project-desc text-f-p">A launch hub for a developer conference — program, speakers and streaming wrapped into one fast surface.</p>
+            <a class="project-link" href="#projects"><span class="actionable">View case study</span></a>
+          </div>
+          <div class="project-title">
+            <h3 class="text-f-h3">Vercel Ship<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M11.1 14.3 4.3 4.3h11.4z"/></svg></span></h3>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <div class="project-media media-b" role="img" aria-label="Abstract project artwork for a hardware brand"><span class="media-glyph">02</span></div>
+          <div class="project-body">
+            <p class="project-tag text-f-p">Brand System / Product Site</p>
+            <p class="project-desc text-f-p">Identity and storefront for a calm-tech device maker — quiet layouts, honest materials, zero clutter.</p>
+            <a class="project-link" href="#projects"><span class="actionable">View case study</span></a>
+          </div>
+          <div class="project-title">
+            <h3 class="text-f-h3">Daylight<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M11.1 14.3 4.3 4.3h11.4z"/></svg></span></h3>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <div class="project-media media-c" role="img" aria-label="Abstract project artwork for a fashion label"><span class="media-glyph">03</span></div>
+          <div class="project-body">
+            <p class="project-tag text-f-p">E-commerce / Art Direction</p>
+            <p class="project-desc text-f-p">A playful drop-based shop for an independent fashion house, built to survive launch-day traffic spikes.</p>
+            <a class="project-link" href="#projects"><span class="actionable">View case study</span></a>
+          </div>
+          <div class="project-title">
+            <h3 class="text-f-h3">KidSuper<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M11.1 14.3 4.3 4.3h11.4z"/></svg></span></h3>
+          </div>
+        </article>
+        <article class="project-card" data-reveal>
+          <div class="project-media media-d" role="img" aria-label="Abstract project artwork for a creator storefront"><span class="media-glyph">04</span></div>
+          <div class="project-body">
+            <p class="project-tag text-f-p">Storefront / Performance Engineering</p>
+            <p class="project-desc text-f-p">Merch commerce at creator scale — checkout tuned for million-viewer moments and zero dropped carts.</p>
+            <a class="project-link" href="#projects"><span class="actionable">View case study</span></a>
+          </div>
+          <div class="project-title">
+            <h3 class="text-f-h3">Shop MrBeast<span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 20 20" width="24" height="24" fill="currentColor"><path d="M11.1 14.3 4.3 4.3h11.4z"/></svg></span></h3>
+          </div>
+        </article>
+      </section>
+
+      <!-- Capabilities -->
+      <section class="section capabilities grid-layout" id="capabilities" aria-labelledby="capabilities-title">
+        <h3 class="eyebrow eyebrow-orange text-f-h3" id="capabilities-title" data-reveal>Capabilities</h3>
+        <div class="capability-grid">
+          <article class="capability" data-reveal>
+            <h4 class="text-f-h4"><a href="#capabilities"><span class="actionable">Websites &amp; Features</span></a></h4>
+            <p class="text-f-p">Design-led engineering for marketing sites and product surfaces, shipped fast and measured honestly.</p>
+            <ul class="chip-row" aria-label="Tags">
+              <li class="chip text-f-p">Next.js</li>
+              <li class="chip text-f-p">Headless CMS</li>
+              <li class="chip text-f-p">Design Systems</li>
+              <li class="chip text-f-p">Performance</li>
+            </ul>
+          </article>
+          <article class="capability" data-reveal>
+            <h4 class="text-f-h4"><a href="#capabilities"><span class="actionable">Visual Branding</span></a></h4>
+            <p class="text-f-p">Identities built to flex — from wordmark to motion language to the tiny details nobody notices twice.</p>
+            <ul class="chip-row" aria-label="Tags">
+              <li class="chip text-f-p">Identity</li>
+              <li class="chip text-f-p">Art Direction</li>
+              <li class="chip text-f-p">Motion</li>
+            </ul>
+          </article>
+          <article class="capability" data-reveal>
+            <h4 class="text-f-h4"><a href="#capabilities"><span class="actionable">IRL Experience Design</span></a></h4>
+            <p class="text-f-p">Installations, stages and physical spaces where pixels meet concrete — designed end to end.</p>
+            <ul class="chip-row" aria-label="Tags">
+              <li class="chip text-f-p">Installations</li>
+              <li class="chip text-f-p">Events</li>
+              <li class="chip text-f-p">Spatial</li>
+            </ul>
+          </article>
+          <article class="capability" data-reveal>
+            <h4 class="text-f-h4"><a href="#capabilities"><span class="actionable">Marketing Execution</span></a></h4>
+            <p class="text-f-p">Campaign sites, drops and launch mechanics that turn attention into measurable outcomes.</p>
+            <ul class="chip-row" aria-label="Tags">
+              <li class="chip text-f-p">Campaigns</li>
+              <li class="chip text-f-p">Landing Pages</li>
+              <li class="chip text-f-p">Analytics</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="section contact-section grid-layout" id="contact-dialog-zone" aria-labelledby="contact-title">
+        <h3 class="eyebrow eyebrow-orange text-f-h3" id="contact-title" data-reveal>Contact</h3>
+        <p class="email-row" data-reveal>
+          <a class="email-link text-f-h1" href="mailto:hello@basement.studio"><span class="actionable">hello@basement.studio</span></a>
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Fullscreen footer -->
+  <footer class="site-footer" id="footer">
+    <div class="grid-layout footer-top">
+      <div class="footer-wordmark" aria-hidden="true">BASEMENT.STUDIO</div>
+    </div>
+    <div class="grid-layout footer-main">
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#top"><span class="actionable">Home</span></a></li>
+          <li><a href="#capabilities"><span class="actionable">Services</span></a></li>
+          <li><a href="#projects"><span class="actionable">Showcase <sup class="count">(25)</sup></span></a></li>
+          <li><a href="#footer"><span class="actionable">People</span></a></li>
+          <li><a href="#footer"><span class="actionable">Blog <sup class="count">(28)</sup></span></a></li>
+          <li><a href="#clients"><span class="actionable">Lab</span></a></li>
+        </ul>
+      </nav>
+      <form class="newsletter" id="newsletter-form" novalidate>
+        <label class="newsletter-blurb text-f-p" for="newsletter-email">Want the basement signal? Join the list and catch everything we ship next.</label>
+        <div class="newsletter-row">
+          <input type="email" id="newsletter-email" name="email" placeholder="YOUR@EMAIL.COM" autocomplete="email" required>
+          <button type="submit" class="newsletter-submit actionable-opacity">Roll Me In →</button>
+        </div>
+        <p class="newsletter-status text-f-p" id="newsletter-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="footer-meta">
+        <ul class="social-list" aria-label="Social links">
+          <li><a href="#footer"><span class="actionable">X</span></a>,</li>
+          <li><a href="#footer"><span class="actionable">Instagram</span></a>,</li>
+          <li><a href="#footer"><span class="actionable">GitHub</span></a>,</li>
+          <li><a href="#footer"><span class="actionable">LinkedIn</span></a></li>
+        </ul>
+        <p class="copyright text-f-p">© basement.studio LLC 2026 all rights reserved — sample design study.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Retro OS contact dialog -->
+  <div class="dialog-backdrop" id="dialog-backdrop"></div>
+  <section class="contact-dialog" id="contact-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-heading" hidden>
+    <form class="dialog-screen" id="contact-form" novalidate>
+      <fieldset>
+        <legend class="legend-chip" id="dialog-heading">CONTACT US</legend>
+        <button type="button" class="legend-close" id="dialog-close" aria-label="Close [ESC]">close</button>
+        <div class="field-row">
+          <label for="cf-name">NAME:</label>
+          <input type="text" id="cf-name" name="name" autocomplete="name">
+        </div>
+        <div class="field-row">
+          <label for="cf-email">EMAIL:*<span class="field-error" id="email-error" role="alert"></span></label>
+          <input type="email" id="cf-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field-row field-grow">
+          <label for="cf-message">MESSAGE:*<span class="field-error" id="message-error" role="alert"></span></label>
+          <textarea id="cf-message" name="message" rows="4" required></textarea>
+        </div>
+        <div class="dialog-footer">
+          <p class="dialog-hint" aria-hidden="true">&gt; AWAITING TRANSMISSION_</p>
+          <button type="submit" class="dialog-submit" id="dialog-submit" disabled>SEND MESSAGE →</button>
+        </div>
+      </fieldset>
+    </form>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="../../js/basement/script.js"></script>
+</body>
+</html>

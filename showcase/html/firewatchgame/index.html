@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Design-faithful study recreation of a wilderness-mystery game landing page: layered parallax key art, amber-on-plum palette, and postcard-style typography. Not affiliated with the original authors.">
+<title>Firewatch — Design Recreation Study</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&family=Noto+Sans+JP:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/firewatchgame/style.css">
+</head>
+<body id="top">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="pine-a" d="M0 0 L15 28 L8 28 L20 54 L10 54 L24 82 L5 82 L5 98 L-5 98 L-5 82 L-24 82 L-10 54 L-20 54 L-8 28 L-15 28 Z"/>
+  </defs>
+</svg>
+
+<nav aria-label="Site">
+  <ul class="navbar-top">
+    <li class="nav-company"><a href="#top">Campo Santo</a></li>
+    <li><a href="#screenshots"><span class="collapse">Quarterly Review</span><span class="reveal">Newsletter</span></a></li>
+    <li><a href="#video"><span class="collapse">Development Blog</span><span class="reveal">Blog</span></a></li>
+    <li class="current" id="nav-game"><a href="#top" aria-current="page">Firewatch</a></li>
+  </ul>
+</nav>
+
+<header id="page">
+  <div id="nonparallax" class="keyart" role="img" aria-label="Stylized dusk over a forested mountain ridge with a fire lookout tower">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="np-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#E8890F"/>
+          <stop offset=".45" stop-color="#FFAF1B"/>
+          <stop offset=".8" stop-color="#FFC94D"/>
+          <stop offset="1" stop-color="#FFD97A"/>
+        </linearGradient>
+      </defs>
+      <rect width="1600" height="900" fill="url(#np-sky)"/>
+      <circle cx="800" cy="330" r="150" fill="#FFE9B8" opacity=".35"/>
+      <circle cx="800" cy="330" r="96" fill="#FFEFC4"/>
+      <polygon points="0,600 140,548 300,586 470,532 640,578 820,520 990,570 1170,528 1350,574 1490,540 1600,578 1600,900 0,900" fill="#F09A2E"/>
+      <g fill="#7E3B0E">
+        <rect x="694" y="404" width="10" height="120"/>
+        <rect x="762" y="404" width="10" height="120"/>
+        <polygon points="676,524 790,524 782,506 684,506"/>
+        <rect x="688" y="430" width="88" height="52"/>
+        <polygon points="678,430 732,382 786,430"/>
+        <rect x="726" y="444" width="12" height="16" fill="#FFD24A"/>
+      </g>
+      <polygon points="0,660 180,608 360,648 540,598 720,650 900,592 1080,646 1260,600 1440,652 1600,610 1600,900 0,900" fill="#B25717"/>
+      <polygon points="0,742 200,686 420,734 640,676 860,738 1080,672 1300,740 1520,684 1600,726 1600,900 0,900" fill="#57230A"/>
+      <polygon points="0,830 260,776 520,830 780,768 1040,832 1300,772 1560,834 1600,820 1600,900 0,900" fill="#210002"/>
+    </svg>
+  </div>
+
+  <div id="parallax" class="keyart">
+    <div class="hero-copy" id="hero-copy">
+      <p class="hero-kicker">A wilderness mystery</p>
+      <h1 class="hero-wordmark">Firewatch</h1>
+      <p class="hero-sub">Wyoming, 1989</p>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="2">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#DE7E0C"/>
+            <stop offset=".4" stop-color="#FFAF1B"/>
+            <stop offset=".78" stop-color="#FFC94D"/>
+            <stop offset="1" stop-color="#FFDA80"/>
+          </linearGradient>
+          <radialGradient id="sun-glow" cx=".5" cy=".5" r=".5">
+            <stop offset="0" stop-color="#FFF3D0" stop-opacity=".9"/>
+            <stop offset=".55" stop-color="#FFE9B8" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#sky-grad)"/>
+        <circle cx="800" cy="322" r="230" fill="url(#sun-glow)"/>
+        <circle cx="800" cy="322" r="94" fill="#FFEFC4"/>
+        <g stroke="#A85B14" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7">
+          <path d="M470 250 q14 -16 28 0 q14 -16 28 0"/>
+          <path d="M1090 210 q11 -13 22 0 q11 -13 22 0"/>
+          <path d="M1180 292 q9 -11 18 0 q9 -11 18 0"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="5">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <polygon points="0,712 140,664 290,700 450,650 620,694 800,642 970,688 1140,654 1320,696 1470,660 1600,700 1600,900 0,900" fill="#F5A93C" opacity=".9"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="11">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <polygon points="0,648 120,596 260,634 420,568 580,628 740,560 910,626 1070,572 1250,632 1430,578 1600,636 1600,900 0,900" fill="#DE8A26"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="16">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <polygon points="0,594 160,534 330,580 510,508 690,572 860,500 1040,566 1220,512 1400,574 1600,524 1600,900 0,900" fill="#C56F1C"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="26">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g fill="#8F4413">
+          <rect x="404" y="428" width="11" height="130"/>
+          <rect x="474" y="428" width="11" height="130"/>
+          <polygon points="380,558 509,558 500,538 389,538"/>
+          <rect x="396" y="458" width="96" height="56"/>
+          <polygon points="386,458 444,406 502,458"/>
+          <rect x="408" y="470" width="16" height="20" fill="#FFD24A"/>
+          <rect x="464" y="470" width="16" height="20" fill="#FFD24A"/>
+        </g>
+        <line x1="444" y1="406" x2="444" y2="382" stroke="#8F4413" stroke-width="5"/>
+        <circle cx="444" cy="379" r="5" fill="#FFD24A"/>
+        <polygon points="0,542 180,486 360,530 560,472 740,526 930,464 1110,522 1300,476 1480,530 1600,490 1600,900 0,900" fill="#B25717"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="36">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g fill="#7E3B0E">
+          <use href="#pine-a" transform="translate(90 448) scale(1.1)"/>
+          <use href="#pine-a" transform="translate(230 474) scale(.9)"/>
+          <use href="#pine-a" transform="translate(360 444) scale(1.25)"/>
+          <use href="#pine-a" transform="translate(520 478) scale(1)"/>
+          <use href="#pine-a" transform="translate(660 450) scale(1.3)"/>
+          <use href="#pine-a" transform="translate(830 476) scale(.95)"/>
+          <use href="#pine-a" transform="translate(960 446) scale(1.2)"/>
+          <use href="#pine-a" transform="translate(1120 480) scale(1)"/>
+          <use href="#pine-a" transform="translate(1260 448) scale(1.35)"/>
+          <use href="#pine-a" transform="translate(1430 474) scale(1.05)"/>
+          <use href="#pine-a" transform="translate(1550 452) scale(1.15)"/>
+        </g>
+        <rect y="528" width="1600" height="372" fill="#7E3B0E"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="49">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g fill="#57230A">
+          <use href="#pine-a" transform="translate(60 508) scale(1.5)"/>
+          <use href="#pine-a" transform="translate(260 544) scale(1.2)"/>
+          <use href="#pine-a" transform="translate(430 504) scale(1.7)"/>
+          <use href="#pine-a" transform="translate(640 548) scale(1.3)"/>
+          <use href="#pine-a" transform="translate(820 506) scale(1.65)"/>
+          <use href="#pine-a" transform="translate(1020 546) scale(1.25)"/>
+          <use href="#pine-a" transform="translate(1200 508) scale(1.6)"/>
+          <use href="#pine-a" transform="translate(1400 542) scale(1.35)"/>
+          <use href="#pine-a" transform="translate(1560 510) scale(1.55)"/>
+        </g>
+        <rect y="612" width="1600" height="288" fill="#57230A"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="69">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g fill="#381106">
+          <use href="#pine-a" transform="translate(120 576) scale(2.1)"/>
+          <use href="#pine-a" transform="translate(420 620) scale(1.7)"/>
+          <use href="#pine-a" transform="translate(700 568) scale(2.3)"/>
+          <use href="#pine-a" transform="translate(1000 616) scale(1.75)"/>
+          <use href="#pine-a" transform="translate(1290 572) scale(2.15)"/>
+          <use href="#pine-a" transform="translate(1540 612) scale(1.85)"/>
+        </g>
+        <rect y="730" width="1600" height="170" fill="#381106"/>
+      </svg>
+    </div>
+
+    <div class="keyart_layer parallax" data-speed="100">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+        <g fill="#210002">
+          <use href="#pine-a" transform="translate(180 640) scale(3.1)"/>
+          <use href="#pine-a" transform="translate(760 676) scale(2.4)"/>
+          <use href="#pine-a" transform="translate(1380 632) scale(3.3)"/>
+        </g>
+        <rect y="838" width="1600" height="62" fill="#210002"/>
+      </svg>
+    </div>
+
+    <div class="fireflies" id="fireflies" aria-hidden="true"></div>
+    <div id="keyart-scrim"></div>
+  </div>
+</header>
+
+<div id="maincontain">
+  <main id="main">
+
+    <section class="section buy" aria-labelledby="buy-heading">
+      <h2 class="nobackground" id="buy-heading"><span>Available now for $19.99</span></h2>
+      <ul class="links smalllinks gridwithicons">
+        <li class="link steam">
+          <a href="http://store.steampowered.com/app/383870" target="_blank" rel="noopener">
+            <h4 class="banner"><span class="twolines">
+              <svg class="buyicon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="4" y="6" width="24" height="16" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 27h8M16 22v5" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+              Windows · Mac · Linux
+            </span></h4>
+          </a>
+        </li>
+        <li class="link ps4">
+          <a href="https://store.playstation.com/en-us/search/firewatch" target="_blank" rel="noopener">
+            <h4 class="banner"><span class="oneline">
+              <svg class="buyicon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M10 12h12a5 5 0 0 1 5 5v3a4 4 0 0 1-4 4c-2 0-3-1-4.5-2h-5C12 23 11 24 9 24a4 4 0 0 1-4-4v-3a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 17h3M21.5 17h3M23 14.8v4.4" stroke="currentColor" stroke-width="2.2"/></svg>
+              PlayStation 4
+            </span></h4>
+          </a>
+        </li>
+      </ul>
+      <ul class="links smalllinks gridwithicons">
+        <li class="link switch">
+          <a href="https://www.nintendo.com/games/detail/firewatch-switch" target="_blank" rel="noopener">
+            <h4 class="banner"><span class="oneline">
+              <svg class="buyicon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="8" y="4" width="16" height="24" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.4"/><line x1="15" y1="4" x2="15" y2="28" stroke="currentColor" stroke-width="2.4"/><circle cx="11.6" cy="10" r="1.6" fill="currentColor"/><circle cx="19.8" cy="22" r="1.6" fill="currentColor"/></svg>
+              Nintendo Switch
+            </span></h4>
+          </a>
+        </li>
+        <li class="link xbone">
+          <a href="https://www.microsoft.com/store/p/firewatch/bqqkg9h2stc0" target="_blank" rel="noopener">
+            <h4 class="banner"><span class="oneline">
+              <svg class="buyicon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M6 13l3-6h14l3 6v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="11" cy="17" r="1.7" fill="currentColor"/><circle cx="21" cy="17" r="1.7" fill="currentColor"/><path d="M9 13h14" stroke="currentColor" stroke-width="2.2"/></svg>
+              Xbox One
+            </span></h4>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section video" id="video" aria-labelledby="video-heading">
+      <h2 class="visually-hidden" id="video-heading">Launch trailer</h2>
+      <a class="videocontain" href="https://www.youtube-nocookie.com/watch?v=cXWlgP5hZzc" target="_blank" rel="noopener" aria-label="Watch the launch trailer on YouTube (opens in a new tab)">
+        <svg class="video-poster" viewBox="0 0 900 506" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="vid-sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#C56F1C"/>
+              <stop offset=".55" stop-color="#F09A2E"/>
+              <stop offset="1" stop-color="#FFAF1B"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="506" fill="url(#vid-sky)"/>
+          <circle cx="450" cy="240" r="70" fill="#FFEFC4" opacity=".9"/>
+          <polygon points="0,330 120,292 260,318 420,280 580,320 740,284 900,322 900,506 0,506" fill="#8F4413"/>
+          <g fill="#57230A">
+            <use href="#pine-a" transform="translate(140 268) scale(1.1)"/>
+            <use href="#pine-a" transform="translate(700 262) scale(1.2)"/>
+            <use href="#pine-a" transform="translate(810 272) scale(1)"/>
+          </g>
+          <g fill="#210002">
+            <rect x="392" y="196" width="7" height="86"/>
+            <rect x="441" y="196" width="7" height="86"/>
+            <polygon points="376,282 464,282 458,270 382,270"/>
+            <rect x="384" y="212" width="72" height="40"/>
+            <polygon points="376,212 420,176 464,212"/>
+            <rect x="398" y="222" width="12" height="14" fill="#FFD24A"/>
+            <rect x="430" y="222" width="12" height="14" fill="#FFD24A"/>
+            <polygon points="0,430 200,392 400,428 600,386 800,430 900,404 900,506 0,506"/>
+          </g>
+        </svg>
+        <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><polygon points="18,14 36,24 18,34" fill="#210002"/></svg></span>
+        <span class="video-caption">Watch the launch trailer</span>
+      </a>
+    </section>
+
+    <section class="section description" aria-labelledby="desc-lede">
+      <h5 id="desc-lede">A Wyoming-wilderness mystery where your only link to the world is a voice on a handheld radio.</h5>
+      <div class="columntext">
+        <p class="left">The year is 1989. You are Henry, a fire lookout stationed on a mountaintop above the Shoshone National Forest. A hot, dry summer has everyone on edge, watching for smoke on the horizon.</p>
+        <p>Your supervisor, Delilah, is always in touch over the radio — she is your only contact with the life you left behind. But when something strange pulls you away from your tower, you explore an unknown wilderness and face choices that can build or destroy the one relationship you have.</p>
+      </div>
+    </section>
+
+    <section class="section internallinks" aria-label="More information">
+      <ul class="links smalllinks dim">
+        <li><a href="#screenshots"><h4 class="banner"><span class="oneline">Screens &amp; Trailers</span></h4></a></li>
+        <li><a href="https://www.firewatchgame.com/about" target="_blank" rel="noopener"><h4 class="banner"><span class="oneline">Firewatch FAQ</span></h4></a></li>
+      </ul>
+      <ul class="links smalllinks dim">
+        <li><a href="https://library.panic.com/firewatch/" target="_blank" rel="noopener"><h4 class="banner"><span class="oneline">Tech Support</span></h4></a></li>
+        <li><a href="https://www.firewatchgame.com/about#streaming" target="_blank" rel="noopener"><h4 class="banner"><span class="oneline">Streaming &amp; Let&rsquo;s Plays</span></h4></a></li>
+      </ul>
+    </section>
+
+    <section class="section screenshots" id="screenshots" aria-label="Screenshots">
+      <ul class="thumbnails">
+        <li>
+          <a href="#shot-1" aria-label="Open screenshot: lookout tower on a ridge at dusk">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">
+              <rect width="800" height="500" fill="#FFAF1B"/>
+              <circle cx="400" cy="210" r="58" fill="#FFEFC4"/>
+              <polygon points="0,300 110,264 240,290 380,252 540,292 690,256 800,292 800,500 0,500" fill="#C56F1C"/>
+              <g fill="#57230A">
+                <rect x="196" y="216" width="6" height="70"/>
+                <rect x="238" y="216" width="6" height="70"/>
+                <rect x="188" y="228" width="64" height="34"/>
+                <polygon points="182,228 220,198 258,228"/>
+                <rect x="204" y="236" width="10" height="12" fill="#FFD24A"/>
+                <rect x="226" y="236" width="10" height="12" fill="#FFD24A"/>
+              </g>
+              <g fill="#381106">
+                <use href="#pine-a" transform="translate(80 330) scale(1.4)"/>
+                <use href="#pine-a" transform="translate(320 344) scale(1.2)"/>
+                <use href="#pine-a" transform="translate(560 328) scale(1.45)"/>
+                <use href="#pine-a" transform="translate(740 350) scale(1.2)"/>
+              </g>
+              <rect y="430" width="800" height="70" fill="#210002"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="#shot-2" aria-label="Open screenshot: still lake at first light">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="lake-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#E8890F"/>
+                  <stop offset="1" stop-color="#FFD97A"/>
+                </linearGradient>
+                <linearGradient id="lake-water" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#DE8A26"/>
+                  <stop offset="1" stop-color="#8F4413"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="310" fill="url(#lake-sky)"/>
+              <circle cx="560" cy="180" r="46" fill="#FFEFC4"/>
+              <polygon points="0,270 140,232 300,262 460,222 620,260 780,230 800,244 800,310 0,310" fill="#8F4413"/>
+              <rect y="310" width="800" height="190" fill="url(#lake-water)"/>
+              <ellipse cx="560" cy="352" rx="44" ry="9" fill="#FFE9B8" opacity=".65"/>
+              <g stroke="#F5A93C" stroke-width="3" opacity=".55">
+                <line x1="120" y1="370" x2="300" y2="370"/>
+                <line x1="360" y1="402" x2="600" y2="402"/>
+                <line x1="200" y1="436" x2="420" y2="436"/>
+              </g>
+              <path d="M300 340 q60 18 130 0 l-14 16 q-52 12 -104 0 z" fill="#210002"/>
+              <rect y="480" width="800" height="20" fill="#210002"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="#shot-3" aria-label="Open screenshot: sunlit trail through tall pines">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">
+              <rect width="800" height="500" fill="#F09A2E"/>
+              <polygon points="330,0 470,0 560,500 240,500" fill="#FFC94D" opacity=".8"/>
+              <g fill="#57230A">
+                <use href="#pine-a" transform="translate(120 -20) scale(2.4)"/>
+                <use href="#pine-a" transform="translate(280 -40) scale(2)"/>
+                <use href="#pine-a" transform="translate(520 -36) scale(2.1)"/>
+                <use href="#pine-a" transform="translate(690 -16) scale(2.5)"/>
+              </g>
+              <polygon points="330,500 400,300 430,300 500,500" fill="#DE8A26"/>
+              <polygon points="380,500 415,380 425,380 450,500" fill="#F5A93C"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="#shot-4" aria-label="Open screenshot: night sky over the lookout">
+            <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#12001E"/>
+                  <stop offset="1" stop-color="#5A1715"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="500" fill="url(#night-sky)"/>
+              <circle cx="600" cy="120" r="40" fill="#FFEFC4"/>
+              <circle cx="586" cy="112" r="38" fill="#3A1024" opacity=".55"/>
+              <g fill="#FFE9B8">
+                <circle cx="90" cy="60" r="2"/><circle cx="170" cy="140" r="1.5"/>
+                <circle cx="260" cy="50" r="2.5"/><circle cx="330" cy="120" r="1.5"/>
+                <circle cx="420" cy="80" r="2"/><circle cx="500" cy="150" r="1.5"/>
+                <circle cx="700" cy="200" r="2"/><circle cx="120" cy="210" r="1.5"/>
+                <circle cx="380" cy="190" r="1.5"/><circle cx="660" cy="60" r="1.5"/>
+              </g>
+              <polygon points="0,340 160,300 330,332 500,288 670,330 800,296 800,500 0,500" fill="#210002"/>
+              <g fill="#210002">
+                <rect x="392" y="252" width="5" height="60"/>
+                <rect x="428" y="252" width="5" height="60"/>
+                <rect x="386" y="262" width="54" height="28"/>
+                <polygon points="380,262 413,238 446,262"/>
+                <rect x="398" y="270" width="9" height="11" fill="#FFD24A"/>
+                <rect x="419" y="270" width="9" height="11" fill="#FFD24A"/>
+              </g>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section pressquote big" aria-label="Press quote">
+      <h2>&ldquo;As visually striking as its unique premise.&rdquo;</h2>
+      <h3>Entertainment Weekly</h3>
+    </section>
+
+    <section class="section support" aria-label="Support">
+      <ul class="supportlinks smalllinks dim">
+        <li class="link techsupport">
+          <a href="https://library.panic.com/firewatch/" target="_blank" rel="noopener"><h4 class="banner"><span class="oneline">Tech Support</span></h4></a>
+        </li>
+        <li class="link streaming">
+          <a href="https://www.firewatchgame.com/about#streaming" target="_blank" rel="noopener"><h4 class="banner"><span class="oneline">Streaming &amp; Let&rsquo;s Plays</span></h4></a>
+        </li>
+      </ul>
+    </section>
+
+    <div class="japan-block">
+      <a href="https://www.firewatchgame.com/jp/" lang="ja" target="_blank" rel="noopener">日本語に関する情報</a>
+    </div>
+  </main>
+
+  <footer class="section copyright">
+    <p>© <span id="year">2026</span> Campo Santo &amp; Panic. A design-recreation study of the official game page.</p>
+    <p>Firewatch and the Nintendo Switch are trademarks of their respective owners.</p>
+    <p>Built as an original CSS/SVG homage — no assets from the live site.</p>
+    <ul class="companies companylinks" aria-label="Publishers">
+      <li class="campo">
+        <a href="http://www.camposanto.com" target="_blank" rel="noopener">
+          <h1><span>Campo<br>Santo</span></h1>
+        </a>
+      </li>
+      <li class="panic">
+        <a href="https://panic.com" target="_blank" rel="noopener">
+          <h1><span>Panic</span></h1>
+        </a>
+      </li>
+    </ul>
+  </footer>
+</div>
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer" hidden>
+  <button type="button" class="lb-close" aria-label="Close viewer">&times;</button>
+  <button type="button" class="lb-prev" aria-label="Previous screenshot">&#8249;</button>
+  <figure class="lb-stage"></figure>
+  <button type="button" class="lb-next" aria-label="Next screenshot">&#8250;</button>
+  <div class="lb-meta">
+    <p class="lb-caption"></p>
+    <p class="lb-counter"></p>
+  </div>
+</div>
+
+<script src="../../js/firewatchgame/script.js"></script>
+</body>
+</html>

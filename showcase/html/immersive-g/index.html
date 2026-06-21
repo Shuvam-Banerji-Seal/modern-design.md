@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Showcase recreation of the Immersive Garden portfolio site — a monochrome, WebGL-driven single-page experience built with Three.js, GSAP and a smooth-scroll loop.">
+  <title>Immersive Garden — Showcase Recreation</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23030303' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23030303'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tinos:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/immersive-g/style.css">
+  <script>document.documentElement.classList.replace('no-js','js');</script>
+</head>
+<body class="lock-scroll">
+
+  <!-- ============================================================
+       Intro loader — full-screen preloader (z-index 1010)
+       ============================================================ -->
+  <div class="introLoader main lockScroll darkBg" id="intro-loader" aria-hidden="true">
+    <div class="introLoader__bg"></div>
+    <div class="introLoader__wrapper gridWrapper">
+      <a class="introLoader__logo" href="#top" tabindex="-1" aria-hidden="true">
+        <span class="wordmark wordmark--sweep">Immersive&nbsp;Garden</span>
+      </a>
+      <div class="introLoader__progressWrapper">
+        <p class="introLoader__progress"><span id="loader-progress">00</span>%</p>
+        <span class="introLoader__line"><span class="introLoader__lineFill" id="loader-bar"></span></span>
+      </div>
+      <p class="introLoader__baseline" id="loader-baseline">A studio for innovative digital experiences.</p>
+      <p class="introLoader__scrollDown" id="loader-scrolldown">Scroll down</p>
+    </div>
+  </div>
+
+  <!-- Fixed full-bleed WebGL canvas -->
+  <canvas class="webglApp" id="webgl" aria-hidden="true"></canvas>
+
+  <!-- ============================================================
+       Header — fixed nav
+       ============================================================ -->
+  <header class="headerBlock" id="header">
+    <a class="headerBlock__logo" href="#top" aria-label="Immersive Garden — back to top">
+      <svg class="headerBlock__logoMark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="12.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <ellipse cx="16" cy="16" rx="5.5" ry="12.5" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="16" cy="16" r="3.2" fill="currentColor"/>
+      </svg>
+      <span class="wordmark">Immersive&nbsp;Garden</span>
+    </a>
+
+    <nav class="headerBlock__nav" aria-label="Primary">
+      <ul>
+        <li><a class="basicButton" href="#work">Projects</a></li>
+        <li><a class="basicButton" href="#approach">The studio</a></li>
+        <li><a class="basicButton" href="#footer">Contact</a></li>
+      </ul>
+    </nav>
+
+    <button class="sound soundWrapper" id="sound-toggle" type="button" aria-pressed="false" data-cursor="Click to enable sound">
+      <canvas class="circles" id="sound-canvas" width="120" height="120" aria-hidden="true"></canvas>
+      <span class="sound__dot" aria-hidden="true"></span>
+      <span class="sound__labels" aria-hidden="true">
+        <span class="sound__label sound__label--off is-active">Off</span>
+        <span class="sound__label sound__label--on">On</span>
+      </span>
+      <span class="visually-hidden">Toggle ambient sound</span>
+    </button>
+
+    <button class="headerBlock__burger" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-overlay">
+      <span></span><span></span>
+      <span class="visually-hidden">Open menu</span>
+    </button>
+  </header>
+
+  <!-- Fullscreen menu overlay (mobile / burger) -->
+  <nav class="menuOverlay" id="menu-overlay" aria-hidden="true">
+    <ul class="menuOverlay__list">
+      <li><a class="menuOverlay__link" href="#work">Projects</a></li>
+      <li><a class="menuOverlay__link" href="#approach">The studio</a></li>
+      <li><a class="menuOverlay__link" href="#mission">Mission</a></li>
+      <li><a class="menuOverlay__link" href="#footer">Contact</a></li>
+    </ul>
+    <p class="menuOverlay__meta">Paris — 75010<br>inquiries@immersive-g.com</p>
+  </nav>
+
+  <!-- ============================================================
+       Main content
+       ============================================================ -->
+  <main class="mainContent" id="main">
+
+    <!-- Hero -->
+    <section class="hero gridWrapper" id="top">
+      <h1 class="hero__text1" id="hero-title" data-split>
+        <span class="hero__line">We craft immersive</span>
+        <span class="hero__line">digital experiences</span>
+        <span class="hero__line">for brands</span>
+        <span class="hero__line">with vision.</span>
+      </h1>
+      <p class="hero__scroll" id="hero-scroll"><span class="hero__scrollText">Scroll</span><span class="hero__scrollLine" aria-hidden="true"></span></p>
+    </section>
+
+    <!-- Project 01 -->
+    <section class="projectSection" id="work" aria-labelledby="p1-name">
+      <div class="gridWrapper projectBlock" data-project>
+        <figure class="mediaBlock width__7 position__1" data-reveal data-cursor="View case study">
+          <div class="mediaBlock__frame frame-landscape">
+            <div class="tile-art tile-art--orbit" role="img" aria-label="Abstract generative artwork of concentric orbital rings">
+              <svg class="tile-art__rings" viewBox="0 0 400 400" aria-hidden="true">
+                <g class="spin-slow" fill="none" stroke="#030303" stroke-opacity=".28">
+                  <circle cx="200" cy="200" r="60"/>
+                  <circle cx="200" cy="200" r="105" stroke-dasharray="4 10"/>
+                  <circle cx="200" cy="200" r="150"/>
+                  <circle cx="200" cy="200" r="192" stroke-dasharray="2 14"/>
+                </g>
+                <circle class="orbit-dot" cx="305" cy="200" r="5" fill="#030303"/>
+              </svg>
+            </div>
+          </div>
+          <figcaption class="mediaBlock__caption">
+            <span class="mediaBlock__name" id="p1-name">Maison Lumière</span>
+            <span class="mediaBlock__type">Web Experience</span>
+            <span class="mediaBlock__index">01</span>
+          </figcaption>
+        </figure>
+
+        <div class="mediaBlock textOnly width__4 position__9 offsetY__center" data-reveal>
+          <p class="type">Case study</p>
+          <h2 class="mediaBlock__heading">A maison of light, rebuilt in the browser.</h2>
+          <p class="mediaBlock__specs">Design · Tech · 3D</p>
+          <p class="mediaBlock__year">2024</p>
+        </div>
+
+        <figure class="mediaBlock width__3 position__2 offsetY__negative" data-reveal data-cursor="View case study">
+          <div class="mediaBlock__frame frame-portrait">
+            <div class="tile-art tile-art--waves" role="img" aria-label="Abstract artwork of layered horizontal waves"></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Text block: Our approach -->
+    <section class="textBlock align--center" id="approach">
+      <div class="textBlock__inner">
+        <p class="textBlock__text textBlock__text--1" data-reveal>Our approach</p>
+        <h2 class="textBlock__text textBlock__text--2" data-split-lines>
+          <div class="line"><span class="line__inner">Strategy, design and technology</span></div>
+          <div class="line"><span class="line__inner">moving as one. We shape stories</span></div>
+          <div class="line"><span class="line__inner">that people can step inside.</span></div>
+        </h2>
+      </div>
+    </section>
+
+    <!-- Project 02 -->
+    <section class="projectSection" aria-labelledby="p2-name">
+      <div class="gridWrapper projectBlock" data-project>
+        <div class="mediaBlock textOnly width__4 position__1 offsetY__center" data-reveal>
+          <p class="type">Case study</p>
+          <h2 class="mediaBlock__heading" id="p2-name">Atelier Sept — seven rooms, one continuous shop.</h2>
+          <p class="mediaBlock__specs">Design · Tech · E-shop</p>
+          <p class="mediaBlock__year">2023</p>
+        </div>
+
+        <figure class="mediaBlock width__8 position__5" data-reveal data-cursor="View case study">
+          <div class="mediaBlock__frame frame-landscape">
+            <div class="tile-art tile-art--mesh" role="img" aria-label="Abstract artwork of a fine grid with a glowing node">
+              <span class="tile-art__orb" aria-hidden="true"></span>
+            </div>
+          </div>
+          <figcaption class="mediaBlock__caption">
+            <span class="mediaBlock__name">Atelier Sept</span>
+            <span class="mediaBlock__type">E-Shop</span>
+            <span class="mediaBlock__index">02</span>
+          </figcaption>
+        </figure>
+
+        <figure class="mediaBlock width__3 position__9 offsetY__positive" data-reveal data-cursor="View case study">
+          <div class="mediaBlock__frame frame-portrait">
+            <div class="tile-art tile-art--strata" role="img" aria-label="Abstract artwork of drifting diagonal strata"></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Text block: Our mission -->
+    <section class="textBlock align--center" id="mission">
+      <div class="textBlock__inner">
+        <p class="textBlock__text textBlock__text--1" data-reveal>Our mission</p>
+        <h2 class="textBlock__text textBlock__text--2" data-split-lines>
+          <div class="line"><span class="line__inner">To blur the line between</span></div>
+          <div class="line"><span class="line__inner">the physical and the digital,</span></div>
+          <div class="line"><span class="line__inner">one project at a time.</span></div>
+        </h2>
+      </div>
+    </section>
+
+    <!-- Project 03 -->
+    <section class="projectSection" aria-labelledby="p3-name">
+      <div class="gridWrapper projectBlock" data-project>
+        <figure class="mediaBlock width__6 position__2" data-reveal data-cursor="View case study">
+          <div class="mediaBlock__frame frame-landscape">
+            <div class="tile-art tile-art--aurora" role="img" aria-label="Abstract monochrome aurora of sweeping grey light"></div>
+          </div>
+          <figcaption class="mediaBlock__caption">
+            <span class="mediaBlock__name" id="p3-name">Horloger Royal</span>
+            <span class="mediaBlock__type">Digital Flagship</span>
+            <span class="mediaBlock__index">03</span>
+          </figcaption>
+        </figure>
+
+        <div class="mediaBlock textOnly width__3 position__9 offsetY__center" data-reveal>
+          <p class="type">Case study</p>
+          <h2 class="mediaBlock__heading">Watchmaking mechanics, rendered live at sixty frames.</h2>
+          <p class="mediaBlock__specs">Design · Tech · NFT · 3D</p>
+          <p class="mediaBlock__year">2025</p>
+        </div>
+
+        <figure class="mediaBlock width__4 position__8 offsetY__negative" data-reveal data-cursor="View case study">
+          <div class="mediaBlock__frame frame-portrait">
+            <div class="tile-art tile-art--grid" role="img" aria-label="Abstract artwork of vertical bars fading upward"></div>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       Footer — true-black WebGL-style panel doubling as directory
+       ============================================================ -->
+  <footer class="footer darkBg" id="footer">
+    <div class="footer__webgl" aria-hidden="true"></div>
+
+    <div class="footer__projects">
+      <div class="footer__projectsCtaWrapper">
+        <a class="underlinedButton underlinedButton--largeFooterBg" href="#work" data-after="(51)" data-cursor="Browse archive">
+          See all projects
+          <span class="underlinedButton__line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__contacts">
+      <a class="footer__email" href="mailto:inquiries@immersive-g.com" data-cursor="Write us">inquiries@immersive-g.com</a>
+
+      <div class="newsletter">
+        <button class="basicButton basicButton--pill newsletter__open" id="newsletter-open" type="button" aria-expanded="false" aria-controls="newsletter-form">Newsletter</button>
+        <form class="newsletter__form" id="newsletter-form" hidden novalidate>
+          <label class="visually-hidden" for="newsletter-email">Email address</label>
+          <input class="newsletter__input" id="newsletter-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required>
+          <button class="basicButton" type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter__done" id="newsletter-done" hidden>Thank you — talk soon.</p>
+      </div>
+
+      <address class="footer__address">
+        14 avenue Claude Vellefaux<br>
+        75010 Paris
+      </address>
+
+      <ul class="footer__networks">
+        <li><a class="basicButton" href="https://x.com/Immersive_g" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a class="basicButton" href="https://www.instagram.com/immersive_g/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a class="basicButton" href="https://www.linkedin.com/company/immersive-garden" target="_blank" rel="noopener noreferrer">Linkedin</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Fixed all-projects button -->
+  <a class="projectsBttn" id="projects-bttn" href="#work" data-cursor="All work">
+    <span class="projectsBttn__label">See all projects</span>
+    <span class="wrapper__icon" aria-hidden="true">
+      <svg viewBox="0 0 25 45" width="12" height="22" focusable="false">
+        <path d="M12.5 4v34M4.5 30l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+  </a>
+
+  <!-- Scroll cursor — dot field riding the page edge -->
+  <div class="scrollCursor" aria-hidden="true">
+    <div class="dots dots__default" id="dots-default"></div>
+    <div class="dots dots__fast" id="dots-fast"></div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor" aria-hidden="true">
+    <span class="cursor__ease" id="cursor-ease"></span>
+    <span class="cursor__follow" id="cursor-follow"></span>
+    <span class="cursor__text" id="cursor-text"></span>
+  </div>
+
+  <!-- ============================================================
+       Libraries (CDN) + app script — defer preserves order
+       ============================================================ -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="../../js/immersive-g/script.js" defer></script>
+</body>
+</html>

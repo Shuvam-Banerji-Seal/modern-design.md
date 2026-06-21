@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="is-desktop">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lusion — crafting immersive digital experiences</title>
+  <meta name="description" content="A standalone recreation of the Lusion creative-studio homepage: real-time 3D, motion design, and immersive web craft in a single page." />
+  <meta name="theme-color" content="#000000" />
+  <meta name="color-scheme" content="dark light" />
+
+  <!-- Fonts: Aeonik is self-hosted on the original site and not on Google Fonts.
+       We load Space Grotesk (geometric humanist, closest Google substitute) and
+       IBM Plex Mono (the original mono family) so the page renders. The CSS still
+       spells "Aeonik" / "IBMPlexMono" / "LusionMono" as primary families. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Three.js r158 — the engine version advertised on the live <canvas> -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r158/three.min.js" defer></script>
+
+  <link rel="stylesheet" href="../../css/lusion/style.css" />
+</head>
+<body class="is-white-bg is-loading">
+
+  <!-- Preloader: full-viewport black panel with an odometer-style counter -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-percent">
+        <span class="preloader-percent-digit" id="preloader-digit">0</span>
+        <span class="preloader-percent-symbol">%</span>
+      </div>
+      <div class="preloader-label">Loading the experience</div>
+      <div class="preloader-cross cross" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Fixed WebGL canvas — sits behind the DOM, exactly like the live site -->
+  <canvas id="webgl-canvas" class="webgl-canvas" data-engine="three.js r158" aria-hidden="true"></canvas>
+
+  <!-- Page-transition overlay (Astro view-transition hook) -->
+  <div id="transition-overlay" class="transition-overlay" aria-hidden="true"></div>
+
+  <!-- Skip link (accessibility) -->
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- ===================== HEADER ===================== -->
+  <header id="site-header" class="site-header">
+    <div id="header-background" class="header-background"></div>
+
+    <a id="header-logo" class="header-logo" href="#hero" aria-label="Go to home page">
+      <span class="wordmark">lusion</span>
+    </a>
+
+    <div id="header-center" class="header-center" aria-hidden="true"></div>
+
+    <div id="header-right" class="header-right">
+      <a id="header-right-talk-btn" class="btn-pill btn-pill--talk" href="#contact">
+        <span class="btn-pill__dot" aria-hidden="true"></span>
+        <span class="btn-pill__label">Let's talk</span>
+      </a>
+      <button id="header-menu-btn" class="btn-pill btn-pill--menu" type="button"
+              aria-expanded="false" aria-controls="menu-panel">
+        <span class="btn-pill__label">Menu</span>
+      </button>
+      <button id="header-right-sound-btn" class="header-sound-btn" type="button"
+              aria-pressed="false" aria-label="Toggle ambient sound">
+        <canvas class="sound-bars" id="sound-bars-canvas" width="28" height="28" aria-hidden="true"></canvas>
+      </button>
+      <a class="header-labs" href="#labs">Labs</a>
+    </div>
+  </header>
+
+  <!-- ===================== MENU PANEL ===================== -->
+  <nav id="menu-panel" class="menu-panel" aria-hidden="true">
+    <ul id="header-menu-links" class="menu-links">
+      <li><a class="menu-link" href="#hero">Home</a></li>
+      <li><a class="menu-link" href="#featured">Work</a></li>
+      <li><a class="menu-link" href="#projects">Projects</a></li>
+      <li><a class="menu-link" href="#approach">Approach</a></li>
+      <li><a class="menu-link" href="#contact">Contact</a></li>
+    </ul>
+    <button id="menu-close" class="menu-close" type="button" aria-label="Close menu">
+      <span class="cross" aria-hidden="true"></span>
+    </button>
+  </nav>
+
+  <main id="main">
+
+    <!-- ===================== HERO ===================== -->
+    <section id="hero" class="section section--hero" data-section="hero">
+      <div class="hero-content">
+        <h1 class="hero-title" data-split="chars">Designing worlds beyond the screen</h1>
+        <div class="home-hero-scroll-container-cross cross" aria-hidden="true"></div>
+        <div class="hero-scroll-indicator">
+          <span class="hero-scroll-label">Continue to scroll</span>
+          <svg class="hero-scroll-arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 4v16M6 14l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5"
+                  stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURED ===================== -->
+    <section id="featured" class="section section--featured" data-section="featured">
+      <div class="grid">
+        <div class="featured-headline">
+          <h2 class="display-h4" data-split="words">Bold ideas, brought to life</h2>
+        </div>
+        <div class="featured-body">
+          <p class="lead">
+            We craft interactive experiences where real-time 3D, sound
+            design, and engineering meet — work built for the browser, tuned
+            for the people who use it.
+          </p>
+          <a href="#approach" class="inline-cta">
+            <span class="inline-cta__dot" aria-hidden="true"></span>
+            <span class="inline-cta__label">Our approach</span>
+            <svg class="inline-cta__arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== REEL ===================== -->
+    <section id="reel" class="section section--reel" data-section="reel">
+      <div class="grid">
+        <div class="reel-headline">
+          <h3 class="display-h3" data-split="words">A reel of craft in motion</h3>
+        </div>
+        <div class="reel-video">
+          <div id="video-overlay" class="video-overlay">
+            <canvas id="video-overlay-canvas" class="video-overlay-canvas"
+                    width="640" height="360" aria-label="Reel preview"></canvas>
+            <button id="video-overlay__play-btn" class="video-play-btn" type="button" aria-label="Play reel">
+              <span class="video-play-btn__label">Play</span>
+            </button>
+            <button id="video-overlay__mute-btn" class="video-mute-btn" type="button" aria-pressed="false" aria-label="Mute audio">
+              <span class="video-mute-btn__label">Mute</span>
+            </button>
+            <div id="video-overlay__progress-container" class="video-progress">
+              <div id="video-overlay__progress-bar" class="video-progress__bar"></div>
+            </div>
+            <svg id="video-overlay-cursor-svg" class="video-cursor" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M18 24h12M24 18v12" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round"/>
+            </svg>
+          </div>
+          <a href="#projects" class="reel-watch-btn">
+            <span class="reel-watch-btn__label">Watch reel</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" class="section section--projects" data-section="projects">
+      <div class="section-head">
+        <h4 class="section-title">Selected work</h4>
+        <a href="#projects" class="inline-cta inline-cta--see-all">
+          <span class="inline-cta__dot" aria-hidden="true"></span>
+          <span class="inline-cta__label">See all projects</span>
+          <svg class="inline-cta__arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="projects-grid">
+        <a class="project-item" href="#" data-project="choo_choo_world">
+          <div class="project-item-main"><div class="project-item-image" data-tone="blue"></div></div>
+          <span class="project-item-line-1">Interactive · Web</span>
+          <span class="project-item-line-2">Choo Choo World</span>
+        </a>
+        <a class="project-item" href="#" data-project="devin_ai">
+          <div class="project-item-main"><div class="project-item-image" data-tone="green"></div></div>
+          <span class="project-item-line-1">Brand · Product</span>
+          <span class="project-item-line-2">Devin AI</span>
+        </a>
+        <a class="project-item" href="#" data-project="porsche_dream_machine">
+          <div class="project-item-main"><div class="project-item-image" data-tone="purple"></div></div>
+          <span class="project-item-line-1">Real-time 3D · Campaign</span>
+          <span class="project-item-line-2">Porsche Dream Machine</span>
+        </a>
+        <a class="project-item" href="#" data-project="spaace">
+          <div class="project-item-main"><div class="project-item-image" data-tone="red"></div></div>
+          <span class="project-item-line-1">WebGL · Experience</span>
+          <span class="project-item-line-2">Spaace</span>
+        </a>
+        <a class="project-item" href="#" data-project="spatial_fusion">
+          <div class="project-item-main"><div class="project-item-image" data-tone="blue"></div></div>
+          <span class="project-item-line-1">Spatial · Identity</span>
+          <span class="project-item-line-2">Spatial Fusion</span>
+        </a>
+        <a class="project-item" href="#" data-project="synthetic_human">
+          <div class="project-item-main"><div class="project-item-image" data-tone="green"></div></div>
+          <span class="project-item-line-1">Real-time 3D · Film</span>
+          <span class="project-item-line-2">Synthetic Human</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== GOAL / APPROACH (TUNNEL) ===================== -->
+    <section id="approach" class="section section--approach" data-section="approach">
+      <div class="approach-tunnel" aria-hidden="true">
+        <div class="approach-panel approach-panel--in"></div>
+        <div class="approach-panel approach-panel--out"></div>
+      </div>
+      <div class="approach-content">
+        <h2 id="home-goal-title" class="display-goal" data-split="words">
+          Where creative ideas become immersive experiences
+        </h2>
+        <p class="approach-body">
+          Every project starts as a sketch and ends as a living system. We
+          pair real-time 3D with sound design and interaction engineering —
+          building work that responds to people, not pages that simply load.
+        </p>
+        <a href="#contact" class="inline-cta">
+          <span class="inline-cta__dot" aria-hidden="true"></span>
+          <span class="inline-cta__label">Start a project</span>
+          <svg class="inline-cta__arrow" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                  stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================== END SECTION ===================== -->
+    <section id="end-section" class="section section--end" data-section="end">
+      <div class="end-section-content-cross cross" aria-hidden="true"></div>
+      <h2 class="display-end" data-split="words">Is your big idea ready to go wild</h2>
+      <a href="#contact" class="end-cta">
+        <span class="end-cta__label">Start a conversation</span>
+        <svg class="end-cta__arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <button id="scroll-up-btn" class="scroll-up-btn" type="button" aria-label="Scroll back to top">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path d="M12 20V4M6 10l6-6 6 6" fill="none" stroke="currentColor"
+                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer id="footer-section" class="footer-section" data-section="contact">
+    <div class="grid footer-grid">
+      <div class="footer-col footer-col--address">
+        <p class="footer-label">Studio</p>
+        <p class="footer-address">Bristol BS1 4AA<br />United Kingdom</p>
+        <div class="footer-status" role="status">
+          <span class="status-dot status-dot--open" aria-hidden="true"></span>
+          <span class="status-label">Open for new projects</span>
+        </div>
+      </div>
+
+      <div class="footer-col footer-col--enquiries">
+        <p class="footer-label">General</p>
+        <a class="footer-link" href="mailto:hello@lusion.example">hello@lusion.example</a>
+        <p class="footer-label footer-label--mt">Business</p>
+        <a class="footer-link" href="mailto:work@lusion.example">work@lusion.example</a>
+      </div>
+
+      <div class="footer-col footer-col--newsletter">
+        <p class="footer-label">Newsletter</p>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <label for="newsletter-input" class="newsletter-label">Subscribe for studio updates</label>
+          <div class="newsletter-input-wrap">
+            <svg class="newsletter-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <input id="newsletter-input" class="newsletter-input" type="email" name="email"
+                   placeholder="Your email" autocomplete="email" required />
+            <button type="submit" class="newsletter-submit" aria-label="Subscribe">
+              <span>Subscribe</span>
+            </button>
+          </div>
+          <p id="newsletter-error" class="newsletter-error" role="alert" aria-live="polite"></p>
+        </form>
+        <ul class="footer-social">
+          <li><a href="#" class="footer-link">Twitter</a></li>
+          <li><a href="#" class="footer-link">Instagram</a></li>
+          <li><a href="#" class="footer-link">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">© <span id="footer-year">2026</span> Lusion recreation · built from design.md</p>
+      <a href="#labs" class="footer-labs">Labs</a>
+    </div>
+
+    <div class="footer-cross cross" aria-hidden="true"></div>
+  </footer>
+
+  <!-- ===================== SCROLL NAV ===================== -->
+  <aside id="scroll-nav-section" class="scroll-nav" aria-hidden="true">
+    <span class="scroll-nav-cross cross" aria-hidden="true"></span>
+    <span class="scroll-nav-label">Next section</span>
+  </aside>
+
+  <script src="../../js/lusion/script.js"></script>
+</body>
+</html>

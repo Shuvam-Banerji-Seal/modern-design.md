@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default" class="is-first-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sample recreation of a digital-first design agency homepage — an editorial, animation-heavy single-page experience rebuilt as a static design-spec showcase.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23DA382E'/%3E%3C/svg%3E">
+  <title>Locomotive® — Digital-first Design Agency (Sample Recreation)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/locomotive/style.css">
+</head>
+<body>
+
+  <div class="c-preloader" aria-hidden="true">
+    <svg class="c-preloader_logo" viewBox="0 0 246.5 33.28" role="presentation" focusable="false">
+      <text x="0" y="27" class="c-preloader_wordmark">Locomotive<tspan class="c-preloader_reg" dy="-14">®</tspan></text>
+    </svg>
+  </div>
+
+  <div class="c-header_bg" aria-hidden="true"></div>
+
+  <header class="c-header" data-module-header>
+    <a class="c-header_logo" href="#">
+      <span class="c-header_logo_inner">Locomotive</span>®
+    </a>
+    <span class="c-header_icon" aria-hidden="true"></span>
+    <nav class="c-header_menu" aria-label="Primary">
+      <ul class="c-header-menu_list">
+        <li class="c-header-menu_item"><a class="c-header-menu_link" data-hover-shuffle href="#work">Work</a></li>
+        <li class="c-header-menu_item"><a class="c-header-menu_link" data-hover-shuffle href="#agency">Agency</a></li>
+        <li class="c-header-menu_item"><a class="c-header-menu_link" data-hover-shuffle href="#careers">Careers</a></li>
+        <li class="c-header-menu_item"><a class="c-header-menu_link -external" data-hover-shuffle href="https://store.locomotive.ca" target="_blank" rel="noopener noreferrer">Store&nbsp;&nbsp;↗</a></li>
+      </ul>
+    </nav>
+    <button class="c-header_menu-toggler" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggler>Menu</button>
+    <a class="c-header_cta" data-hover-shuffle href="#contact">Let’s talk</a>
+  </header>
+
+  <nav class="c-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <div class="c-menu_inner">
+      <ul class="c-menu_nav">
+        <li class="c-menu_nav_item"><a class="c-menu_nav_link" href="#work">Work</a></li>
+        <li class="c-menu_nav_item"><a class="c-menu_nav_link" href="#agency">Agency</a></li>
+        <li class="c-menu_nav_item"><a class="c-menu_nav_link" href="#careers">Careers</a></li>
+        <li class="c-menu_nav_item"><a class="c-menu_nav_link" href="#contact">Let’s talk</a></li>
+        <li class="c-menu_nav_item"><a class="c-menu_nav_link -external" href="https://store.locomotive.ca" target="_blank" rel="noopener noreferrer">Store ↗</a></li>
+      </ul>
+      <div class="c-menu_footer">
+        <a class="c-menu_lang" href="https://locomotive.ca/fr" target="_blank" rel="noopener noreferrer">Français</a>
+        <span class="c-menu_location" aria-hidden="true">MTL →</span>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <section class="c-home-hero" data-module-home-hero data-scroll-css-progress>
+      <div class="c-home-hero_background" aria-hidden="true">
+        <canvas id="hero-canvas"></canvas>
+      </div>
+      <div class="o-container c-home-hero_content">
+        <h1 class="c-heading -h1">
+          <span class="c-home-hero_line">🔶&nbsp;Locomotive®</span>
+          <span class="c-home-hero_line">Digital-first Design Agency&nbsp;🍺🔞</span>
+        </h1>
+      </div>
+    </section>
+
+    <section class="c-home-summary u-padding -big-top -big-bottom" id="agency">
+      <p class="c-home-summary_label">©2008—2026</p>
+      <div class="c-home-summary_inner">
+        <p class="c-home-summary_text">
+          Seven Years
+          <span class="c-home-summary_word -one">Running</span>
+          <span class="c-home-summary_word -two">2018—2026</span>
+        </p>
+        <div class="c-home-summary_visual c-ring" data-module-ring data-scroll-css-progress style="--progress:0">
+          <canvas class="c-ring_canvas" aria-hidden="true"></canvas>
+          <div class="c-ring-fallback" aria-hidden="true"></div>
+        </div>
+        <p class="c-home-summary_footer">
+          <a class="c-button -full" href="#extras"><span class="c-button_label" data-hover-shuffle>The dynasty</span><span data-icon>→</span></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="c-featured o-container" id="work">
+      <h2 class="c-section-title c-heading -h2">Featured work</h2>
+      <ul class="c-featured-links">
+        <li class="c-featured-links_item">
+          <h3 class="u-screen-reader-text">Scout Motors</h3>
+          <div class="c-featured-links_visual -v-scout" aria-hidden="true"></div>
+          <a class="c-featured-links_link" href="#work" tabindex="-1" aria-hidden="true"><span class="u-screen-reader-text">View project</span></a>
+          <div class="c-featured-links_title" aria-hidden="true"><span>Scout</span><span>Motors</span></div>
+        </li>
+        <li class="c-featured-links_item">
+          <h3 class="u-screen-reader-text">Populous</h3>
+          <div class="c-featured-links_visual -v-populous" aria-hidden="true"></div>
+          <a class="c-featured-links_link" href="#work" tabindex="-1" aria-hidden="true"><span class="u-screen-reader-text">View project</span></a>
+          <div class="c-featured-links_title" aria-hidden="true"><span>Populous</span></div>
+        </li>
+        <li class="c-featured-links_item">
+          <h3 class="u-screen-reader-text">Mate Libre</h3>
+          <div class="c-featured-links_visual -v-mate" aria-hidden="true"></div>
+          <a class="c-featured-links_link" href="#work" tabindex="-1" aria-hidden="true"><span class="u-screen-reader-text">View project</span></a>
+          <div class="c-featured-links_title" aria-hidden="true"><span>Mate</span><span>Libre</span></div>
+        </li>
+        <li class="c-featured-links_item">
+          <h3 class="u-screen-reader-text">Destigmatize</h3>
+          <div class="c-featured-links_visual -v-destig" aria-hidden="true"></div>
+          <a class="c-featured-links_link" href="#work" tabindex="-1" aria-hidden="true"><span class="u-screen-reader-text">View project</span></a>
+          <div class="c-featured-links_title" aria-hidden="true"><span>Destig</span><span>matize</span></div>
+        </li>
+        <li class="c-featured-links_item -cta">
+          <h3 class="u-screen-reader-text">See all projects</h3>
+          <a class="c-featured-links_link" href="#work"></a>
+          <div class="c-featured-links_title" aria-hidden="true"><span>All</span><span>Work</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="c-home-about u-margin -small-top o-container" id="careers">
+      <div class="c-heading -h1 c-home-about_title">
+        <p>🔰 Design and code are merely instruments of expression — it is people who set a studio and its work apart. We are a compact crew of creative thinkers crafting bespoke digital-first brand identities and experiences, tailor-made for you and your audience. 🔛🔜</p>
+      </div>
+      <div class="c-home-about_grid">
+        <div class="c-home-about_visual" data-module-team-canvas data-scroll-css-progress>
+          <canvas class="c-team_canvas" aria-hidden="true"></canvas>
+          <div class="team-fallback" aria-hidden="true"><p>28 makers, one studio</p></div>
+          <p class="c-home-about_caption">Always looking<br>for top shelf talent</p>
+        </div>
+        <div class="c-home-about_actions">
+          <a class="c-button -full" href="#agency"><span class="c-button_label" data-hover-shuffle>Agency</span><span data-icon>→</span></a>
+          <a class="c-button -full" href="#careers"><span class="c-button_label" data-hover-shuffle>Careers</span><span data-icon>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="c-home-extras u-margin -big-top -big-bottom" id="extras">
+      <h2 class="c-home-extras_title c-heading -h1"><span>Extras</span><span>(13)</span></h2>
+
+      <div class="c-section-overline">
+        <div class="c-section-overline_inner">
+          <h3 class="c-section-overline_title">Articles</h3>
+          <ul class="c-list">
+            <li class="c-list_row"><a href="#extras" data-icon="→">Tools, not frameworks</a></li>
+            <li class="c-list_row"><a href="#extras" data-icon="→">A workspace that breathes</a></li>
+            <li class="c-list_row"><a href="#extras" data-icon="→">Notes on motion craft</a></li>
+            <li class="c-list_row"><a href="#extras" data-icon="→">Designing type-first</a></li>
+            <li class="c-list_row"><a href="#extras" data-icon="→">Shipping small, shipping often</a></li>
+            <li class="c-list_row -no-border-last-child"><a href="#extras" data-icon="→">Six years of field trips</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="c-section-overline">
+        <div class="c-section-overline_inner">
+          <h3 class="c-section-overline_title">Culture</h3>
+          <ul class="c-list">
+            <li class="c-list_row"><a href="#extras" data-icon="→">Studio Fridays</a></li>
+            <li class="c-list_row"><a href="#extras" data-icon="↗">Trip journal 2026</a></li>
+            <li class="c-list_row -no-border-last-child"><a href="#extras" data-icon="→">The reading pile</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="c-section-overline">
+        <div class="c-section-overline_inner">
+          <h3 class="c-section-overline_title">Store</h3>
+          <ul class="c-list">
+            <li class="c-list_row"><a href="#extras" data-icon="→">Pros de l’internet Tee — White</a></li>
+            <li class="c-list_row -no-border-last-child"><a href="#extras" data-icon="→">Pros de l’internet Cap — Sand</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="c-shop-grid">
+        <article class="c-shop-tile">
+          <div class="c-shop-tile_media" aria-hidden="true">
+            <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+              <path d="M62 18 L22 42 L36 84 L56 74 L56 202 L144 202 L144 74 L164 84 L178 42 L138 18 Q100 40 62 18 Z"/>
+              <path d="M80 30 Q100 44 120 30"/>
+            </svg>
+          </div>
+          <h3 class="c-shop-tile_title">Pros de l’internet Tee — White</h3>
+          <p class="c-shop-tile_price">30 USD</p>
+          <span class="c-shop-tile_cta" aria-hidden="true">Buy now <span data-icon>→</span></span>
+          <a class="c-shop-tile_link" href="#extras" aria-label="Buy the white studio tee, 30 US dollars"></a>
+        </article>
+        <article class="c-shop-tile">
+          <div class="c-shop-tile_media" aria-hidden="true">
+            <svg viewBox="0 0 200 220" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M40 130 Q40 60 100 60 Q160 60 160 130 Z"/>
+              <path d="M40 130 Q20 132 16 148 Q60 162 100 162 Q140 162 184 148 Q180 132 160 130"/>
+              <path d="M100 60 L100 44 M92 48 L108 48"/>
+            </svg>
+          </div>
+          <h3 class="c-shop-tile_title">Pros de l’internet Cap — Sand</h3>
+          <p class="c-shop-tile_price">25 USD</p>
+          <span class="c-shop-tile_cta" aria-hidden="true">Buy now <span data-icon>→</span></span>
+          <a class="c-shop-tile_link" href="#extras" aria-label="Buy the sand studio cap, 25 US dollars"></a>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="c-footer" id="contact">
+    <nav class="c-footer_nav" aria-label="Footer">
+      <div class="c-footer_menu-list">
+        <div class="c-footer_menu -main">
+          <h2 class="c-footer_menu_title u-screen-reader-text">Menu</h2>
+          <ul class="c-footer_menu_items">
+            <li class="c-footer_menu_item"><a href="#work">Work</a></li>
+            <li class="c-footer_menu_item"><a href="#agency">Agency</a></li>
+            <li class="c-footer_menu_item"><a href="#careers">Careers</a></li>
+            <li class="c-footer_menu_item"><a href="#contact">Let’s talk</a></li>
+            <li class="c-footer_menu_item"><a href="#privacy">Privacy</a></li>
+            <li class="c-footer_menu_item"><a href="https://locomotive.ca/fr" target="_blank" rel="noopener noreferrer">Français</a></li>
+          </ul>
+          <div class="c-footer_menu_cta">
+            <a class="c-footer_menu_link" href="#privacy">Cookie preferences</a>
+            <button class="c-footer_menu_link" type="button" data-newsletter-toggler aria-expanded="false" aria-controls="newsletter-modal">Newsletter <span aria-hidden="true">↓</span></button>
+            <div class="c-newsletter-modal" id="newsletter-modal" data-module-newsletter-modal role="dialog" aria-label="Newsletter signup">
+              <button class="c-newsletter-modal_close" type="button" data-newsletter-close>Close</button>
+              <form class="c-newsletter-modal_form" novalidate>
+                <label class="u-screen-reader-text" for="nl-email">Email address</label>
+                <input class="c-newsletter-modal_input" id="nl-email" name="email" type="email" placeholder="name@email.com" autocomplete="email" required>
+                <button class="c-newsletter-modal_button" type="submit">Subscribe</button>
+              </form>
+              <p class="c-newsletter-modal_feedback" data-newsletter-feedback aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <div class="c-footer_menu -social">
+          <h2 class="c-footer_menu_title">Social</h2>
+          <ul class="c-footer_menu_items">
+            <li class="c-footer_menu_item"><a href="https://www.instagram.com/locomotivemtl/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li class="c-footer_menu_item"><a href="https://twitter.com/locomotivemtl" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+            <li class="c-footer_menu_item"><a href="https://www.linkedin.com/company/locomotive-mtl" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li class="c-footer_menu_item"><a href="https://www.behance.net/locomotivemtl" target="_blank" rel="noopener noreferrer">Behance</a></li>
+            <li class="c-footer_menu_item"><a href="https://github.com/locomotivemtl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          </ul>
+        </div>
+        <div class="c-footer_menu -external">
+          <h2 class="c-footer_menu_title">External</h2>
+          <ul class="c-footer_menu_items">
+            <li class="c-footer_menu_item"><a href="https://store.locomotive.ca" target="_blank" rel="noopener noreferrer">Store ↗</a></li>
+            <li class="c-footer_menu_item"><a href="https://scroll.locomotive.ca/" target="_blank" rel="noopener noreferrer">Locomotive Scroll ↗</a></li>
+            <li class="c-footer_menu_item"><a href="https://explore.locomotive.ca/en" target="_blank" rel="noopener noreferrer">Annual trips ↗</a></li>
+            <li class="c-footer_menu_item"><a href="https://six.locomotive.ca/en/" target="_blank" rel="noopener noreferrer">Dynasty ↗</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <p class="c-footer_coords c-heading -h1">
+      <span class="c-footer_coords_line">🟤 <a href="https://maps.google.com/?q=1211+Jean-Talon+Est+Montreal+QC" target="_blank" rel="noopener noreferrer">1211 Jean-Talon Est,<br>Montréal (QC), Canada H2R 1W1</a></span>
+      <span class="c-footer_coords_line"><a href="tel:+15145245678">Telephone +1 514 524 5678</a></span>
+      <span class="c-footer_coords_line 🔠"><button class="c-copy" type="button" data-copy-email="info@locomotive.ca">info@locomotive.ca<span class="c-copy_feedback" data-copy-feedback aria-live="polite"></span></button></span>
+    </p>
+
+    <p class="c-footer_copyright">©2026</p>
+  </footer>
+
+  <div class="c-scrollbar" aria-hidden="true">
+    <div class="c-scrollbar_thumb"></div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="../../js/locomotive/script.js"></script>
+</body>
+</html>

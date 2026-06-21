@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sample recreation of the Oui Will studio homepage — a monochrome, type-driven design built with vanilla HTML, CSS and JavaScript.">
+<title>Oui Will — Sample Recreation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/ouiwill/style.css">
+</head>
+<body>
+
+<header class="app-header" id="site-header">
+  <a class="logo" href="#hero" aria-label="Oui Will — home">
+    <span class="logo-glyph">O</span><span class="logo-glyph">U</span><span class="logo-glyph">I</span><span class="logo-glyph">W</span><span class="logo-glyph">I</span><span class="logo-glyph">L</span><span class="logo-glyph">L</span>
+  </a>
+  <button class="burger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="menu">
+    <span class="burger-line"><i></i><i></i></span>
+    <span class="burger-line"><i></i><i></i></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <nav class="menu-panel" aria-label="Primary navigation">
+    <ul class="menu-list">
+      <li><a class="menu-link" href="#hero">Home</a></li>
+      <li><a class="menu-link" href="#about">About</a></li>
+      <li><a class="menu-link" href="#work">Portfolio</a></li>
+      <li><a class="menu-link" href="#news">News</a></li>
+      <li><a class="menu-link" href="#careers">Careers</a></li>
+      <li><a class="menu-link" href="#contact">Contact</a></li>
+    </ul>
+    <div class="menu-side">
+      <a class="menu-mail uline" href="mailto:biz@ouiwill.com">biz@ouiwill.com</a>
+      <p class="menu-promo"><strong>The Accelerator</strong><br>A four-month sprint pairing selected founders with the studio&rsquo;s senior team, from first sketch to public launch.</p>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <section class="hero theme-dark" id="hero" data-theme="dark" data-animate>
+    <div class="hero-curtain" aria-hidden="true"></div>
+    <h1 class="hero-title" data-letter-split>Digital.&nbsp;Brand.&nbsp;Accelerator.<sup>&trade;</sup></h1>
+    <div class="hero-actions">
+      <a class="btn btn-on-dark" data-arrow href="mailto:biz@ouiwill.com"><span class="btn-label">Get in touch</span></a>
+    </div>
+    <a class="circle-btn" href="#reel" aria-label="Scroll to showreel">
+      <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+        <circle cx="50" cy="50" r="48" stroke-dasharray="302" stroke-dashoffset="302"></circle>
+      </svg>
+      <span class="circle-arrow" data-arrow-down></span>
+    </a>
+  </section>
+
+  <section class="reel theme-dark" id="reel" data-theme="dark" data-animate>
+    <div class="reel-frame" data-cursor data-cursor-label="Play">
+      <div class="reel-media" data-parallax data-ratio="0.12" aria-hidden="true"></div>
+      <span class="reel-tag">Reel &mdash; 2026</span>
+      <button class="play" type="button" aria-label="Play the showreel">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7z"></path></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="intro theme-dark" id="about" data-theme="dark" data-animate>
+    <div class="intro-copy">
+      <h3 class="sub" data-letter-split>A studio practicing since 2013.</h3>
+      <p class="body-copy" data-multiline>Eighty international honors later, the method holds: pair rigorous craft with commercial intent, and treat every release as another chance to compound the brand. The team stays deliberately small, so senior hands still touch every pixel.</p>
+    </div>
+    <div class="intro-media">
+      <div class="media-art art-a" data-parallax data-ratio="0.2" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="clients theme-dark" data-theme="dark" data-animate>
+    <h4 class="eyebrow">Selected partners</h4>
+    <ul class="client-grid">
+      <li class="cl cl-1">Rivian</li>
+      <li class="cl cl-2">Rappi</li>
+      <li class="cl cl-3">Oura</li>
+      <li class="cl cl-4">Moxion</li>
+      <li class="cl cl-5">List Across</li>
+      <li class="cl cl-6">Unpsun</li>
+      <li class="cl cl-7">Kanarys</li>
+      <li class="cl cl-8">Connect Homes</li>
+      <li class="cl cl-9">Ov-Loop</li>
+      <li class="cl cl-10">Pinch</li>
+      <li class="cl cl-11">Hyperframe</li>
+      <li class="cl cl-12">Nexbank</li>
+    </ul>
+  </section>
+
+  <section class="editorial theme-dark" data-theme="dark" data-animate>
+    <div class="ed-copy">
+      <span class="eyebrow">Industries</span>
+      <h2 class="ed-title" data-letter-split>Craft that earns attention, then keeps it.</h2>
+      <p class="body-copy" data-multiline>Mobility, health, fintech, hardware. We turn ambitious roadmaps into interfaces people trust on day one, then hand over systems your own team can run without us.</p>
+      <a class="btn btn-on-dark" data-arrow href="#work"><span class="btn-label">Services</span></a>
+    </div>
+    <div class="ed-media">
+      <div class="media-art art-b" data-parallax data-ratio="0.18" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="editorial ed-reverse theme-dark" data-theme="dark" data-animate>
+    <div class="ed-copy">
+      <span class="eyebrow">Method</span>
+      <h2 class="ed-title" data-letter-split>Embedded with founders, sketch to ship.</h2>
+      <p class="body-copy" data-multiline>Research, identity, product, launch. We join early and stay close, working as one team until the thing ships &mdash; and again for everything after it.</p>
+      <a class="btn btn-on-dark" data-arrow href="#careers"><span class="btn-label">Approach</span></a>
+    </div>
+    <div class="ed-media">
+      <div class="media-art art-c" data-parallax data-ratio="0.18" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="push theme-light" id="careers" data-theme="light" data-animate>
+    <h3 class="push-title" data-letter-split>Launch sooner. Compound value. Stretch the runway.</h3>
+    <a class="btn btn-on-light" data-arrow data-cursor data-cursor-label="Let&rsquo;s Go" href="#contact"><span class="btn-label">Apply</span></a>
+  </section>
+
+  <section class="title-block theme-dark" id="work" data-theme="dark" data-animate>
+    <h2 class="display-xl" data-letter-split>Portfolio</h2>
+  </section>
+
+  <section class="cases theme-dark" data-theme="dark" data-animate>
+    <article class="case-tile full">
+      <a class="tile" href="#work" data-cursor data-cursor-label="View">
+        <figure class="thumb th-1"><span class="idx" aria-hidden="true">01</span></figure>
+        <div class="tile-meta">
+          <span class="brand">Rivian</span>
+          <p class="tile-desc">Configurator-to-delivery interface system for a next-generation electric truck.</p>
+          <span class="tile-link" data-arrow>View Case</span>
+        </div>
+      </a>
+    </article>
+    <article class="case-tile half">
+      <a class="tile" href="#work" data-cursor data-cursor-label="View">
+        <figure class="thumb th-2"><span class="idx" aria-hidden="true">02</span></figure>
+        <div class="tile-meta">
+          <span class="brand">Rappi Pay</span>
+          <p class="tile-desc">Wallet onboarding rebuilt around a single swipe, for millions of daily orders.</p>
+          <span class="tile-link" data-arrow>View Case</span>
+        </div>
+      </a>
+    </article>
+    <article class="case-tile half drop">
+      <a class="tile" href="#work" data-cursor data-cursor-label="View">
+        <figure class="thumb th-3"><span class="idx" aria-hidden="true">03</span></figure>
+        <div class="tile-meta">
+          <span class="brand">Oura</span>
+          <p class="tile-desc">A calmer reading of overnight recovery data across ring, app and cloud.</p>
+          <span class="tile-link" data-arrow>View Case</span>
+        </div>
+      </a>
+    </article>
+    <article class="case-tile full">
+      <a class="tile" href="#work" data-cursor data-cursor-label="View">
+        <figure class="thumb th-4"><span class="idx" aria-hidden="true">04</span></figure>
+        <div class="tile-meta">
+          <span class="brand">Moxion Power</span>
+          <p class="tile-desc">Brand and companion app for swappable portable battery cubes.</p>
+          <span class="tile-link" data-arrow>View Case</span>
+        </div>
+      </a>
+    </article>
+    <article class="case-tile half">
+      <a class="tile" href="#work" data-cursor data-cursor-label="View">
+        <figure class="thumb th-5"><span class="idx" aria-hidden="true">05</span></figure>
+        <div class="tile-meta">
+          <span class="brand">Kanarys</span>
+          <p class="tile-desc">Data tools that surface belonging metrics employers can actually act on.</p>
+          <span class="tile-link" data-arrow>View Case</span>
+        </div>
+      </a>
+    </article>
+    <article class="case-tile half drop">
+      <a class="tile" href="#work" data-cursor data-cursor-label="View">
+        <figure class="thumb th-6"><span class="idx" aria-hidden="true">06</span></figure>
+        <div class="tile-meta">
+          <span class="brand">Nexbank</span>
+          <p class="tile-desc">A retail banking core re-platformed in twelve weeks without a branch closing.</p>
+          <span class="tile-link" data-arrow>View Case</span>
+        </div>
+      </a>
+    </article>
+  </section>
+
+  <section class="title-block theme-dark" data-theme="dark" data-animate>
+    <h2 class="display-lg" data-letter-split>Full Portfolio</h2>
+  </section>
+
+  <section class="awards theme-dark" id="awards" data-theme="dark" data-animate>
+    <div class="awards-num">
+      <span class="count" data-count="60">0</span><span class="plus">+</span>
+      <span class="awards-note">honors for design, awarded worldwide</span>
+    </div>
+    <ul class="awards-list">
+      <li><span>Awwwards</span><span>&times;21</span></li>
+      <li><span>CSS Design Awards</span><span>&times;12</span></li>
+      <li><span>FWA</span><span>&times;09</span></li>
+      <li><span>Communication Arts</span><span>&times;08</span></li>
+      <li><span>Webby Awards</span><span>&times;06</span></li>
+      <li><span>Type Directors Club</span><span>&times;04</span></li>
+    </ul>
+  </section>
+
+  <section class="title-block theme-dark" id="news" data-theme="dark" data-animate>
+    <h2 class="display-xl" data-letter-split>News</h2>
+  </section>
+
+  <section class="newslist theme-dark" data-theme="dark" data-animate>
+    <article class="news-row">
+      <figure class="news-thumb nt-1" aria-hidden="true"></figure>
+      <div class="news-body">
+        <time class="news-date" datetime="2026-07">2026 &middot; 07</time>
+        <h3 class="news-headline">Shortlisted for independent studio of the year</h3>
+      </div>
+      <a class="read-link" data-arrow href="#news">Read Post</a>
+    </article>
+    <article class="news-row">
+      <figure class="news-thumb nt-2" aria-hidden="true"></figure>
+      <div class="news-body">
+        <time class="news-date" datetime="2026-05">2026 &middot; 05</time>
+        <h3 class="news-headline">Twelve weeks, one banking core: a rebuild diary</h3>
+      </div>
+      <a class="read-link" data-arrow href="#news">Read Post</a>
+    </article>
+    <article class="news-row">
+      <figure class="news-thumb nt-3" aria-hidden="true"></figure>
+      <div class="news-body">
+        <time class="news-date" datetime="2026-02">2026 &middot; 02</time>
+        <h3 class="news-headline">Why motion budgets beat motion libraries</h3>
+      </div>
+      <a class="read-link" data-arrow href="#news">Read Post</a>
+    </article>
+  </section>
+
+  <section class="push push-disrupt theme-dark" data-theme="dark" data-animate>
+    <h3 class="push-title" data-letter-split>Introducing Disrupt</h3>
+    <p class="push-sub">Live pitch feedback the moment you leave the stage.</p>
+    <a class="btn btn-on-dark" data-arrow data-cursor data-cursor-label="Let&rsquo;s Go" href="#contact"><span class="btn-label">Get started</span></a>
+  </section>
+
+</main>
+
+<footer class="app-footer theme-dark" id="contact" data-theme="dark" data-animate>
+  <a class="foot-mail uline" href="mailto:biz@ouiwill.com">biz@ouiwill.com</a>
+  <ul class="foot-nav">
+    <li><a class="fn-link" href="#work">Portfolio</a></li>
+    <li><a class="fn-link" href="#news">News</a></li>
+    <li><a class="fn-link" href="#careers">Careers</a></li>
+    <li><a class="fn-link" href="#contact">Contact</a></li>
+  </ul>
+  <div class="foot-cols">
+    <address class="addr">
+      <span class="addr-city">San Diego</span>
+      California, United States
+    </address>
+    <address class="addr">
+      <span class="addr-city">Paris</span>
+      France
+    </address>
+    <div class="promo">
+      <h5>The Accelerator</h5>
+      <p>Four months. Senior-only team. Launch-ready.</p>
+      <a class="mini-link" data-arrow href="#careers">Apply</a>
+    </div>
+  </div>
+  <div class="foot-base">
+    <span class="foot-logo" aria-hidden="true">OW</span>
+    <ul class="socials">
+      <li><a class="social" data-arrow href="#contact">X</a></li>
+      <li><a class="social" data-arrow href="#contact">Instagram</a></li>
+      <li><a class="social" data-arrow href="#contact">LinkedIn</a></li>
+    </ul>
+    <div class="legal">
+      <a class="uline" href="#contact">Terms</a>
+      <a class="uline" href="#contact">Privacy</a>
+      <span>&copy; 2026 &mdash; sample recreation for study</span>
+    </div>
+  </div>
+</footer>
+
+<div class="cursor" aria-hidden="true">
+  <span class="cursor-ring"></span>
+  <span class="cursor-label"></span>
+</div>
+
+<script src="../../js/ouiwill/script.js"></script>
+</body>
+</html>
