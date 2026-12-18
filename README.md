@@ -54,6 +54,13 @@ for the full workflow. In short:
 | **1 — Dump** | Walks the live site, downloads HTML/CSS/JS/fonts/images/SVGs/3D models into a local folder, plus a `manifest.json` of every file. | `tmp/<site-slug>/` (gitignored) |
 | **2 — Specify** | Spawns a sub-agent that reads the dump and writes a structured `design.md` covering colors, typography, layout, components, JS libraries, animations, and every asset. | `websites/<site-slug>/design.md` |
 
+Since spec v2, every `design.md` is also a **build contract**: design
+tokens in one `:root` block, a section-by-section page blueprint, states
+tables, JS behaviors as pseudo-code, font substitutes, an original copy
+deck and pass/fail acceptance criteria, detailed enough for a small
+coding model to rebuild the sample page from the file alone.
+`tools/validate_design.py` checks the structure.
+
 The dump phase is automated by Python scripts in **[`tools/`](./tools/)**
 (managed with `uv`, Python 3.13+). The specify phase is done by a
 sub-agent reading the dump.

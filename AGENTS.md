@@ -117,6 +117,7 @@ its dependencies in `tools/pyproject.toml` (Python 3.13+).
 | --- | --- | --- |
 | `tools/scrape.py` | 1 | Walks a site, downloads HTML/CSS/JS/assets into `tmp/<slug>/`, writes `manifest.json`. |
 | `tools/inventory.py` | 1 | Prints a tree + extension summary of an existing dump. Sanity check before Phase 2. |
+| `tools/validate_design.py` | 2 | Checks a `design.md` against the v2 template (section order, required tables, tokens block, length). Run before committing. |
 | `tools/pyproject.toml` | — | Python 3.13 project manifest, dependencies, entry points. |
 | `tools/uv.lock` | — | Resolved dependency lockfile (committed). |
 | `tools/README.md` | — | Documents how to add new scripts. |
@@ -303,8 +304,15 @@ You are producing a `design.md` file for the website at <URL>.
 - No marketing copy from the original site. Paraphrase, don't quote
   >8 words.
 - If you couldn't observe something, write "Not observed" — do not
-  invent.
-- Target 400–1200 lines.
+  invent. Decisions the spec makes so the build is unambiguous are
+  marked "(spec)".
+- Write for a small coding model: tokens in one `:root` block, a
+  section-by-section Page Blueprint with a DOM skeleton, a states table
+  per component, full @keyframes bodies, JS behaviors as pseudo-code,
+  Google Fonts substitutes, an asset substitution plan, an original
+  copy deck, a Build order, a Do-not list and ≥ 30 acceptance checks.
+- Target 1100–2200 lines. Run `python3 tools/validate_design.py <slug>`
+  and fix everything it reports.
 
 ## Return value
 A single line: `OK: websites/<site-slug>/design.md (N lines)`.
@@ -316,16 +324,19 @@ If you failed, return `FAIL: <reason>`.
 Before you commit, open `websites/<site-slug>/design.md` and check:
 
 - [ ] First line is `# <site-name> — design.md`
-- [ ] Every section from the template is present (Overview, Visual
-      Language, Layout & Grid, Components, JavaScript & Libraries,
-      Animations, Assets, Motion & Interaction, Content & Voice,
-      Information Architecture, Accessibility, Sources).
+- [ ] `python3 tools/validate_design.py <site-slug>` prints ✓ (it checks
+      the v2 section order: Overview, Visual Language, Design Tokens,
+      Layout & Grid, Page Blueprint, Components, JavaScript & Libraries,
+      Animations (Catalog), Behavior & State, Assets, Motion &
+      Interaction, Responsive Behavior, Content & Voice, Information
+      Architecture, Accessibility, Build Specification, Acceptance
+      Criteria, Sources, Changelog).
 - [ ] At least 5 hex colors in the Color table.
 - [ ] At least 3 component entries.
 - [ ] At least 1 entry in the Animations catalog.
 - [ ] The Assets section has rows for every type observed in the dump.
 - [ ] Sources section lists at least the entry URL.
-- [ ] Length is 400–1200 lines.
+- [ ] Length is 1100–2200 lines (the validator allows 900–2600).
 
 If any check fails, send the sub-agent a focused fix prompt. Do not
 patch the file yourself unless the fix is a one-line correction.
@@ -368,10 +379,21 @@ rejected in review.
 - Do not include personal data, login-gated content, or anything that
   would only be visible to an authenticated user.
 
+### Build-readiness (spec v2)
+- A `design.md` is finished when a small coding model could build the
+  sample page in `showcase/` from it alone without making a design
+  decision of its own. Every value the build needs is in the file.
+- Mark values you decided rather than observed with **"(spec)"**.
+- Fonts in the build come from Google Fonts or system stacks only; name
+  the substitute for every licensed font and say why it fits.
+- The copy deck is original text in the site's voice. Names, emails,
+  phone numbers and addresses in it are fictional. Never record API
+  keys, tokens or analytics ids seen in a dump.
+
 ### Length
-- Target **400–1200 lines** of Markdown per `design.md`. Shorter than
-  300 lines is almost certainly too thin; longer than 1500 is almost
-  certainly too verbose.
+- Target **1100–2200 lines** of Markdown per `design.md` (spec v2).
+  Shorter than 900 lines is almost certainly missing build detail;
+  longer than 2600 is almost certainly padded.
 
 ---
 
@@ -402,7 +424,8 @@ and note the diff in the PR body.
 
 Before opening a PR, confirm:
 
-- [ ] `websites/<site-slug>/design.md` exists and is 400–1200 lines
+- [ ] `websites/<site-slug>/design.md` exists, is 1100–2200 lines and
+      passes `python3 tools/validate_design.py <site-slug>`
 - [ ] Every required section is present and follows the template order
 - [ ] All claims are specific and measurable
 - [ ] The Assets section lists every 3D model, font, image, SVG, and
