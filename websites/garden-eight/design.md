@@ -1,37 +1,61 @@
 # Garden Eight — design.md
 
-> A structured design specification of **https://garden-eight.com**, written
-> so a human or agent can reconstruct its look-and-feel without seeing the
-> original site.
+> A structured design specification of **https://garden-eight.com**, written so a
+> human or agent can reconstruct its look-and-feel without seeing the
+> original site, and so a small coding model can build a faithful
+> sample page from this file alone.
 >
-> **Status:** Draft · **Last updated:** 2026-06-20 · **Author:** opencode lead
+> **Status:** Draft · **Spec version:** v2 · **Last updated:** 2026-12-18 · **Author:** design.md-gen v2
 > **Source dump:** `tools/tmp/garden-eight/` (gitignored)
+> **Build target:** `showcase/html/garden-eight/index.html`, `showcase/css/garden-eight/style.css`, `showcase/js/garden-eight/script.js`
+
+<!--
+HOW TO READ THIS FILE (v2 conventions)
+
+- Every value is either OBSERVED (taken from the dump or a screenshot of
+  the original) or SPECIFIED (a decision this spec makes so the build is
+  unambiguous). Mark SPECIFIED values with "(spec)" where the reader
+  could mistake them for an observation. Unmarked values are observed.
+- MUST, MUST NOT and SHOULD carry their RFC 2119 meaning in the Build
+  Specification and Acceptance Criteria sections.
+- A builder reads this file top to bottom once, then builds in the order
+  given in "Build Specification → Build order".
+-->
 
 ---
 
 ## Overview
 
-Garden Eight is the public site of a small digital design studio in Tokyo
-(東京都世田谷区北沢, Setagaya-ku). The product is a single-page-rendered
-brand showcase that the studio itself designed and built — every page
-is custom-coded, every interaction is hand-tuned, and the entire visual
-system is built on a single font pair (a sober neo-grotesque in three
-weights + one hand-drawn display serif) and a near-monochrome palette
-that flips between a warm off-white and a near-black charcoal. The site
-is heavily typographic: serif display titles the size of a poster,
-split-letter animations, marquee scrolling, and a custom WebGL
-"particle" cursor that follows the mouse. It is also a working
-in-house product: an embedded AI chatbot ("Hachi") sits on a dedicated
-route and is served from a Notion-driven knowledge base.
+Garden Eight is the website of a small digital design studio in Tokyo, and the site is its own loudest case study: a near-monochrome page that flips between a warm charcoal and a warm bone tone, carried almost entirely by type. A high-contrast display serif is set at poster scale — the homepage headline fills the screen in a three-row staircase — while a quiet neo-grotesk in light weights handles every label and paragraph at small sizes, so the page swings between whisper and shout. It is aimed at brands looking for a craft-driven web partner, and it proves the craft with hand-tuned motion rather than claims: words rise out of invisible masks, case-study names scroll past as giant marquees with a round video "pebble" set into them, and a WebGL field drifts behind the hero. A single brick-orange accent appears only as a small spark, never as a surface. Everything else is restraint: generous viewport-relative margins, hairline rules, one-line captions and a footer that copies the studio's email to the clipboard.
 
-**Category:** Studio / portfolio / brand site
-**Primary surface observed:** Homepage + 404 (cloudflare challenge dump
-empty, so the Playwright-captured DOM is authoritative), plus API
-artifacts for Cases, About, Contact, AI, Archives, Privacy, Terms
-**Tone:** Confident, quiet, technical; the work is the headline.
-**Framework detected (if any):** Nuxt 2.4.0 (SSR) with `@nuxtjs/i18n` 1.4.1,
-Vuex, custom WebGL2 renderer (THREE r133 + glslify shaders), GSAP 3.12.1
-with ScrollTrigger.
+**Category:** Portfolio (studio / brand site)
+**Primary surface observed:** Homepage and 404 (Playwright DOM in the v1 dump), plus API artifacts for the other routes; this spec builds the homepage.
+**Tone:** quiet, confident, technical, warm; the work is the headline.
+**Framework detected (if any):** Nuxt 2.4.0 (SSR) with `@nuxtjs/i18n` 1.4.1 and Vuex; three.js r133 with glslify shaders; GSAP 3.12.1 + ScrollTrigger. Most visible motion is plain CSS transitions toggled by classes.
+
+### Signature traits (must survive any rebuild)
+
+1. Two-tone warm monochrome: charcoal `--col-black` `#1E1F1F` and bone `--col-white` `#DBD6D0` (never pure black or white for text or surfaces), with brick orange `--col-orange` `#DC5648` used only on the small spark badge.
+2. The poster-scale serif staircase: the hero `h1.site-title` is three rows ("What" / "can we" / "make next") in `--font-serif` 600 at `--fs-display` (`14.93vw`), rows overlapping to a 0.6em pitch, each row offset by an em-based `padding-left` (0.4em, 1.3em, and 1.3em before "next").
+3. Mask reveals: every display word sits in an `overflow: hidden` mask and rises from `translate3d(0, 140%, 0)` to `0` over `--dur-reveal` 1400ms on `--ease-soft` `cubic-bezier(0.32, 0.94, 0.6, 1)`, staggered 50ms per word (`--stagger`).
+4. Case marquees: each case title runs as an endless one-line serif marquee at `--fs-cases` with a round "pebble" thumbnail (`.thumb`, 0.53em circle with the bezel shadow `--shadow-bezel`) set into the line; hovering one row dims the others to 0.5 opacity.
+5. Hairline links: every text link carries a 1px underline `.b` that grows `scaleX(0 → 1)` over 300ms `--ease-soft` from the left.
+6. Viewport-relative frame: `--pad-x` 12.5vw side margins, a `--header-h` 6.25vw header with the "Garden EIGHT" wordmark at left and a stacked MENU/CLOSE label at right, and a fixed circular scroll-progress disk (`.ui-scroll`) bottom-right.
+7. The top vignette `.Sd` (`inset 0 6.25vw 5vw #000000`) darkening the first 12.5vw of the hero under the header, and a slowly rotating spark badge `.ui-budge` (`rotate` keyframes) at the hero's upper right.
+8. A custom "view" cursor: a dark disc with a bone arrow that scales from 0 to 1 over 300ms when the pointer is over a case or a "view" link (fine pointers only).
+
+### What the sample build is (and is not)
+
+- **Is:** a single static page (`index.html` + one CSS + one JS file)
+  that reproduces the layout, type, color, spacing, components and
+  motion described here, with original placeholder copy and generated
+  imagery (a Canvas 2D particle field, CSS gradient "pebbles" and a CSS
+  gradient "video" panel).
+- **Is not:** a copy of the original's text, logo artwork, photos,
+  videos, 3D models or code. Those are replaced as described in
+  "Assets → Substitution plan for the build". It does not include the
+  three.js scene, the fox and lizard models, the AI chat route, the
+  Japanese locale or any other route.
 
 ---
 
@@ -39,629 +63,873 @@ with ScrollTrigger.
 
 ### Color
 
-The site is a near-monochrome system. There are exactly six design
-tokens and almost every visual element pulls from one of them. The
-"white" in the system is a warm bone tone (`#DBD6D0`), not pure white;
-the "black" is a slightly desaturated near-black (`#1E1F1F`), not
-pure black. The orange (`#DC5648`) is the only true accent and appears
-sparingly.
+The palette is six observed tokens declared once on `:root` in the
+original (`--col-black`, `--col-white`, `--col-black2`, `--col-black3`,
+`--col-gray`, `--col-orange`). Light and dark are swapped per section with
+`[data-bg="white"]` / `[data-bg="black"]`; there is no dark-mode toggle.
 
 | Role | Token | Value | Notes |
 | --- | --- | --- | --- |
-| Background (base, dark) | `--col-black` | `#1E1F1F` | Near-black charcoal, the default `<html>` background |
-| Background (base, light) | `--col-white` | `#DBD6D0` | Warm bone, used for white-bg sections / `[data-bg="white"]` |
-| Background (deep) | `--col-black2` | `#1C1D1D` | One step lighter than black, for `ui-budge` and active "none" buttons |
-| Background (deepest) | `--col-black3` | `#141414` | Used for shadow wells / not observed active in DOM |
-| Text on dark / mid | `--col-gray` | `#3C3C3C` | Not used as text in the rendered DOM, kept as a token |
-| Accent | `--col-orange` | `#DC5648` | The only true brand accent. Observed as the "sakura"-style highlight in the SVG logo path fill; appears rarely as direct text or border |
-| Text on light (primary) | derived from `--col-black` | `#1E1F1F` | `[data-bg="white"]` text + all black-section foregrounds on light |
-| Text on dark (primary) | derived from `--col-white` | `#DBD6D0` | Default `html` color = `--col-white`; `[data-bg="white"]` overrides to black |
-| Mid-tone fill (translucent) | derived `--col-white @ 20%` | `hsla(33, 13%, 84%, 0.2)` | The "thumb .b" plate behind wordmark in cases |
-| Mid-tone fill (translucent) | derived `--col-black @ 30%` | `rgba(30,31,31,0.3)` | Chat textarea + bubble borders |
-| Selection (dark) | `var(--col-white)` bg, `var(--col-black)` fg | `#DBD6D0` / `#1E1F1F` | Default selection color |
-| Selection (light) | `var(--col-black)` bg, `var(--col-white)` fg | `#1E1F1F` / `#DBD6D0` | `[data-bg="white"]` selection |
+| Charcoal (dark surface, text on light) | `--col-black` | `#1E1F1F` | Default `html` background in the original; hero and about panel |
+| Bone (light surface, text on dark) | `--col-white` | `#DBD6D0` | Default text color; intro and cases surfaces |
+| Deep charcoal | `--col-black2` | `#1C1D1D` | `.ui-budge` disc, cursor disc, menu overlay |
+| Deepest | `--col-black3` | `#141414` | Third pebble gradient stop (spec use; observed token, no active use found) |
+| Gray | `--col-gray` | `#3C3C3C` | Rings, pebble gradient stop (spec use; observed token, not used as text) |
+| Orange accent | `--col-orange` | `#DC5648` | Spark badge and spark separators only; never text, never a surface |
+| Vignette | `--col-void` | `#000000` | Only inside `--shadow-vignette` (observed `inset 0 6.25vw 5vw #000000`) |
+| Muted text on charcoal | `--text-muted-dark` | `#A39E99` | (spec) captions and meta labels on dark; 6.22:1 |
+| Muted text on bone | `--text-muted-light` | `#5A5856` | (spec) captions and meta labels on light; 4.90:1 |
+| Bone wash 20 % | `--bone-20` | `rgba(219, 214, 208, 0.2)` | Pebble backing plate `.thumb .b` (observed `hsla(33,13%,84%,0.2)`) |
+| Bone wash 30 % | `--bone-30` | `rgba(219, 214, 208, 0.3)` | Progress-ring track, disc borders on dark (spec use) |
+| Ink wash 30 % | `--ink-30` | `rgba(30, 31, 31, 0.3)` | Hairlines on bone (observed on chat borders) |
+| Ink wash 10 % | `--ink-10` | `rgba(30, 31, 31, 0.1)` | Pressed fill of pills on bone (spec use; observed on code blocks) |
+| Pebble 1 | `--thumb-1a` / `--thumb-1b` | `#DC5648` / `#3C3C3C` | (spec) gradient for case 1 pebble |
+| Pebble 2 | `--thumb-2a` / `--thumb-2b` | `#DBD6D0` / `#8A847D` | (spec) gradient for case 2 pebble |
+| Pebble 3 | `--thumb-3a` / `--thumb-3b` | `#6B655E` / `#141414` | (spec) gradient for case 3 pebble |
+| Particle | `--particle` | `#DBD6D0` | (spec) canvas particles, drawn at 0.06–0.28 alpha |
 
-All six tokens are declared once on `:root` in the inline `<style>`
-(`tools/tmp/garden-eight/playwright/homepage.html:36` — `<style
-data-vue-ssr-id="282c25bc:0">:root{--vh:1vh;--col-black:#1e1f1f;...
---col-orange:#dc5648}`). The same block also defines `--vh:1vh` which
-is then overridden to the actual viewport-height/100 by JS for the
-mobile 100vh problem.
+Selection: on dark sections `::selection { background: #DBD6D0; color: #1E1F1F; }`; on `[data-bg="white"]` sections the inverse (observed).
 
-A two-state color flip is driven by `[data-bg="white"]` and
-`[data-bg="black"]` on `#__app` and per-section containers. There is
-no CSS dark-mode toggle — the flip is per-route / per-section.
+Text pairs used by the build (computed with the WCAG 2.x formula):
+
+| Foreground | Background | Ratio | Use |
+| --- | --- | --- | --- |
+| `#DBD6D0` | `#1E1F1F` | 11.44:1 | all text on charcoal |
+| `#1E1F1F` | `#DBD6D0` | 11.44:1 | all text on bone |
+| `#DBD6D0` | `#1C1D1D` | 11.70:1 | menu overlay, cursor arrow |
+| `#A39E99` | `#1E1F1F` | 6.22:1 | muted captions on charcoal |
+| `#5A5856` | `#DBD6D0` | 4.90:1 | muted captions on bone |
+| `#DC5648` | `#1E1F1F` | 4.30:1 | spark only (non-text, ≥3:1 for graphics) |
+| `#DC5648` | `#DBD6D0` | 2.66:1 | never used (orange MUST NOT appear on bone) |
+
+(v1 quoted "~12.8:1" for bone on charcoal; the computed value is 11.44:1.
+12.76:1 is bone on `#141414`.)
 
 ### Typography
 
-Two families, both self-hosted as WOFF2 with `font-display: swap`.
-The site is built in a fluid-px system that scales between two
-breakpoints (1366 and 1680/1920) and is clamped on mobile at 640px.
+The original self-hosts two families: TWK Lausanne (200, 300, 400) for
+everything functional and `gunsan` 600 (a high-contrast display serif)
+for display words. The build substitutes Google Fonts (spec): **Inter**
+200/300/400 for Lausanne and **Playfair Display** 600 for gunsan.
 
-| Role | Family | Weight | Size (desktop) | Line-height | Tracking | Source |
-| --- | --- | --- | --- | --- | --- | --- |
-| Display H0 (404) | `lausanne, sans-serif` | 400 | `27.083vw` (≈`clamp(320px, 27vw, 520px)`) | 0 | `-0.02em` | `tools/tmp/garden-eight/fonts/TWKLausanne-400__eebe8d2b.woff2` |
-| Display H1 (hero / wordmark) | `lausanne, sans-serif` | 400 | `14.93vw` (≈`170–215px` at 1440w) | `1.42` (sets in `body`) | `normal` | `TWKLausanne-400` |
-| H1 black-section override | `lausanne, sans-serif` | 400 | `14.6314vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| H1 (mobile portrait) | `lausanne` | 400 | `14.1835vw` (`.is-any` only) | `1.42` | `normal` | `TWKLausanne-400` |
-| H1 (mobile portrait, home) | `lausanne` | 400 | `17.916vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| H1 home (mobile, non-portrait) | `lausanne` | 400 | `14.93vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| H2 | `lausanne, sans-serif` | 400 | `10.416vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| H3 | `lausanne, sans-serif` | 400 | `10.416vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| H2-2 | `lausanne` | 400 | `11.4576vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| H4 (editor h2.h4 / h3.h4) | `lausanne` | 400 | `3.125vw` (clamped) | `1.2` | `normal` | `TWKLausanne-400` |
-| H5 / f-i / editor h2 number-group | `lausanne` | 400 | `1.666vw` | `1.2` | `normal` | `TWKLausanne-400` |
-| H6 / editor h3/h4/h5 | `lausanne` | 400 | `1.076vw` | `1.2` | `normal` | `TWKLausanne-400` |
-| Body (Pc) | `lausanne, sans-serif` | 400 | `1.076vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| Body (html default / f-m) | `lausanne, sans-serif` | 400 | `0.972vw` | `1.42` | `normal` | `TWKLausanne-400` |
-| Body S (f-s) | `lausanne, sans-serif` | 400 | `0.833vw` | `1.5` (`.Sm-b` & `f-s` share) | `normal` | `TWKLausanne-400` |
-| Body XS (f-xs) | `lausanne, sans-serif` | 400 | `0.763vw` | `1.5` | `normal` | `TWKLausanne-400` |
-| Body XXS (f-xxs) | `lausanne, sans-serif` | 400 | `0.694vw` | `1.5` | `normal` | `TWKLausanne-400` |
-| Description lead | `lausanne, sans-serif` | 200 | `1.041vw` (`.f-logo`) | `1.6` | `normal` | `TWKLausanne-200` |
-| Editor / body long-form | `lausanne, sans-serif` | 200 | `1.076vw` | `1.6` | `normal` | `TWKLausanne-200` |
-| Logo wordmark "Garden / One" | `lausanne, sans-serif` | 400 | `1.041vw` (≈`15px @ 1440w`) | `1.42` | `normal` | `TWKLausanne-400` |
-| Serif display (`gunsan`) | `gunsan` | 600 | scales with parent (H1 = 14.93vw, hero pickups = 14.93vw) | `0.51` (tight, `.serif` class) | `0` | `tools/tmp/garden-eight/fonts/gunsan__590dd846.woff2` |
-| Serif (mobile, H0) | `gunsan` | 600 | `40.6245vw` (`.is-any .notfound-h0.h0`) | `0.51` | `0` | `gunsan` |
-| Japanese (lang=ja) | `lausanne, noto-sans-cjk-jp, sans-serif` | 300 (intro) / 300 (editor) | inherits | `1.4` (intro) / `1.6` (editor) | `normal` | Noto Sans CJK JP — system fallback (not self-hosted in dump) |
-| Bilingual JA (`.j`) | `lausanne, noto-sans-cjk-jp, sans-serif` | 300 | inherits | `1.4` | `normal` | system |
+```html
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+```
 
-Font stack is declared as `html { font-family: lausanne, sans-serif; }`
-(`tools/tmp/garden-eight/playwright/homepage.html:36`, inline CSS line
-1628 in the prettified file). System fallback is bare `sans-serif` —
-no SF Pro / Inter / Helvetica named fallbacks.
+| Role | Family | Weight | Size | Line-height | Tracking |
+| --- | --- | --- | --- | --- | --- |
+| Display (hero staircase) | `--font-serif` | 600 | `--fs-display` `min(14.93vw, 286.66px)`; ≤640px `15.5vw` (spec) | words `1`; row pitch `0.6em` | `0` |
+| Case marquee title | `--font-serif` | 600 | `--fs-cases` `min(14.93vw, 286.66px)`; ≤640px `17.916vw` | `1` inside masks; row `0.85em` tall (spec) | `0` |
+| Menu links | `--font-serif` | 600 | `--fs-menu` `clamp(44px, 6.25vw, 120px)` (spec) | `1.05` | `0` |
+| Intro lines | `--font-sans` | 200 | `--fs-h4` `clamp(24px, 3.125vw, 60px)` | `--lh-head` `1.2` | `-0.01em` (spec) |
+| About caption (in media) | `--font-serif` | 600 | `--fs-h5` `clamp(18px, 1.666vw, 32px)` | `1.2` | `0` |
+| Editor paragraph | `--font-sans` | 200 | `--fs-editor` `clamp(15px, 1.076vw, 20.66px)` | `--lh-lead` `1.6` | `normal` |
+| Body / UI labels | `--font-sans` | 400 | `--fs-body` `clamp(14px, 0.972vw, 18.66px)` | `--lh-body` `1.42` | `normal` |
+| Logo wordmark | `--font-sans` | 400 | `--fs-logo` `clamp(14px, 1.041vw, 20px)` | `1.42` | `normal` (second word uppercase) |
+| Hero description | `--font-sans` | 200 | `--fs-logo` | `--lh-lead` `1.6` | `normal` |
+| Small (footer, links) | `--font-sans` | 400 | `--fs-s` `clamp(12px, 0.833vw, 16px)` | `1.5` | `normal` |
+| Extra small (meta, numbers) | `--font-sans` | 200 | `--fs-xs` `clamp(11px, 0.763vw, 14.65px)` | `1.5` | `0.04em` (spec) |
 
-The serif `gunsan` is the only typographic "second voice" in the
-system. It is used for: the hero's "What can we make next" wordmark,
-the case-study titles ("Takamitsu Motoyoshi", "Phil Studio", "Anai
-Wood"), the mobile menu links, and the 404 wordmark. The display
-weight is `600` only, with a tight `line-height: 0.51` and zero letter
-spacing, so characters overlap slightly when set large.
+Notes:
+
+- Observed sizes are `vw` values tuned at 1440 wide (1vw = 14.4px):
+  `14.93vw` ≈ 215px, `3.125vw` = 45px, `1.666vw` = 24px, `1.076vw` =
+  15.5px, `1.041vw` = 15px, `0.972vw` = 14px, `0.833vw` = 12px,
+  `0.763vw` = 11px. The original pins sizes above 1920 wide; the build's
+  `clamp()` maxima are the 1920 values (spec), and the minima are the
+  observed mobile values (body 14px at ≤640) or (spec) floors.
+- Mobile display sizes observed: `17.916vw` (home h1, portrait) and
+  `14.1835vw` (other h1). The build uses `15.5vw` for the hero (spec)
+  because Playfair Display is wider than gunsan and `17.916vw` overflows
+  the "make next" row at 320px. Case marquees keep `17.916vw` (they
+  scroll, so width does not matter).
+- Landscape phones (`max-width: 844px` and landscape): hero drops to
+  `11.944vw` (observed).
+- Uppercase is applied with CSS only for the logo's second word
+  (`.js-p`), the menu label and `--fs-xs` meta labels (observed header
+  chrome is uppercase).
+- No italics. No font-weight between 400 and 600 is used.
+- Japanese text is out of scope for the build.
 
 ### Spacing & radius
 
-The site uses a viewport-relative spacing system (`vw`-based) on
-desktop and an absolute `px` ladder on mobile (≤640px). There is no
-`--space-*` design token; spacing is inlined in the CSS.
+The original has no spacing tokens: it inlines `vw` values on desktop
+and switches to `px` at ≤640px. The build names them (spec names,
+observed values).
 
-- **Base unit:** 1vw at 1440 viewport ≈ 14.4px (desktop). On mobile
-  (≤640px), base becomes 10px.
-- **Horizontal page padding (desktop):** `12.5vw` (each side), so
-  content max-width tracks viewport and gutters stay proportional.
-- **Horizontal page padding (tablet portrait, ≤1180px):** `12.5vw`
-  (unchanged).
-- **Horizontal page padding (mobile, ≤640px):** `20px` (each side)
-  via `.body { padding-left:20px; padding-right:20px; }`.
-- **Vertical rhythm in cases (`.cases-inf`):** `3.5em` tall, flex
-  row, justify-between.
-- **Top-of-page hero offset (`.site-title`):** `padding-top:25vh;
-  padding-bottom:25vh` (desktop) → `padding-top:18.75vw;
-  padding-bottom:10.42vw` (tablet landscape).
-- **Section-to-section gap (`.St-footer`, `.Ph`, `.St-wrap`):**
-  driven by `[data-n="N"]` height tokens:
-  `[data-n="0"]=0`, `0.5=1.04vw`, `1=2.08vw`, `1.5=3.125vw`,
-  `2=4.17vw`, `2.5=5.21vw`, `3=6.25vw`, `3.5=7.29vw`, `4=8.33vw`,
-  `4.5=9.375vw`, `5=10.42vw`, `5.5=11.46vw`, `6=12.5vw`,
-  `6.5=13.54vw`, `7=14.58vw`, `7.5=15.625vw`, `8=16.67vw`,
-  `8.5=17.71vw`, `9=18.75vw`, `9.5=19.79vw`, `10=20.83vw`.
-  On mobile these collapse to absolute `5px × N` (`[data-mb="0"]=0`,
-  `0.5=5px`, `1=10px`, ... `15=150px`).
-- **Top-shadow ellipse (`.Sd`):** `box-shadow:inset 0 6.25vw 5vw
-  rgba(0,0,0,1); height:12.5vw; left:-6.25vw; width:calc(100% +
-  12.5vw)` — a vignette cap at the top of the page over the
-  WebGL canvas. On mobile (`.is-any .Sd`) reduced to
-  `box-shadow:inset 0 40px 32px #000`.
+- **Base unit:** `--n` = `2.083vw` (30px at 1440). Section gaps use
+  multiples: `--sp-0-5` 1.042vw, `--sp-1` 2.083vw, `--sp-2` 4.167vw,
+  `--sp-3` 6.25vw, `--sp-4` 8.333vw, `--sp-5` 10.417vw, `--sp-6` 12.5vw,
+  `--sp-8` 16.667vw, `--sp-10` 20.833vw (observed `[data-n="N"]` ladder,
+  0.5 to 10 in half steps). At ≤640px the same names become multiples
+  of 10px (observed `[data-mb]` ladder in 5px steps) — see the media
+  overrides in Design Tokens.
+- **Page side padding:** `--pad-x` 12.5vw (desktop and tablet),
+  20px at ≤640px (observed `.body` padding).
+- **Header side padding:** `--gutter` 3.125vw left (logo) and
+  `--gutter-r` 2.625vw right (menu label) (observed); both 20px at
+  ≤640px.
+- **Header height:** `--header-h` `max(60px, 6.25vw)` (observed 6.25vw,
+  60px at ≤1280px).
+- **Hero vertical padding:** `25vh` top and bottom; `18.75vw` top and
+  `10.42vw` bottom from 641 to 1180px (observed `.site-title`).
+- **Columns gap:** `.col` padding `0 2.083vw` (observed `.col-wrap`).
 - **Radii:**
-  - Full round (default for buttons, cursor, badges): `100%` or
-    `border-radius:100vmax` on `.ui-btn` and friends.
-  - Pill button border: `2.0833vw` (≈30px @ 1440w) on `.ui-btn .bd`.
-  - `ui-btn` is `border-radius:100vmax; height:2.15rem;
-    min-width:4.17vw`.
-  - Chat input: `border-radius:1.25em` (with `--tt-r:1.25em` token).
-  - WebGL hover target: `border-radius:214.992px` on `.thumb`
-    (matches H1 font-size in pixels at the time of capture).
-  - WebGL container radius is variable: 11 steps
-    `[data-border-radius="0"..."1"]` map to `0 → 6.25vw` on desktop
-    and `0 → 30px` on mobile.
-  - 3D-rendered `gl-about8Group` panel radius on mobile: `0 0 30px
-    0` (rounded only bottom-right).
-- **Shadows:** the system has two distinct shadow patterns —
-  - **Inner bezel / "pressed" surface** (used on cursor halo, thumb
-    capsule, chat bubble, ui-budge): `box-shadow:inset 0 2px 2px
-    #1e1f1f, inset 0 3px 2px #dbd6d0, inset 0 3px 3px #dbd6d0`.
-    Mobile variant reduces to `inset 0 1px 1px #1e1f1f, inset 0 1px
-    1px #dbd6d0, inset 0 2px 2px #dbd6d0`.
-  - **Outer "scroll progress" ring:** none (just stroke). Top
-    vignette `.Sd`: `box-shadow:inset 0 6.25vw 5vw #000`.
+  - `--r-pill` `100vmax`: pills, discs, cursor, scroll disk (observed).
+  - `--r-thumb` `1em`: the pebble (observed `.thumb { border-radius: 1em }`
+    on a 0.53em square, so it renders as a circle).
+  - `--r-bd` `2.0833vw`: pill button border `.bd` (observed).
+  - `--r-panel` `6.25vw`: the about media panel at rest, animating to 0
+    when revealed (spec use of the observed `[data-border-radius]`
+    ladder, 0 → 6.25vw; 30px on mobile).
+- **Shadows (observed):**
+  - `--shadow-bezel` `inset 0 2px 2px #1E1F1F, inset 0 3px 2px #DBD6D0, inset 0 3px 3px #DBD6D0`
+    (cursor disc, pebble plate, spark badge). Mobile:
+    `--shadow-bezel-sm` `inset 0 1px 1px #1E1F1F, inset 0 1px 1px #DBD6D0, inset 0 2px 2px #DBD6D0`.
+  - `--shadow-vignette` `inset 0 6.25vw 5vw #000000` on `.Sd`; mobile
+    `inset 0 40px 32px #000000`.
+  - No drop shadows anywhere.
 
 ### Iconography
 
-A custom sprite of three inline `<symbol>`s is defined in a hidden
-`<div>` near the end of `<body>` (the SVG container is `display:none`
-and only `<use>` references render it). The set is intentionally tiny:
+The original defines a three-symbol sprite in a hidden `<svg>` at the end
+of `<body>` and uses it through `<use>`: a four-point spark (`#i-start`,
+`viewBox="0 0 53.84 53.72"`), an arrow (`#i-arrow`, `viewBox="0 0 100 100"`)
+and a circle (`#i-circle`, `viewBox="0 0 100 100"`, `r="50"`). The only
+other artwork is the studio's hand-drawn character mark (inline, `viewBox="0 0 160 90"`).
+No icon library.
 
-- `#i-start` — 4-point spark / star, `viewBox="0 0 53.84 53.72"`,
-  single `<path>`.
-- `#i-arrow` — a 5-point arrow with notch, `viewBox="0 0 100 100"`,
-  hand-tuned to fit inside a circle. Used for the cursor body and
-  the scroll-progress arrow.
-- `#i-circle` — `viewBox="0 0 100 100"`, a single `<circle cx="50"
-  cy="50" r="50">`. Used as the scroll-progress disk behind the
-  arrow.
+The build redraws the three symbols with original paths (spec):
 
-The only other iconography is the wordmark SVG itself (the
-"Tokyo-mon" hand-drawn character mark), which is inlined into every
-`Sm` footer block and shown in the home hero as `.logovr svg`
-(`viewBox="0 0 160 90"`, single long `<path>`). The favicon is
-`https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/icon/favicon.svg`
-(also the mask-icon for Safari pinned tabs in `#ffffff`). No
-third-party icon library is used.
+```html
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-start" viewBox="0 0 54 54"><path d="M27 0 C29 17 37 25 54 27 C37 29 29 37 27 54 C25 37 17 29 0 27 C17 25 25 17 27 0 Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 100 100"><path d="M50 12 L82 46 L60 46 L60 88 L40 88 L40 46 L18 46 Z"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50"/></symbol>
+</svg>
+```
+
+- `#i-start` is a concave four-point star (curved sides), filled
+  `currentColor`.
+- `#i-arrow` points **up** at rest. Uses rotate it.
+- The studio mark is replaced by an original mark (spec): a horizontal
+  figure eight, two 22-unit circles side by side, stroke only:
+  `<svg viewBox="0 0 160 90"><circle cx="58" cy="45" r="22"/><circle cx="102" cy="45" r="22"/></svg>`
+  with `fill: none; stroke: currentColor; stroke-width: 6`.
+- The `.sprite` element: `position: absolute; width: 0; height: 0; overflow: hidden`.
+- Favicon (spec): inline SVG data URI, charcoal disc with an orange
+  spark (see Build Specification → Head).
+
+---
+
+## Design Tokens
+
+The only `:root` block in the build. Paste verbatim. `--header-h` is
+re-declared as `60px` on `html` inside the `(max-width: 1280px)` query,
+and the tokens listed after the block are re-declared on `html` inside
+the ≤640px query; nothing else is re-declared.
+
+```css
+:root {
+  /* color — observed */
+  --col-black: #1E1F1F;
+  --col-white: #DBD6D0;
+  --col-black2: #1C1D1D;
+  --col-black3: #141414;
+  --col-gray: #3C3C3C;
+  --col-orange: #DC5648;
+  --col-void: #000000;
+  /* color — spec */
+  --text-muted-dark: #A39E99;
+  --text-muted-light: #5A5856;
+  --bone-20: rgba(219, 214, 208, 0.2);
+  --bone-30: rgba(219, 214, 208, 0.3);
+  --ink-30: rgba(30, 31, 31, 0.3);
+  --ink-10: rgba(30, 31, 31, 0.1);
+  --thumb-1a: #DC5648;
+  --thumb-1b: #3C3C3C;
+  --thumb-2a: #DBD6D0;
+  --thumb-2b: #8A847D;
+  --thumb-3a: #6B655E;
+  --thumb-3b: #141414;
+  --particle: #DBD6D0;
+
+  /* type */
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --fs-display: min(14.93vw, 286.66px);
+  --fs-cases: min(14.93vw, 286.66px);
+  --fs-menu: clamp(44px, 6.25vw, 120px);
+  --fs-h4: clamp(24px, 3.125vw, 60px);
+  --fs-h5: clamp(18px, 1.666vw, 32px);
+  --fs-editor: clamp(15px, 1.076vw, 20.66px);
+  --fs-logo: clamp(14px, 1.041vw, 20px);
+  --fs-body: clamp(14px, 0.972vw, 18.66px);
+  --fs-s: clamp(12px, 0.833vw, 16px);
+  --fs-xs: clamp(11px, 0.763vw, 14.65px);
+  --lh-body: 1.42;
+  --lh-lead: 1.6;
+  --lh-head: 1.2;
+  --lh-small: 1.5;
+  --row-pitch: 0.6em;
+
+  /* space */
+  --n: 2.083vw;
+  --sp-0-5: 1.042vw;
+  --sp-1: 2.083vw;
+  --sp-2: 4.167vw;
+  --sp-3: 6.25vw;
+  --sp-4: 8.333vw;
+  --sp-5: 10.417vw;
+  --sp-6: 12.5vw;
+  --sp-8: 16.667vw;
+  --sp-10: 20.833vw;
+  --pad-x: 12.5vw;
+  --gutter: 3.125vw;
+  --gutter-r: 2.625vw;
+  --header-h: max(60px, 6.25vw);
+  --desc-w: 25vw;
+
+  /* sizes */
+  --scroll-d: clamp(48px, 4.167vw, 72px);
+  --cursor-d: clamp(72px, 6.667vw, 128px);
+  --budge-d: clamp(64px, 7.778vw, 150px);
+  --thumb-d: 0.53em;
+
+  /* radius, shadow */
+  --r-pill: 100vmax;
+  --r-thumb: 1em;
+  --r-bd: 2.0833vw;
+  --r-panel: 6.25vw;
+  --shadow-bezel: inset 0 2px 2px #1E1F1F, inset 0 3px 2px #DBD6D0, inset 0 3px 3px #DBD6D0;
+  --shadow-bezel-sm: inset 0 1px 1px #1E1F1F, inset 0 1px 1px #DBD6D0, inset 0 2px 2px #DBD6D0;
+  --shadow-vignette: inset 0 6.25vw 5vw #000000;
+  --vignette-opacity: 0.6;
+
+  /* motion */
+  --ease-soft: cubic-bezier(0.32, 0.94, 0.6, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.68, 0.06);
+  --ease-wipe: cubic-bezier(0.66, 0, 0.34, 1);
+  --ease-linear: linear;
+  --dur-flip: 100ms;
+  --dur-fast: 300ms;
+  --dur-exit: 400ms;
+  --dur-menu: 450ms;
+  --dur-label: 600ms;
+  --dur-fade: 700ms;
+  --dur-rule: 1200ms;
+  --dur-reveal: 1400ms;
+  --dur-media: 1800ms;
+  --dur-budge: 24s;
+  --dur-mq-1: 46s;
+  --dur-mq-2: 52s;
+  --dur-mq-3: 40s;
+  --stagger: 50ms;
+
+  /* layers */
+  --z-canvas: 1;
+  --z-page: 2;
+  --z-menu: 5;
+  --z-fixed: 6;
+  --z-cursor: 99;
+  --z-name: 100;
+  --z-skip: 200;
+}
+
+/* Breakpoints (cannot be custom properties):
+   1920 cap · 1366 · 1280 · 1180 · 844 landscape · 768 · 640 · 560 short */
+```
+
+Mobile overrides (observed values, written once, inside the last
+`@media (max-width: 640px)` block of the stylesheet):
+
+```css
+@media (max-width: 640px) {
+  html {
+    --pad-x: 20px;
+    --gutter: 20px;
+    --gutter-r: 20px;
+    --n: 10px;
+    --fs-display: 15.5vw;
+    --fs-cases: 17.916vw;
+    --r-panel: 30px;
+    --sp-0-5: 5px; --sp-1: 10px; --sp-2: 20px; --sp-3: 30px; --sp-4: 40px;
+    --sp-5: 50px; --sp-6: 60px; --sp-8: 80px; --sp-10: 100px;
+    --shadow-bezel: var(--shadow-bezel-sm);
+    --shadow-vignette: inset 0 40px 32px #000000;
+    --desc-w: calc(100vw - 40px);
+  }
+}
+```
 
 ---
 
 ## Layout & Grid
 
-- **Page shell:** `#__app` is a 100vw × 100vh absolutely-positioned
-  flex container; inside it, `.Sc` (`.s-container`) is a
-  `position:sticky;top:0;height:100vh` viewport, and `.Sw` (`.s-scroller`)
-  is the scroll layer with `overflow-x:hidden;overflow-y:scroll`.
-  A fixed WebGL `<canvas id="js-back">` sits behind everything at
-  `z-index:1`; the page is in front at `z-index:2`; nav/header/footer
-  float above at `z-index:6` (`.ui-fixed`) / `99` (`.ui-cursor`) /
-  `100` (`.ui-name`).
-- **Page body width:** full viewport, but text content is centered
-  inside `.body { padding-left:12.5vw; padding-right:12.5vw; }` so
-  the readable column is `100vw − 25vw = 75vw` wide on desktop.
-- **Columns:** the site uses two custom grid systems:
-  - `.col-wrap` (used in footers, about-blocks, contact-block): flex
-    row with `margin-left/right:-2.083vw; .col` has
-    `padding:0 2.083vw; width:50%` by default; switches to 33.3% with
-    `data-col="3"`, 25% with `data-col="4"`, 20% with `data-col="5"`.
-  - `.team-ul`: 3-column flex row, `width:33.3%` per
-    `.team-li`, with a 12.5vw top / 6.25vw bottom offset per item via
-    `:nth-child(3n-1) { margin-top:0 }`.
-- **Breakpoints** (defined by media queries in the inline CSS):
-  - `min-width:640px` — re-justify the subtitle.
-  - `min-width:1366px` — primary type-scale boundary; on screens
-    ≥1366px the font sizes step *up* again, capped at 1680 and 1920.
-  - `min-width:1680px` — upper type cap; `.f-m` becomes `16.24px`,
-    `.h1` stays fluid.
-  - `min-width:1920px` — absolute cap; fonts pin to `.611vw` etc.
-  - `max-width:1366px` — down-step type cap.
-  - `max-width:1280px` — `.ui-btn` height drops to `28px`,
-    `.ui-scroll` padding to `23.8px`.
-  - `max-width:1180px` — `.body` padding 12.5vw, `.site-title
-    [data-str=canwe]` becomes full-width right-aligned, `.ui-budge`
-    repositions.
-  - `max-width:1180px` and portrait — `--form-w:100%` (chat
-    full-width), `[data-n]` collapse to absolute 15px steps.
-  - `max-width:844px` landscape — `.h1` drops to `11.944vw`,
-    `.site-title` reduces to `18.75vw` top.
-  - `max-width:768px` — chat form 100% wide, padding 90px sides.
-  - `max-width:640px` — primary mobile breakpoint. Type caps, body
-    becomes `14px`, hero `.h1` is `14.1835vw`, not-found `.h0` is
-    `40.6vw` (`.is-any`) or `89.4vw` (non-portrait), `[data-mb]`
-    steps go live. `[data-bg=home] .Sm` padding 0.
-  - `max-height:560px` — only kicks in inside `.Cb` blocks, dropping
-    `[data-mb="4"]` to 20px.
-- **Vertical rhythm:** the home page is built as a sequence of
-  full-bleed stacked sections inside `<main class="Pc s-body">`:
-  1. `.Ph` (Page hero) — the wordmark + small description
-  2. `.Pb` (Page body) — the "We approach every project with..."
-     intro + case-study marquee + View Cases link
-  3. `.Pf` (Page footer, `[data-bg="black"]`) — large "About us"
-     panel with full-bleed video
-  4. `.Sm` (Sub mini-footer) — logo / address / SNS / email row
+- **Max content width:** none — full-bleed. Text columns are bounded by
+  `--pad-x` on both sides (readable width `100vw − 25vw` = 75vw on
+  desktop).
+- **Page shell (original):** `#__app` holds a sticky viewport `.Sc` and
+  a custom scroll layer `.Sw`, a fixed WebGL canvas `#js-back` at
+  `z-index: 1`, page content at `2`, fixed UI at `6`, cursor at `99`,
+  wordmark at `100`. **Build (spec):** native document scroll; fixed
+  `canvas#js-back` at `--z-canvas`; `main` at `--z-page`; header,
+  scroll disk and menu fixed above. No custom scroll container.
+- **Columns:** `.col-wrap { display: flex; margin: 0 calc(var(--n) * -1); }`
+  and `.col { width: 50%; padding: 0 var(--n); }` (observed; `data-col="3"`
+  gives 33.3 %, not used). At ≤768px `.col-wrap` is a column and `.col`
+  is 100 % (spec).
+- **Breakpoints:** desktop-first `max-width` queries, as in the original.
 
-The home hero is centered both axes: `.site-title {
-align-items:center; display:flex; justify-content:center;
-margin-bottom:-3.125vw; padding:25vh 0; width:100% }`, with the
-wordmark on three lines: "What / can we / make next" (last line
-right-indented). The description copy sits in the top-left at
-`top:4.17vw; left:3.125vw` (`.description`).
+| Name | Query | Main changes |
+| --- | --- | --- |
+| Cap | `(min-width: 1920px)` | type stops growing (clamp maxima) |
+| Desktop | none (base, tuned at 1440) | everything as specified |
+| Laptop | `(max-width: 1280px)` | header 60px tall; pill buttons 28px tall |
+| Tablet | `(max-width: 1180px)` | hero padding `18.75vw` / `10.42vw`; spark badge moves |
+| Landscape phone | `(max-width: 844px) and (orientation: landscape)` | hero `11.944vw`; hero padding-top `18.75vw` |
+| Small tablet | `(max-width: 768px)` | `.col-wrap` stacks; menu links left-aligned full width |
+| Mobile | `(max-width: 640px)` | token overrides above; footer 2×2; cursor off; description full width |
+| Short | `(max-height: 560px)` | hero padding `12vh` top and bottom (spec) |
+
+- **Vertical rhythm:** sections stack full-bleed: `#hero` (charcoal,
+  canvas visible through it) → `#intro` (bone) → `#cases` (bone) →
+  `#about` (charcoal) → `footer#contact` (charcoal). Gaps inside
+  sections use the `--sp-*` ladder.
+- **Hero composition:** `.site-title` is a vertical flex column,
+  `align-items: center`, so each row is centered and then pushed right
+  by its own `padding-left`; the visual result is a staircase: "What"
+  right of center, "can we" further right, "make next" wide and centered
+  with a large gap before "next". Measured on ge-hero.png at 1440×1000
+  (a screenshot of the earlier sample build, see Sources; used only
+  because it agrees with the dump's offsets):
+  "What" spans x 540–1000, "can we" 578–1140, "make next" 150–1295,
+  baselines at y ≈ 460, 585, 710 (row pitch ≈ 125px ≈ 0.58em).
+- **Description:** absolute, `top: calc(var(--header-h) * 0.667)`
+  (60px at 1440, observed `top: 4.17vw`), `left: var(--gutter)`,
+  `width: var(--desc-w)` (observed in ge-hero.png ≈ 350px wide at 1440).
+
+---
+## Page Blueprint
+
+### 0. Skip link (`.skip`)
+
+- **Purpose:** jump past the header to `#main`.
+- **Box:** `position: fixed; top: 12px; left: var(--gutter); z-index: var(--z-skip)`; `transform: translateY(-200%)`; `:focus-visible` → `translateY(0)`.
+- **Contents:** `<a class="skip" href="#main">`, `--font-sans` 400 `--fs-s`, `--col-black` on `--col-white`, padding `8px 14px`, `border-radius: var(--r-pill)`. Copy `a11y.skip`.
+
+### 1. Background canvas (`#js-back`)
+
+- **Purpose:** the drifting particle field behind the hero (stand-in for the original WebGL scene).
+- **Box:** `canvas#js-back.js-sp`, `position: fixed; inset: 0; width: 100%; height: 100%; z-index: var(--z-canvas); pointer-events: none`; `aria-hidden="true"`. Opacity 0 while `html.is-loading-a`, then `opacity: 1` over `--dur-fade` (observed `.js-sp` behavior).
+- **Contents:** drawn by JS (Behavior "Particle field").
+- **Decoration:** none; the charcoal comes from `body { background: var(--col-black) }`.
+- **Motion:** continuous while `#hero` intersects the viewport; paused otherwise.
+- **Responsive:** 70 particles ≥1024px wide, 40 from 641–1023px, 24 at ≤640px (spec).
+
+### 2. Header (`header.Hd`)
+
+- **Purpose:** wordmark left, menu toggle right; floats over everything.
+- **Box:** `position: fixed; top: 0; left: 0; right: 0; height: var(--header-h); z-index: var(--z-fixed); display: flex; justify-content: space-between; align-items: center; pointer-events: none` (children `pointer-events: auto`). Transparent; color comes from `html[data-ov]`: `dark` (over charcoal) → `--col-white`; `light` (over bone) → `--col-black`; `transition: color var(--dur-flip) var(--ease-linear)` (observed 0.1s flip).
+- **Contents:**
+  1. `a.ui-name[href="#hero"]` — `padding: 0 var(--gutter); height: 100%; display: flex; align-items: center; z-index: var(--z-name)`; `--font-sans` 400 `--fs-logo` `--lh-body`. Text: `Garden` + `<span class="js-p">Eight</span>`, `.js-p { text-transform: uppercase; padding-left: 0.33em; }` (observed; renders "Garden EIGHT", observed in ge-hero.png). Each word is wrapped in a `.clip-y` mask for the load reveal. Copy `brand.w1`, `brand.w2`, `aria-label` `a11y.home`.
+  2. `button.ui-menu` — `padding: 0 var(--gutter-r); height: 100%`; label `--font-sans` 400 `--fs-s` uppercase, `letter-spacing: 0.04em` (spec). Inside a one-line mask `.ui-menu .m` (`display: block; height: 1.42em; overflow: hidden`) sits `.y` holding two lines: `MENU` then `CLOSE`. Closed: `.y { transform: translateY(0) }` shows MENU; open: `translateY(-50%)` shows CLOSE (spec orientation; v1 records the same two-line stack, ge-hero.png shows CLOSE at rest, which this spec treats as a sample-build bug). `aria-expanded`, `aria-controls="menu"`, `aria-label` from copy `a11y.menuOpen` / `a11y.menuClose`. Copy `menu.open`, `menu.close`.
+- **Decoration:** none (the vignette belongs to the hero).
+- **Motion:** load reveal (`.clip-y` words rise, delay 400ms, spec); label slide `--dur-label` `--ease-soft`.
+- **Responsive:** height 60px at ≤1280px; paddings 20px at ≤640px.
+
+### 3. Menu overlay (`#menu`, `.ui-navi-wrap`)
+
+- **Purpose:** full-screen navigation that drops from the top.
+- **Box:** `position: fixed; inset: 0; z-index: var(--z-menu); pointer-events: none; visibility: hidden` (closed). Open (`html.is-menu-opened`): `pointer-events: auto; visibility: visible`. Child `.ui-navi-bg`: `position: absolute; inset: 0; background: var(--col-black2); transform: translateY(-101%); transition: transform var(--dur-menu) var(--ease-soft)`; open → `translateY(0)` (observed −101 % → 0 over 0.45s).
+- **Contents:**
+  1. `nav.ui-navi[aria-label="Main"]` — `position: relative; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: var(--header-h) var(--pad-x)`. A `ul` of six `li > a.ui-navi-a.clip-y` links, each `--font-serif` 600 `--fs-menu` `line-height: 1.05`, color `--col-white`, `display: inline-block`. Inside each: `span.t` (the moving word, with `data-d="0..5"`), and `i.b` (underline). Copy `nav.home` (`#hero`), `nav.cases` (`#cases`), `nav.about` (`#about`), `nav.archives` (`#`), `nav.contact` (`#contact`), `nav.ai` (`#`). The current item (`nav.home` at load, then whichever section is under the header) has `aria-current="true"` and its `.b` at `scaleX(1)`.
+  2. `div.ui-navi-footer` — `position: absolute; left: var(--pad-x); right: var(--pad-x); bottom: var(--sp-2); display: flex; justify-content: space-between; align-items: center`. Left: `p` meta, `--fs-xs` uppercase `--text-muted-dark`, copy `menu.meta`. Right: two `.ui-btn` pills, `EN` (`aria-current="true"`, filled) and `JA` (`href="#"`, placeholder), copy `menu.en`, `menu.ja`.
+- **Motion:** background drop; links cascade (`.t` from `translateY(-120%)` to `0`, `--dur-label`, delay `calc(var(--stagger) * N + 150ms)` where N = `data-d`); closing reverses with no stagger (spec).
+- **Responsive:** ≤768px links left-aligned with `padding-left: var(--pad-x)`; ≤640px `--fs-menu` floor 44px keeps six links within 100svh at 640px tall (6 × 46px = 276px).
+
+### 4. Hero (`#hero`, `section.Ph`)
+
+- **Purpose:** the staircase headline, the description and the spark badge.
+- **Box:** `position: relative; min-height: 100svh; display: flex; align-items: center; justify-content: center; overflow: hidden; background: transparent` (the canvas shows through), `color: var(--col-white)`, `data-bg="black"`.
+- **Contents (DOM order):**
+  1. `div.Sd` — vignette: `position: absolute; top: 0; left: -6.25vw; width: calc(100% + 12.5vw); height: 12.5vw; box-shadow: var(--shadow-vignette); pointer-events: none; opacity: 0` → `var(--vignette-opacity)` when loaded (`.fadein`, `--dur-fade`). (Observed geometry; observed final opacity 0.2, while ge-hero.png shows a near-black top band — pixels `#040505` at y=5 fading to `#1E1F1F` by y≈130 at 1440; this spec uses 0.6 (spec) so the header stays legible over the particles.) At ≤640px height 80px.
+  2. `p.description` — `position: absolute; top: calc(var(--header-h) * 0.667); left: var(--gutter); width: var(--desc-w); max-width: 420px (spec)`; `--font-sans` 200 `--fs-logo` `--lh-lead`, color `--col-white`; class `.fadein`. Copy `hero.desc` (≤ 120 characters, three lines at 1440).
+  3. `div.ui-budge` — the spark badge, `aria-hidden="true"`: `position: absolute; top: 11.1vw; right: 6.25vw; width: var(--budge-d); height: var(--budge-d); border-radius: var(--r-pill); background: var(--col-black2); box-shadow: var(--shadow-bezel); color: var(--col-orange)`. Inside: `svg.ring` (`viewBox="0 0 100 100"`, `circle cx=50 cy=50 r=48`, `fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3 5`) rotating with `rotate` over `--dur-budge` linear infinite (observed `rotate` keyframes on `.ui-budge`; duration spec), and `svg.spark` (`use #i-start`) at 45 % of the disc, centered, `fill: currentColor`, static. Class `.zoomin`. (Geometry observed in ge-hero.png: dashed orange ring ≈ 112px across, centered at x 1295, y 217 at 1440×1000; the disc and bezel come from v1's `.ui-budge` notes.)
+  4. `h1.site-title` — `aria-label` copy `a11y.h1`; `--font-serif` 600 `--fs-display`; `display: flex; flex-direction: column; align-items: center; width: 100%; padding: 25vh 0; margin-bottom: -3.125vw; line-height: 1; letter-spacing: 0; white-space: nowrap; color: var(--col-white)`. Three rows `span.p` (`display: flex; gap: 0.14em`), `.p + .p { margin-top: calc(var(--row-pitch) - 1em) }` (−0.4em, giving the 0.6em pitch). Rows and words (each word is `span.w > span.t[data-d]`, see Components "Mask word"):
+     - row 1 `[data-str="what"]` `padding-left: 0.4em`: `hero.w1` (d=0)
+     - row 2 `[data-str="canwe"]` `padding-left: 1.3em`: `hero.w2` (d=1), `hero.w3` (d=2)
+     - row 3 `[data-str="makenext"]` `padding-left: 0`: `hero.w4` (d=3), then `span.w._next` with `padding-left: 1.3em` holding `hero.w5` (d=4)
+     All inner words are `aria-hidden="true"` (the `h1` label carries the text).
+- **Decoration:** vignette; canvas behind.
+- **Motion:** `load-reveal` (words rise, 1400ms, stagger 50ms, first word after 200ms); description `.fadein`; badge `.zoomin` then `rotate` forever.
+- **Responsive:** ≤1180px: `padding: 18.75vw 0 10.42vw`; badge `top: auto; bottom: var(--sp-6); right: var(--pad-x)`. Landscape ≤844px: `--fs-display: 11.944vw`. ≤640px: `--fs-display: 15.5vw`; row 2 `padding-left: 0.6em`; `._next` `padding-left: 0.5em`; description full width (`--desc-w`), `top: 72px`; badge `width: 64px; height: 64px; bottom: 96px; right: 20px`. Short screens (`max-height: 560px`): `padding: 12vh 0`.
+
+### 5. Intro (`#intro`, `section.Pb`)
+
+- **Purpose:** a three-line statement between hero and cases.
+- **Box:** `background: var(--col-white); color: var(--col-black); data-bg="white"; padding: var(--sp-5) var(--pad-x) var(--sp-3)`; `position: relative; z-index: var(--z-page)`.
+- **Contents:**
+  1. `div.intro.js-iv` — centered; three `p.p.clip-y` lines, each holding one `span.t` (`data-d` 0, 1, 2), `--font-sans` 200 `--fs-h4` `--lh-head` `letter-spacing: -0.01em`, `text-align: center`. Copy `intro.l1`, `intro.l2`, `intro.l3`.
+  2. `p.intro-meta.fadein` — `margin-top: var(--sp-2)`; `--fs-xs` uppercase `letter-spacing: 0.04em`, `--text-muted-light`, centered, with an orange-free `svg` spark (`use #i-start`, 0.9em, `fill: currentColor`) before the text. Copy `intro.meta`.
+- **Motion:** `.clip-y` reveal on scroll (`data-shown`), lines stagger 50ms.
+- **Responsive:** ≤640px lines `text-align: left` and `padding-bottom: 20px` (observed); meta left-aligned.
+
+### 6. Cases (`#cases`, `section.pickup`)
+
+- **Purpose:** three case studies as giant moving serif lines with pebble thumbnails, then a "view cases" link.
+- **Box:** `background: var(--col-white); color: var(--col-black); data-bg="white"; padding: var(--sp-2) 0 var(--sp-5)`; `.pickup-wrap { overflow: hidden; width: 100% }`.
+- **Contents:**
+  1. `h2.visually-hidden` copy `cases.heading`.
+  2. `ul.pickup-ul` (`display: flex; flex-direction: column`) with three `li.pickup-li > a.pickup-a[data-cursor="view"]` (`display: block; line-height: 0; text-decoration: none; color: inherit`), `aria-label` = case title + copy `a11y.caseSuffix`. Each link holds `div.mq` (Components "Case marquee") with `--mq-dur` set to `var(--dur-mq-1|2|3)` and row 2 reversed (`.mq--rev`). Each marquee repeats: pebble `.thumb.thumb--N` + title `.l` + spark separator `.sep`. Copy `case1.title`, `case2.title`, `case3.title` and `case1.meta` etc. (meta goes into a `p.pickup-meta` under each marquee: `--fs-xs` uppercase, `--text-muted-light`, `padding: 0 var(--pad-x)`, `display: flex; justify-content: space-between`, two spans: discipline left, year right).
+  3. `div.hr.js-iv` — `margin: var(--sp-3) var(--pad-x) 0; height: 1px; overflow: hidden`; child `div` `height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%`, shown → `scaleX(1)` over `--dur-rule` (observed `.hr`).
+  4. `p.view` — `text-align: center; margin-top: var(--sp-2)`; `a.ui-link.ui-link-hn[href="#cases"][data-cursor="view"]` copy `cases.view` + `span.num` copy `cases.count` (`font-weight: 200; padding-left: 0.5em; padding-top: 1px`, observed).
+- **Motion:** marquees run continuously (CSS `ge-marquee`); pebbles fade in when shown (`opacity 0 → 0.9`, `--dur-reveal`, observed); hover dims siblings (`.l` opacity 0.5 / 1, observed).
+- **Responsive:** ≤640px `--fs-cases: 17.916vw`; meta row stays; hover dimming off on touch (all `.l` opacity 1).
+
+### 7. About (`#about`, `section.Pf`)
+
+- **Purpose:** a full-bleed media panel and the studio's short statement.
+- **Box:** `background: var(--col-black); color: var(--col-white); data-bg="black"; padding: var(--sp-3) 0 var(--sp-6)`; `position: relative; z-index: var(--z-page)`.
+- **Contents:**
+  1. `div.Pf-body.zoomin` — `height: calc(100svh - var(--header-h)); margin: 0 var(--gutter); position: relative; overflow: hidden; border-radius: var(--r-panel)`; `role="img"` with `aria-label` copy `about.mediaAlt`. Inside, `div.media` (Components "Gradient media") and `p.Pf-caption` (`position: absolute; left: var(--sp-1); bottom: var(--sp-1); --font-serif` 600 `--fs-h5`, `--col-white`; copy `about.caption`). On show: `border-radius` animates `var(--r-panel) → 0` and `transform: scale(0.92) → scale(1)` over `--dur-reveal` `--ease-soft` (spec, built on observed `.zoomin` + radius ladder).
+  2. `div.col-wrap` — `margin: var(--sp-4) var(--pad-x) 0` (inner `.col` padding `0 var(--n)`):
+     - `.col` 1: `p.label` `--fs-xs` uppercase `--text-muted-dark`, copy `about.label`.
+     - `.col` 2 `.editor`: `p.slidein` `--font-sans` 200 `--fs-editor` `--lh-lead`, `opacity: 0.9` when shown (observed editor paragraphs end at 0.9), copy `about.body`; then `p.slidein` with `a.ui-link.ui-link-bl[href="#about"][data-cursor="view"]` copy `about.link`.
+- **Motion:** `.zoomin` panel; `.slidein` paragraphs (1em up + fade, 1400ms); gradient media drifts (`ge-drift`).
+- **Responsive:** ≤768px `.col-wrap` stacks (label above paragraph); ≤640px `.Pf-body` `height: auto; aspect-ratio: 3 / 2` (observed `.a-mask` 66.67 % padding), margins 20px, radius 30px.
+
+### 8. Footer (`footer.Sm#contact`)
+
+- **Purpose:** mark, year, social links and the copy-email button.
+- **Box:** `background: var(--col-black); color: var(--col-white); data-bg="black"; height: var(--header-h)` (observed 6.25vw); `padding: 0 var(--pad-x)`; `display: grid; grid-template-columns: 1fr auto 1fr; align-items: center`; `border-top: 1px solid var(--bone-20)` (spec).
+- **Contents:**
+  1. `div.Sm-left` (`display: flex; align-items: center; gap: var(--sp-1)`): `a.Sm-logo[href="#hero"]` with the eight mark (`height: 1.67vw; min-height: 24px`, observed; `aria-label` copy `a11y.top`) and `p.Sm-year` `--font-sans` 200 `--fs-s`, copy `footer.year`.
+  2. `ul.Sm-sns` — centered, `display: flex; gap: var(--sp-1)`; three `a.ui-link.ui-link-sns[href="#"]` `--fs-s`, copy `social.ig`, `social.x`, `social.in`, each with `aria-label` copy `a11y.ig` / `a11y.x` / `a11y.in`.
+  3. `button.Sm-mail.ui-btn-mail` — `justify-self: end`; one-line mask `.o` holding three `span.t` lines (`footer.email`, `footer.copy`, `footer.copied`); `--fs-s`; underline `.b`. See Components "Copy-email button".
+- **Motion:** words `.clip-y` reveal on scroll.
+- **Responsive:** ≤640px `height: auto; padding: var(--sp-3) 20px; grid-template-columns: 1fr 1fr; row-gap: 20px` → 2×2 (logo+year top-left, mail top-right, social bottom-left, empty bottom-right) (observed 2×2 restructuring; placement spec).
+
+### 9. Scroll disk (`button.ui-scroll`)
+
+- **Purpose:** shows reading progress; click scrolls down one screen, or to the top once the footer is visible.
+- **Box:** `position: fixed; right: var(--gutter-r); bottom: var(--sp-1); width: var(--scroll-d); height: var(--scroll-d); z-index: var(--z-fixed); border-radius: var(--r-pill); color: inherit` (follows `html[data-ov]` like the header). Hidden until loaded: `transform: translate3d(calc(100% + var(--gutter-r) + 10px), 0, 0)` → `translate3d(0, 0, 0)` over `--dur-reveal` (observed off-canvas 110 % slide). Measured on ge-hero.png: a 60px ring centered at x 1380, y 940 at 1440×1000.
+- **Contents:** `svg.progress` (`viewBox="0 0 124 124"`, track `circle r=60` `stroke: var(--bone-30)` on dark / `var(--ink-30)` on light, bar `circle r=60` `stroke: currentColor; stroke-width: 4; fill: none; pathLength: 1; stroke-dasharray: 1; stroke-dashoffset: 1 − progress`, rotated −90° so it starts at 12 o'clock); `span.arrow` with `svg.bg` (`use #i-circle`, `fill: currentColor`, `opacity: 0.08`, `transform: scale(0.7)` → hover `scale(1)` over 300ms) and `svg.ic` (`use #i-arrow`, 34 % of the disk, `fill: currentColor`). The arrow points down (`rotate(180deg)`) until the footer is visible, then up (`rotate(0)`) over `--dur-fade` (observed: rotates −180° when the footer enters). `aria-label` copy `a11y.scrollDown` / `a11y.scrollTop`.
+- **Responsive:** ≤640px `right: 20px; bottom: 20px`, size 48px.
+
+### 10. Custom cursor (`.ui-cursor`)
+
+- **Purpose:** the "view" bubble that follows the pointer over cases and view links.
+- **Box:** `position: fixed; left: 0; top: 0; width: var(--cursor-d); height: var(--cursor-d); margin: calc(var(--cursor-d) / -2) 0 0 calc(var(--cursor-d) / -2); z-index: var(--z-cursor); pointer-events: none`; moved with `transform: translate3d(x, y, 0)` by JS. `aria-hidden="true"`. Rendered only when `(hover: hover) and (pointer: fine)`; otherwise `display: none`.
+- **Contents:** `span.bg` (`position: absolute; inset: 0; border-radius: var(--r-pill); background: var(--col-black2); box-shadow: var(--shadow-bezel)`) and `span.icon` (`svg use #i-arrow`, 36 % of the disc, `fill: var(--col-white)`, `transform: rotate(45deg)` so the arrow points up-right (spec; the original rotates its own arrow −90°, whose rest direction is not recorded)). Both `transform: scale(0)` at rest → `scale(1)` in `[data-cursor-type="view"]` over `--dur-fast`.
+- **Motion:** position eased with lerp factor 0.18 per frame (spec).
+
+### DOM skeleton
+
+```html
+<body>
+  <a class="skip" href="#main"></a>
+  <canvas id="js-back" class="js-sp" aria-hidden="true"></canvas>
+  <header class="Hd">
+    <a class="ui-name" href="#hero" aria-label="">
+      <span class="clip-y"><span class="t" data-d="0">Garden</span></span><span class="js-p clip-y"><span class="t" data-d="1">Eight</span></span>
+    </a>
+    <button class="ui-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="">
+      <span class="m"><span class="y"><span></span><span aria-hidden="true"></span></span></span>
+    </button>
+  </header>
+  <div class="ui-navi-wrap" id="menu" inert>
+    <div class="ui-navi-bg"></div>
+    <nav class="ui-navi" aria-label="Main">
+      <ul>
+        <li><a class="ui-navi-a clip-y" href="#hero" aria-current="true"><span class="t" data-d="0"></span><i class="b" aria-hidden="true"></i></a></li>
+        <!-- 5 more: #cases, #about, #, #contact, # -->
+      </ul>
+    </nav>
+    <div class="ui-navi-footer">
+      <p class="meta"></p>
+      <div class="lang"><a class="ui-btn is-current" href="#" aria-current="true"></a><a class="ui-btn" href="#" lang="ja"></a></div>
+    </div>
+  </div>
+  <main id="main">
+    <section class="Ph" id="hero" data-bg="black">
+      <div class="Sd fadein" aria-hidden="true"></div>
+      <p class="description fadein"></p>
+      <div class="ui-budge zoomin" aria-hidden="true"><svg class="ring"></svg><svg class="spark"></svg></div>
+      <h1 class="site-title" aria-label="">
+        <span class="p" data-str="what"><span class="w clip-y"><span class="t" data-d="0" aria-hidden="true"></span></span></span>
+        <span class="p" data-str="canwe"><span class="w clip-y">…d=1…</span><span class="w clip-y">…d=2…</span></span>
+        <span class="p" data-str="makenext"><span class="w clip-y">…d=3…</span><span class="w _next clip-y">…d=4…</span></span>
+      </h1>
+    </section>
+    <section class="Pb" id="intro" data-bg="white">
+      <div class="intro js-iv"><p class="p clip-y"><span class="t" data-d="0"></span></p><!-- ×3 --></div>
+      <p class="intro-meta fadein js-iv"><svg></svg><span></span></p>
+    </section>
+    <section class="pickup" id="cases" data-bg="white" aria-labelledby="cases-h">
+      <h2 class="visually-hidden" id="cases-h"></h2>
+      <div class="pickup-wrap">
+        <ul class="pickup-ul">
+          <li class="pickup-li js-iv">
+            <a class="pickup-a" href="#cases" data-cursor="view" aria-label="">
+              <div class="mq" style="--mq-dur: var(--dur-mq-1)" aria-hidden="true">
+                <div class="mq-anim">
+                  <div class="mq-t"><span class="item"><span class="thumb thumb--1"><span class="b"></span><span class="g"></span></span><span class="l"></span><svg class="sep"></svg></span><!-- item ×3 --></div>
+                  <div class="mq-t"><!-- identical copy --></div>
+                </div>
+              </div>
+              <p class="pickup-meta"><span></span><span></span></p>
+            </a>
+          </li>
+          <!-- li ×2 more; the second .mq also has class mq--rev -->
+        </ul>
+      </div>
+      <div class="hr js-iv" aria-hidden="true"><div></div></div>
+      <p class="view js-iv fadein"><a class="ui-link ui-link-hn" href="#cases" data-cursor="view"><span class="label"></span><span class="num"></span><i class="b" aria-hidden="true"></i></a></p>
+    </section>
+    <section class="Pf" id="about" data-bg="black" aria-labelledby="about-h">
+      <h2 class="visually-hidden" id="about-h"></h2>
+      <div class="Pf-body zoomin js-iv" role="img" aria-label="">
+        <div class="media"><span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span></div>
+        <p class="Pf-caption" aria-hidden="true"></p>
+      </div>
+      <div class="col-wrap">
+        <div class="col"><p class="label slidein js-iv"></p></div>
+        <div class="col editor"><p class="slidein js-iv"></p><p class="slidein js-iv"><a class="ui-link ui-link-bl" href="#about" data-cursor="view"><span class="label"></span><i class="b" aria-hidden="true"></i></a></p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="Sm" id="contact" data-bg="black">
+    <div class="Sm-left"><a class="Sm-logo" href="#hero" aria-label=""><svg></svg></a><p class="Sm-year"></p></div>
+    <ul class="Sm-sns"><li><a class="ui-link ui-link-sns" href="#" aria-label=""></a></li><!-- ×3 --></ul>
+    <button class="Sm-mail ui-btn-mail" type="button" aria-label="">
+      <span class="o"><span class="t"></span><span class="t" aria-hidden="true"></span><span class="t" aria-hidden="true"></span></span><i class="b" aria-hidden="true"></i>
+    </button>
+    <p class="visually-hidden" role="status" aria-live="polite" id="mail-status"></p>
+  </footer>
+  <button class="ui-scroll" type="button" aria-label="">
+    <svg class="progress" viewBox="0 0 124 124"><circle class="track" cx="62" cy="62" r="60"/><circle class="bar" cx="62" cy="62" r="60" pathLength="1"/></svg>
+    <span class="arrow"><svg class="bg"><use href="#i-circle"/></svg><svg class="ic"><use href="#i-arrow"/></svg></span>
+  </button>
+  <div class="ui-cursor" aria-hidden="true"><span class="bg"></span><span class="icon"><svg viewBox="0 0 100 100"><use href="#i-arrow"/></svg></span></div>
+  <svg class="sprite" aria-hidden="true" focusable="false"><!-- 3 symbols --></svg>
+</body>
+```
 
 ---
 
 ## Components
 
-### Header / Nav
-- **Structure:** `<header class="Hd">` containing a left `.ui-name`
-  (the wordmark "Garden / One") and a right `.ui-navi-r` (a
-  `<a class="ui-menu">` with the words "CLOSE / MENU" stacked
-  vertically). The full-screen nav menu is a sibling `.ui-navi-wrap`
-  that is `position:fixed;right:0;top:0;width:100vw;height:100%;
-  pointer-events:none;transform:translateY(-101%)` and slides in
-  on `.is-menu-opened`.
-- **Height:** `.ui-name` and `.ui-navi-r` are both
-  `height:6.25vw; min-height:2em`. On mobile they are `60px` (`@1280`
-  breakpoint) → `60px` (`@640`).
-- **Padding:** `.ui-name { padding:0 3.125vw }` (left/right of logo);
-  `.ui-navi-r { padding:0 2.625vw }`.
-- **Font:** logo wordmark is `f-logo` (size 1.041vw, line-height
-  1.42, weight 400, letterspacing normal). The word "One" is
-  uppercased via `.js-p { text-transform:uppercase }` and padded
-  `padding-left:0.33em` from "Garden".
-- **Hover:** the "CLOSE / MENU" `.y` label slides
-  `transform:translateY(-100%)` ↔ `translateY(0)` over `.45s`
-  (`.ui-menu .y` + `.is-menu-opened .ui-menu .y`).
-- **Background menu open:** the `.ui-navi-bg` is the dark
-  `--col-black` plane that slides in from `translateY(-101%)` to
-  `translateY(0)`. The nav links themselves are staggered: each
-  `[data-d="N"] .t` element gets a 0.05s additional transition
-  delay so the items cascade in 50ms apart.
-- **Active route indicator:** a 1px-tall bar `.b` is `position:absolute;
-  bottom:0; height:1px; width:100%; transform:scaleX(0);` and
-  scales to `scaleX(1)` on `:hover` and on the `.nuxt-link-exact-active`
-  link.
-- **Footer nav (`.ui-navi-footer`):** holds the language toggle
-  (`.ui-navi-r.ui-lang`) — a single `JA` link that uses
-  `nuxt-link-exact-active` to disable pointer events.
-- **Mobile menu:** a 6th link "AI" appears in `.ui-navi` for the
-  chatbot route.
+### Mask word (`.clip-y > .t`)
 
-### Page hero wordmark (`.site-title`)
-- **Anatomy:** `<div class="h1">` with three `<div class="p o">`
-  children, one per "row" of the wordmark. Each `.p` contains one
-  or two `<div class="w t js-c">` word cells.
-- **Lines (home):** "What" / "can we" / "make next", where "can we"
-  is two cells on the same line (`<div data-str="canwe">`) with a
-  different `padding-left` (1.3em).
-- **Indent overrides:** `[data-str="what"] { padding-left:0.4em;
-  text-align:left }`, `[data-str="canwe"] { padding-left:1.3em;
-  white-space:nowrap }`, `[data-str="make"] { padding-left:0 }`,
-  `[data-str="next"] { padding-left:1.3em }`. The right-most
-  indent of "next" creates the staircase.
-- **Type:** `font-family:gunsan; font-weight:600; font-size:14.93vw;
-  line-height:0.51 (overridden to 0.765 inside the `.clip-y`
-  variant); letter-spacing:0`. Per-word clip-y animation lifts each
-  row in from `translateY(140%)` to `translateY(0)` on load, with
-  50ms stagger between `[data-d="N"]` cells.
-- **Wrap:** `display:flex; flex-wrap:wrap; justify-content:center;
-  align-items:center; width:100%`.
+- **Purpose:** the reveal primitive for every display word and header word.
+- **Anatomy:** outer `.clip-y` (or `.w.clip-y`) `display: inline-block; overflow: hidden; vertical-align: top; line-height: 1; padding-bottom: 0.06em` (spec padding so round glyph bottoms are not shaved; ge-hero.png shows flat-cut bowls on "can we" and "make", which this spec treats as a defect); inner `.t` `display: inline-block; transform: translate3d(0, 140%, 0); transition: transform var(--dur-reveal) var(--ease-soft); transition-delay: calc(var(--stagger) * var(--d, 0))`. JS copies `data-d` into `style="--d:N"` (or the build writes `style="--d:N"` directly; spec).
+- **Shown:** ancestor `[data-shown="1"]` or `html.is-loaded` for hero/header words → `.t { transform: translate3d(0, 0, 0) }`.
 
-### Intro paragraph (`.intro`)
-- **Position:** centered, sitting between the hero and the case
-  marquee.
-- **Copy:** three lines (`.p` each), set in `lausanne 200/1.25em`,
-  centered. The mobile variant sets `text-align:left;
-  padding-bottom:20px`.
-- **Animation:** same clip-y + 50ms stagger as the hero wordmark.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default (hidden) | none | inherit | none | `.t` `translate3d(0, 140%, 0)` | — |
+| Shown | none | inherit | none | `.t` `translate3d(0, 0, 0)` | `transform 1400ms var(--ease-soft)`, delay `50ms × d` |
+| Hover (inside links) | none | inherit | the link's `.b` underline grows (see Text link) | `.t` unchanged | — |
+| Focus-visible (inside links) | none | inherit | link outline (see Text link) | `.t` unchanged | — |
+| Reduced motion | none | inherit | none | none (always shown) | none |
 
-### Case-study marquee (`.pickup`)
-- **Structure:** `<div class="pickup-wrap">` (overflow:hidden,
-  width:100vw) → `<div class="pickup-ul">` (display:flex,
-  flex-direction:column, justify-content:space-between) → a
-  vertical stack of `<article class="pickup-li">` items.
-- **Each item:** contains a `<a class="pickup-a">` (block,
-  text-align:center, line-height:0) which in turn holds a
-  `.cases-h1` typography block.
-- **`.cases-h1`** is the marquee title — a multi-row wordmark
-  with a round "thumb" capsule embedded in the first word.
-  Thumb is `.thumb { border-radius:1em; display:inline-block;
-  height:.53em; margin-top:-.285em; width:.53em; position:absolute;
-  top:50% }` and contains a video (`.js-bg-video-inview`) for
-  `photoyoshi` and image backgrounds (`.js-bg-img-inview` with
-  data-d1x/data-d2x/data-mob) for the static case studies.
-- **The thumb background plate** `.cases-h1 .thumb .b` is
-  `hsla(33,13%,84%,0.2)` with the inset "pressed" bezel shadow,
-  fading in via `opacity:0 → 1` over `.6s cubic-bezier(.32,.94,.6,1)`
-  when `[data-shown="1"]`.
-- **Marquee animation:** the `.mq-anim` container has
-  `transform:translate(0)` initially and is translated to its
-  end position by JS (`.js-sp` opacity 0 on load, set to 1 by
-  the loading class removal). On a reduced-motion device
-  (`.is-reduced`) it falls back to `padding-left:3.125vw` instead
-  of scrolling.
-- **Type:** `font-family:gunsan; font-weight:600; line-height:0.6`
-  inside `.mq.clip-y`, 14.93vw in size, but the `.mq` is set to
-  `font-size:0` and contains `<div class="w t">` cells which hold
-  the actual size (so the cells snap to a strict baseline).
-- **Cases visible on the home (May 2026 dump):** `photoyoshi` (video
-  thumb), `phil-studio` (image thumb), `anai-wood` (image thumb);
-  7 more `<article class="pickup-li">` slots are reserved but
-  un-rendered (`<!---->` placeholders).
-- **Selected/hover state:** `.pickup-a .cases-h1 .l` is the literal
-  wordmark text rendered above the thumb. It is `opacity:0.5`
-  when `.entered`, `opacity:1` on `.selected`, transitions
-  `opacity .6s cubic-bezier(.32,.94,.6,1)`.
+### Text link (`.ui-link`, `.ui-link-hn`, `.ui-link-bl`, `.ui-link-sns`)
 
-### View Cases link (`.ui-link-hn`)
-- **Anatomy:** inline-block wrapper that holds a numeric badge
-  (e.g. "01") and a label. `.ui-link-hn .num` is `font-weight:200;
-  padding-left:0.5em; padding-top:1px`.
-- **Underline:** on hover, the same `.a .b` 1px line scales from
-  `scaleX(0)` → `scaleX(1)` over `.3s cubic-bezier(.32,.94,.6,1)`.
-- **Default placement:** centered at the bottom of the cases
-  section, beneath a 1px `.hr` divider.
+- **Purpose:** every inline link, with the 1px hairline underline.
+- **Anatomy:** `a.ui-link { position: relative; display: inline-block; color: inherit; text-decoration: none; padding-bottom: 3px }` → `span.label` + optional `span.num` + `i.b { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--dur-fast) var(--ease-soft) }` (observed).
+- **Variants:** `.ui-link-hn` (`--fs-body`, number badge), `.ui-link-bl` (`--fs-body` uppercase, `letter-spacing: 0.04em`, observed "ABOUT US" uppercase), `.ui-link-sns` (`--fs-s`; hover plays the `hover` keyframes instead of scaling: the line is visible at rest, wipes out to the right and back in from the left).
 
-### Page footer video panel (`.Pf`)
-- **Position:** a full-bleed `[data-bg="black"]` section after the
-  cases. Holds a video element via `.js-bg-video-inview.use-dp.use-da`
-  with `data-poster` (jpg) and three MP4 sources: `data-d1x`,
-  `data-d2x`, `data-mob` (`any_homeFooterGroup@1x.mp4`,
-  `@2x.mp4`, `@mb.mp4`).
-- **Aspect:** on desktop, `.Pf-body` is `height:calc(var(--vh)*100 -
-  6.25vw)`; on mobile, `.is-any .Pf-body` is `height:auto` and
-  `.a-mask` is `padding-top:66.67%; position:relative`.
-- **Inset:** the panel has an `inset` shadow that fades in
-  `opacity:0 → 1` over `.6s .3s` once `[data-shown="1"]`. On
-  mobile, the inset is `0 -60px 60px 20px` of the white tone.
-- **Editor block:** the right `.col` of `.col-wrap` contains a
-  single paragraph and an "ABOUT US" link (`.ui-link-bl`). The
-  link uses the same underline-on-hover treatment.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | none | `currentColor` | `.b` hidden (`scaleX(0)`); `.ui-link-sns` `.b` visible `scaleX(1)` | — | — |
+| Hover | none | unchanged | `.b` `scaleX(1)`; `.ui-link-sns` `.b` runs `hover` 600ms `--ease-wipe` | — | `transform 300ms var(--ease-soft)` |
+| Focus-visible | none | unchanged | `outline: 1px solid currentColor; outline-offset: 4px` and `.b` `scaleX(1)` | — | same |
+| Active / pressed | none | `opacity: 0.7` | `.b` `scaleX(1)` | — | 100ms |
+| Current (`aria-current`) | none | unchanged | `.b` `scaleX(1)` permanently; `pointer-events: none` for nav items (observed) | — | none |
 
-### Sub-mini footer (`.Sm`)
-- **Position:** `position:absolute; bottom:0; left:0; width:100%;
-  height:6.25vw` on desktop; on mobile, the layout is restructured
-  into 2×2 absolutely-positioned slots.
-- **4 slots:**
-  - `.Sm-li._logo` (left, 12.5vw padding) — the same
-    "Tokyo-mon" wordmark SVG, `height:1.67vw` on desktop /
-    `24px` on mobile.
-  - `.Sm-li._address` (left) — `©2022` in `lausanne 200,
-    .Sm-b` size.
-  - `.Sm-li._sns` (centered, `transform:translateX(-50%)`) — three
-    icon-less links `IG / TW / IN` in `f-s` size, each
-    `2.083vw × 4.167vw` and centered in its flex cell.
-  - `.Sm-li._mail` (right) — a clickable email
-    (`data-name="hello" data-domain="garden-eight.com"` →
-    `hello@garden-eight.com`). The label has a 3-line
-    `.o` overflow that slides on click (toggles
-    `class="copied"` to swap "Copy to clipboard" ↔ "Copied"). On
-    mobile (`.is-any`), the second `.t` is hidden and the email
-    is the only label.
-- **On the homepage specifically:** `.Sm { padding-bottom:0;
-  padding-top:0 }` and the SNS row + email sit on a `2.0833vw` row
-  rather than the 6.25vw footer.
-- **Color:** all text inherits `--col-white` because the section
-  is `[data-bg="black"]`.
+### Menu toggle (`.ui-menu`)
 
-### Custom WebGL cursor (`.ui-cursor`)
-- **Anatomy:** a fixed `position:fixed; width:.53em;
-  height:.53em` circle that follows the mouse via JS.
-  Inside is `.icon` (the arrow SVG, white-filled, `transform:
-  rotate(-90deg) scale(.355)`) and `.bg` (a black-filled circle
-  with the inset "pressed" bezel shadow).
-- **Default state:** both `.icon` and `.bg` are `transform:scale(0)`;
-  on `[data-cursor-type="view"]` they scale to `1` over `.3s`.
-- **Z-index:** `6` (same as `.ui-fixed`).
-- **Source:** spawned once per page, lives inside `<div class="As">`
-  which also contains the SVG `<symbol>` sprite.
+- **Purpose:** opens and closes the overlay; label swaps MENU ↔ CLOSE.
+- **Anatomy:** `button.ui-menu` (reset: `background: none; border: 0; color: inherit; font: inherit; cursor: pointer`) → `.m` (`height: 1.42em; overflow: hidden; display: block`) → `.y` (`display: flex; flex-direction: column; transition: transform var(--dur-label) var(--ease-soft)`) → two `span` lines.
 
-### Scroll progress disk (`.ui-scroll`)
-- **Anatomy:** a fixed `bottom:0; right:0; width:2.083vw;
-  height:6.25vw; padding:0 2.625vw` element with a 60-px
-  circular SVG inside.
-- **Composition:**
-  - `.progress` — a `viewBox="0 0 124 124"` ring path
-    `M62,2A60,60,0,1,1,2,62,60,60,0,0,1,62,2`, `stroke-width:4`,
-    `fill:none`. Its `pathLength` is animated by JS (the actual
-    progress is computed against scroll position).
-  - `.arrow` — circle + arrow stacked SVGs (`#i-circle` bg,
-    `#i-arrow` path).
-- **State:** hidden off-canvas via `transform:translate3d(110%,0,0)`
-  until `.is-loaded` (then `translate3d(0,0,0)` over `1.4s`).
-- **Hover:** `.arrow .bg` scales from `.7` → `1` over `.3s`.
-- **Mobile:** the disk is `60px` square in the bottom-right
-  corner (`padding:0; right:0; top:auto`).
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default (closed) | none | MENU, `currentColor` | none | `.y` `translateY(0)` | — |
+| Hover | none | `.m::after` 1px underline grows (spec) | none | — | 300ms `--ease-soft` |
+| Focus-visible | none | unchanged | `outline: 1px solid currentColor; outline-offset: 4px` | — | — |
+| Active / open (`aria-expanded="true"`) | none | CLOSE, `--col-white` (overlay is dark) | none | `.y` `translateY(-50%)` | `600ms var(--ease-soft)` |
+| Disabled | not used | — | — | — | — |
 
-### Background WebGL canvas (`#js-back`)
-- **Anatomy:** full-viewport `<canvas class="js-canvas js-sp">`,
-  `pointer-events:none`, `position:fixed; top:0; left:0;
-  width:100%; height:100%`. `z-index:1`.
-- **Engine:** THREE.WebGLRenderer built with
-  `new THREE.WebGLRenderer({canvas:..., alpha:!1, antialias:!1})`,
-  `toneMapping:THREE.ACESFilmicToneMapping`, exposure `1.5`,
-  `physicallyCorrectLights:!1`, no shadow map.
-- **Render loop:** dual-render setup — a main scene
-  (`this.scene = new THREE.Scene()`) and a `WebGLRenderTarget`
-  with custom GLSL blur (uses `glslify` pragmas, `blur9()` for a
-  9-tap Gaussian, GLSL ES 1.0 syntax).
-- **Lighting:** `THREE.AmbientLight`, `THREE.DirectionalLight`,
-  `THREE.PointLight`, `THREE.SpotLight` all instantiated.
-- **3D models:** `THREE.GLTFLoader` is loaded to import
-  `fox.gltf` and `lizard.gltf` from
-  `https://garden-eight.com/assets/models/blender/fox/e/fox.gltf`
-  and `.../blender/lizard/d/lizard.gltf`. These are used as the
-  individual team avatars (each team member is assigned an animal
-  per the FAQ).
-- **Visibility:** initially `opacity:0` (`.js-sp`); becomes 1 when
-  the loading state ends.
-- **Disables:** if `[data-webgl="false"]` is set (no WebGL), the
-  whole app falls back to flat DOM with magenta borders on
-  `.js-gl-dom` debug outlines.
+### Pill button (`.ui-btn`)
 
-### AI chat panel (`/ai`)
-- **Route:** a dedicated page (`data-current-name="ai"`) with the
-  same shell but a chat-form footer fixed at `bottom:0;
-  width:100%; z-index:3`.
-- **Form:** `.chat-form .chat-textarea` is a multi-line auto-grow
-  input (`min-height:2.715rem; max-height:10rem; line-height:
-  1.5rem; resize:none; overflow-y:hidden`). The rounded
-  `border-radius:1.25em` carries the "pressed" bezel shadow.
-  Background is `hsla(33,13%,84%,0.3)` (translucent bone) with
-  `backdrop-filter:blur(9px)`.
-- **Submit:** a circular button `.chat-submit` (1:1, max
-  2.715rem) pinned to the right of the textarea.
-- **Bot identity:** "Hachi", avatar from
-  `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/ai/icon/hachi-icon1.jpg.webp`,
-  round 2.083vw icon. Voice is friendly, uses `{{}}` token
-  placeholders for cross-links (HOME, ABOUT, CASES, X,
-  Instagram, hello@garden-eight.com).
-- **Knowledge source:** a Notion API at
-  `https://garden-eight.com/_api/chatApi/json/setting.json` and
-  `.../faq.json`, fetched at runtime and rendered as a chat
-  answer (the bot uses 12 FAQ rows including "About Services",
-  "Web Accessibility", "Pricing", "Strengths", "Tell me about
-  yourself", etc., each with `Question_en / Answer_en /
-  Question_ja / Answer_ja`).
+- **Purpose:** the language pills in the menu footer (only use in the build).
+- **Anatomy:** `a.ui-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 2.15rem; min-width: 4.17vw; padding: 0 1.1em; border-radius: var(--r-pill); overflow: hidden; isolation: isolate; color: var(--col-white); font: 400 var(--fs-xs)/1 var(--font-sans); text-transform: uppercase; letter-spacing: 0.04em }` with `::before` border (`inset: 0; border: 1px solid var(--bone-30); border-radius: var(--r-bd)` → effectively pill) and `::after` fill circle (`width: 100%; aspect-ratio: 1; border-radius: 50%; background: var(--col-white); transform: scale(0); z-index: -1; transition: transform var(--dur-fast) var(--ease-soft)`) (observed `.bg:after` `scale(0) → scale(2)` and color flip). Height 28px at ≤1280px (observed).
 
-### Marquee (`.mq`)
-- **Composition:** `font-size:0` parent that holds 2–3
-  `.mq-t` slots, each containing the same wordmark duplicated.
-  The active slot is `visibility:visible`; the others
-  `visibility:hidden`. `.mq-anim` is the translation wrapper.
-- **Behavior:** the slots are swapped every N seconds via JS
-  to give the illusion of horizontal marquee; `will-change:auto`
-  when not visible, `will-change:transform` when
-  `[data-visible="1"]`.
-- **Reduced-motion:** `.is-reduced .mq-anim { padding-left:3.125vw }`
-  — no animation, just static indent.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | transparent | `--col-white` | 1px `--bone-30` | fill `scale(0)` | — |
+| Hover | fill `--col-white` | `--col-black2` | 1px `--col-white` | fill `scale(2)` | `300ms var(--ease-soft)` |
+| Focus-visible | same as hover | `--col-black2` | `outline: 1px solid var(--col-white); outline-offset: 3px` | fill `scale(2)` | same |
+| Active / pressed | fill `--col-white` | `--col-black2` | — | `scale(0.97)` on the pill | 100ms |
+| Current (`aria-current="true"`) | fill `--col-white` | `--col-black2` | none | fill `scale(2)`, no hover change | none |
 
-### Chat bubble / markdown surfaces
-- **Assistant bubble** (`.chat-assistant`): `border-radius:1.25em`,
-  `border:1px solid rgba(30,31,31,0.3)`, same `backdrop-filter:
-  blur(9px)`, padding `1em`. Avatar (`.chat-icon`) on the left is
-  a 2.083vw round chip with the Hachi icon and an `i-arrow` SVG
-  arrow in the center.
-- **User bubble** (`.chat-user`): same bezel + backdrop blur,
-  aligned to the right, padding `.7rem 1rem .3rem`, max width
-  `100% - 30%` (the right column gets 30% from the left).
-- **Markdown** (`.markdown`): standard Markdown styling —
-  bullet list markers (`.5em` black dots), ordered list
-  counter-reset, blockquote with dark fill + bone text, code
-  blocks with `border-radius:.5em` and `rgba(30,31,31,0.1)` bg,
-  tables with 1px hairline borders and a header
-  `rgba(30,31,31,0.05)` band, links with an underline
-  `var(--col-black) 1px` that runs the `hover` keyframe (see
-  Animations).
+### Case marquee (`.mq`)
 
-### Notfound (404) wordmark (`.notfound-h0`)
-- **Anatomy:** a centered wordmark at
-  `position:absolute; top:50%; left:50%; transform:translate3d
-  (-50%,-50%,0)`. Same wordmark font, `font-size:27.083vw`,
-  `letter-spacing:-0.02em`, `line-height:0`. On mobile
-  (`.is-any`) it is `40.6245vw`; in extreme mobile
-  (`.is-any` non-portrait) `89.4vw`.
-- **Behavior:** `pointer-events:none`. Inside is a
-  `<div class="notfound-title">` with "404" `.notfound-h1`
-  (weight 300, margin-right:1em) plus a "back to home" link.
+- **Purpose:** one endlessly scrolling line per case.
+- **Anatomy:** `.mq { font: 600 var(--fs-cases)/1 var(--font-serif); white-space: nowrap; overflow: hidden; padding: 0.06em 0 0.1em }` → `.mq-anim { display: flex; width: max-content; animation: ge-marquee var(--mq-dur) linear infinite; will-change: transform }` → two identical `.mq-t` (`display: flex; flex: none`), each with three `.item` (`display: inline-flex; align-items: center; gap: 0.12em; padding-right: 0.25em`): `.thumb` + `.l` + `svg.sep`. `.mq--rev .mq-anim { animation-direction: reverse }`. Separator `svg.sep` (`use #i-start`) `width: 0.22em; height: 0.22em; fill: var(--col-orange)` — on bone this is decoration only (2.66:1, non-text) (spec; observed spark icon used for emphasis).
+- **Pebble `.thumb`:** `position: relative; display: inline-block; width: var(--thumb-d); height: var(--thumb-d); border-radius: var(--r-thumb); overflow: hidden; flex: none; transform: translateY(0.02em)`; `.b` `position: absolute; inset: 0; background: var(--bone-20); box-shadow: var(--shadow-bezel)`; `.g` `position: absolute; inset: 0; border-radius: inherit` with the case gradient (`radial-gradient(circle at 30% 28%, var(--thumb-Na) 0%, var(--thumb-Nb) 78%)`) and `animation: ge-pebble 9s ease-in-out infinite alternate` (spec stand-in for the looping video). Shown: `.thumb { opacity: 0 }` → `opacity: 0.9` over `--dur-reveal` `--ease-soft` (observed).
+- **Title `.l`:** `opacity: 0.7` at rest (observed), transitions `opacity var(--dur-label) var(--ease-soft)`.
 
-### Site clock (`.clock`)
-- **Anatomy:** a 2.083vw round clock face; inside, three bars
-  `.h / .m / .s` (each 1px or 2px wide, centered absolutely)
-  are rotated by JS to show the local Tokyo time. The hand
-  pivot center is marked with a 2×2px round dot (`.clock:after`).
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | none | `.l` opacity 0.7 | none | marquee running | — |
+| Hover (this row) `.is-selected` | none | `.l` opacity 1 | none | marquee paused (`animation-play-state: paused`) (spec) | `600ms var(--ease-soft)` |
+| Hover (other rows, `.pickup-ul.is-entered`) | none | `.l` opacity 0.5 | none | running | `600ms var(--ease-soft)` |
+| Focus-visible (on `.pickup-a`) | none | `.l` opacity 1 | `outline: 2px solid var(--col-black); outline-offset: -6px` | paused | same |
+| Reduced motion | none | `.l` opacity 1 | none | no animation; `.mq-anim { padding-left: 3.125vw }` (observed static indent) | none |
+
+### Copy-email button (`.ui-btn-mail`)
+
+- **Purpose:** shows the address; hover hints "copy"; click copies and confirms.
+- **Anatomy:** `button.Sm-mail { background: none; border: 0; color: inherit; font: 400 var(--fs-s)/1.42 var(--font-sans); position: relative; padding: 0 0 3px; cursor: pointer }` → `.o { display: block; height: 1.42em; overflow: hidden }` → inner wrapper `.o > .t` ×3 each `display: block; height: 1.42em; transition: transform var(--dur-label) var(--ease-soft)`; `.b` underline as Text link.
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | none | line 1 `footer.email` | `.b` `scaleX(0)` | `.t` `translateY(0)` | — |
+| Hover (fine pointer) | none | line 2 `footer.copy` | `.b` `scaleX(1)` | `.t` `translateY(-100%)` | `600ms var(--ease-soft)` |
+| Focus-visible | none | line 2 | `outline: 1px solid currentColor; outline-offset: 4px` | `translateY(-100%)` | same |
+| Active / copied (`.is-copied`, 2000ms) | none | line 3 `footer.copied` | `.b` `scaleX(1)` | `.t` `translateY(-200%)` | same |
+| Touch (`hover: none`) | none | line 1 only until tapped | — | no hover step | — |
+
+### Gradient media (`.media`)
+
+- **Purpose:** stand-in for the about video: slow, soft color fields.
+- **Anatomy:** `.media { position: absolute; inset: 0; background: var(--col-black2); overflow: hidden }` with three `.blob` (`position: absolute; border-radius: 50%; filter: blur(60px); opacity: 0.85`): `.blob--1` 55 % wide, `background: radial-gradient(circle, var(--col-gray) 0%, transparent 70%)`, at 10 % / 15 %; `.blob--2` 45 % wide, `radial-gradient(circle, var(--col-white) 0%, transparent 70%)` at 50 % / 40 %, `opacity: 0.35`; `.blob--3` 30 % wide, `radial-gradient(circle, var(--col-orange) 0%, transparent 70%)` at 70 % / 10 %, `opacity: 0.25`. Each `aspect-ratio: 1` and `animation: ge-drift 22s ease-in-out infinite alternate` with delays 0, −7s, −14s (spec). A 1px grain is not used.
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default (before shown) | `--col-black2` | — | radius `--r-panel` | `.Pf-body` `scale(0.92)` | — |
+| Shown | same | caption visible | radius `0` | `scale(1)` | `1400ms var(--ease-soft)` |
+| Hover | unchanged | — | — | — | — |
+| Focus-visible | not focusable | — | — | — | — |
+| Reduced motion | static blobs | — | radius `0` | `scale(1)` | none |
+
+### Scroll disk (`.ui-scroll`)
+
+See Page Blueprint 9 for geometry.
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default (loaded) | transparent | arrow `currentColor` | progress ring | `.bg` `scale(0.7)`; arrow `rotate(180deg)` | — |
+| Hover | `.bg` opacity 0.14 | — | — | `.bg` `scale(1)` | `300ms var(--ease-soft)` |
+| Focus-visible | — | — | `outline: 1px solid currentColor; outline-offset: 4px` | `.bg` `scale(1)` | — |
+| Footer visible (`.is-top`) | — | — | — | arrow `rotate(0)` | `700ms var(--ease-soft)` |
+| Loading | — | — | — | `translate3d(110%+, 0, 0)` | `1400ms var(--ease-soft)` on enter |
+
+### Spark badge (`.ui-budge`)
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | `--col-black2` + `--shadow-bezel` | spark `--col-orange` | dashed ring `--col-orange` | ring `rotate` 24s linear infinite | — |
+| Loading | same | — | — | badge `scale(0)` | `700ms` (`.zoomin`) |
+| Hover / focus | not interactive | — | — | — | — |
+| Reduced motion | same | — | — | no rotation | none |
 
 ---
-
 ## JavaScript & Libraries
 
-The site is a Nuxt 2 SSR app, with vendor libraries split across
-the page-entry JS chunks at `/_app/ef88170.js` (WebGL/THREE bundle),
-`/_app/a2881b3.js` (the main app + GSAP), `/_app/85c6b91.js`
-(CoreJS polyfill + Vue 2.6 + Nuxt 2.4.0 core), `/_app/8c3651d.js`
-and `/_app/8929ffd.js` (the footer `<div class="Sm">` Vue SFCs),
-`/_app/a036b2b.js` (runtime + polyfill bootstrap). Static payload
-+ state are at `/_app/static/1779191522/payload.js` and
-`/state.js`. The chat API lives at
-`/_api/chatApi/json/setting.json` and `/_api/chatApi/json/faq.json`.
+The original is a Nuxt 2 SSR app split into page chunks under `/_app/`
+(the 889 KB `ef88170` chunk holds three.js, the shaders and GLTF loading;
+`a2881b3` holds the app, GSAP and i18n). Observed in the v1 dump:
 
 | Library | Version (if visible) | Detection | Notes |
 | --- | --- | --- | --- |
-| Nuxt.js | 2.4.0 | `version:"2.4.0"` string in `js/85c6b91__55ce1346.js` | SSR + `__NUXT__` payload + manifest.js |
-| Vue.js | 2.6.11 (core) / 2.4.0 (template) | `version:"2.4.0"` in 85c6b91, `vuex` module references | SSR template-renderer in 85c6b91 |
-| `@nuxtjs/i18n` | 1.4.1 | `version:"1.4.1"` in `js/a2881b3__2b366779.js`, `localePath` and `setLocale` calls in 8c3651d and a2881b3 | Two locales: `en` and `ja` (switch via `/ja` route) |
-| Vuex | 3.6.2 | `version:"3.6.2"` in `js/85c6b91__55ce1346.js` | One store; `state.projects` is a list of case studies |
-| GSAP | 3.12.1 | `version:"3.12.1"` in `js/a2881b3__2b366779.js` and `js/ef88170__9076b12e.js` | Tween / Timeline / config / registerPlugin |
-| ScrollTrigger | (bundled with GSAP 3.12) | `ScrollTrigger.create(e,t)` in `js/ef88170__9076b12e.js` | Used for the marquee + scroll-driven reveals |
-| THREE.js | r133 | `REVISION` returns `133` in `js/ef88170__9076b12e.js` | WebGLRenderer, ShaderMaterial, GLTFLoader, VideoTexture |
-| `glslify` | (bundled in 889KB file) | `GLSLIFY 1` pragma prefix in 9 GLSL source strings in `js/ef88170__9076b12e.js` | Compiles `.glsl` files at build time; uses `blur9` for 9-tap Gaussian |
-| Nuxt "NoSsr" component | (in `a2881b3__2b366779.js`) | `name:"NoSsr", functional:!0` Vue SFC | Defers hydration of the chat panel until mounted |
-| Hachi chatbot (custom) | n/a | The chat form on `/ai` + the two Notion-backed JSON files | The "engine" is a Vue component, not a vendor library; knowledge is curated in a Notion DB and fetched as JSON |
+| Nuxt.js | 2.4.0 | `version:"2.4.0"` string in `js/85c6b91__55ce1346.js` | SSR, `window.__NUXT__` payload, route manifest |
+| Vue.js | 2.x (v1 reports both 2.6.11 and 2.4.0 strings) | Vue runtime in `85c6b91` | Components per section; `NoSsr` wrapper for the chat |
+| `@nuxtjs/i18n` | 1.4.1 | `version:"1.4.1"` in `js/a2881b3__2b366779.js` | `en` default, `ja` under `/ja/` |
+| Vuex | 3.6.2 | `version:"3.6.2"` in `85c6b91` | `state.projects`, `state.time.tokyo` |
+| GSAP | 3.12.1 | `version:"3.12.1"` in `a2881b3` and `ef88170` | logo lift-out tween (`duration: .6, ease: "power2.in", y: "-120%"`), timelines |
+| ScrollTrigger | bundled with GSAP 3.12 | `ScrollTrigger.create(...)` in `ef88170` | sets `data-ov-*` attributes (header color flips) and transition classes |
+| three.js | r133 | `REVISION` `"133"` in `ef88170` | `WebGLRenderer` (`alpha: false, antialias: false`, ACES filmic, exposure 1.5), render target + 9-tap blur, GLTFLoader (Draco) |
+| glslify | — | `GLSLIFY 1` pragma in 9 shader strings | build-time shader includes |
+| IntersectionObserver | native | `data-shown` / `data-visible` toggles | drives every reveal transition |
 
-The 889 KB single bundle at `js/ef88170__9076b12e.js` contains the
-THREE engine, all GSAP plugins, all custom shaders, the GLTFLoader
-and a custom `blender` / `fox` / `lizard` loader. It is the
-largest file in the dump and the only one that touches the WebGL
-context.
+No jQuery, Lottie, Locomotive, Barba/Swup or Framer Motion. Most motion
+is CSS transitions switched by classes on `html` (`is-loading-a`,
+`is-loaded`, `is-menu-opened`, `is-tr-start`) and attributes on elements.
 
-There is **no** GSAP-based Lottie file, no Framer Motion, no
-Locomotive Scroll, no Barba/Swup, no jQuery, no Bootstrap. The site
-re-implements scroll-snap (`position:sticky` + custom scroll
-container) and page-transition (`.is-tr-start.is-loaded` triggers
-a `transform:translate3d(0,-120%,0)` exit on every `.t`, `.o`,
-`.slidein`, `.fadein`, `.zoomin` element) entirely with raw CSS
-transitions controlled by a body class.
+**Build allowances (spec):** the build MUST NOT load any library. Every
+behavior below is vanilla JS in one IIFE in `script.js`: an
+IntersectionObserver for reveals and header color, `requestAnimationFrame`
+for the canvas, cursor and progress ring, CSS keyframes for marquees and
+drifting media. There is no CDN script tag at all, so there is no
+failure mode to handle beyond fonts (if Google Fonts is blocked, the
+fallback stacks `Helvetica Neue`/`Arial` and `Georgia` render and nothing
+else changes) and `canvas.getContext('2d')` returning `null` (skip the
+particle field; the charcoal body background remains).
 
 ---
 
 ## Animations (Catalog)
 
-The site has very few explicit `@keyframes` and many `transition`
-declarations that act as keyframes. Animations are split into
-two regimes: "load" (`.is-loading-a` → `.is-loaded` state change)
-and "intersection" (`.js-iv` / `[data-shown="0|1"]` toggled by
-the IntersectionObserver).
+Two regimes, as in the original: **load** (`html.is-loading-a` →
+`html.is-loaded`) and **in-view** (`data-shown="1"` set once by the
+observer). Nearly all motion is `transition`, not `@keyframes`.
 
 ### CSS @keyframes
 
-| Name | Where (file:line) | Duration | Easing | Trigger |
-| --- | --- | --- | --- | --- |
-| `hover` | `playwright/homepage.html:36` (inline CSS) at the `@keyframes hover` block | 0.6s | `cubic-bezier(0.66, 0, 0.34, 1)` | `:hover` on `.markdown a` — the underline translates 0% → 110% → -110% → 0% to create a wipe-then-rewrite effect |
-| `rotate` | `playwright/homepage.html:36` at the `@keyframes rotate` block | unbounded (intended infinite) | linear | bound to `.ui-budge` decorative element; rotates 0deg → 360deg |
-
-### CSS transition classes (the real animation system)
-
-The site does the bulk of its motion with `transition:` rules on
-state-bearing selectors. The trigger is a JS-driven class flip
-on the element (`.js-iv` → `[data-shown="1"]` or `[data-visible="1"]`)
-or on `<html>` (`.is-loading-a` → `.is-loaded`).
-
-| Selector (target) | Initial | Final | Duration | Easing | Trigger |
+| Name | Where | Duration | Easing | Trigger | Keyframes |
 | --- | --- | --- | --- | --- | --- |
-| `.is-loaded [data-shown="1"].clip-y .t` | `transform:translate3d(0,140%,0)` | `transform:translate(0)` | 1.4s | `cubic-bezier(.32,.94,.6,1)` | `.is-loaded` body class |
-| `.is-loaded [data-shown="1"].ui-btn-mail .o` | `transform:translate3d(0,100%,0)` | `transform:translate(0)` | 1.4s | `cubic-bezier(.32,.94,.6,1)` | `.is-loaded` body class |
-| `.is-loaded .slidein[data-shown="1"]` | `opacity:0; transform:translate3d(0,1em,0)` | `opacity:1; transform:translate(0)` | 1.4s | (linear) | scroll into view |
-| `.is-loaded [data-shown="1"].slidein h2/h3/h4/h5` | same | same | 1.4s | (linear) | scroll into view |
-| `.is-loaded .editor.js-iv-c p[data-shown="1"]` | `opacity:0; transform:translate3d(0,2em,0)` | `opacity:.9; transform:translate(0)` | 1.4s | (linear) | scroll into view |
-| `.is-loaded .hr[data-shown="1"] div, .vr div` | `transform:translate(0) scaleX/Y(0)` | `transform:translate(0) scale(1)` | 1.2s | (linear) | scroll into view |
-| `.is-loaded .zoomin[data-shown="1"]` | `transform:translate(0) scale(0)` | `transform:translate(0) scale(1)` | 0.7s | (linear) | scroll into view |
-| `.is-loaded .fadein[data-shown="1"]` | `opacity:0` | `opacity:1` | 0.7s | (linear) | scroll into view |
-| `.is-loaded .Sd.fadein[data-shown="1"]` | `opacity:0` | `opacity:.2` (`.3` for cases/archive) | 0.7s | (linear) | scroll into view |
-| `.is-loaded .cases-h1 .thumb[data-shown="1"]` | `opacity:0` | `opacity:.9` | 1.4s | `cubic-bezier(.32,.94,.6,1)` | scroll into view |
-| `.is-desktop .flip-y .t` | base state | on `:hover` `transform:translate3d(0,-100%,0)` | 0.6s | (linear) | hover |
-| `.a .b` (link underline) | `transform:translate(0) scaleX(0)` | `:hover → scaleX(1)` | 0.3s | `cubic-bezier(.32,.94,.6,1)` | hover, active-route |
-| `.ui-btn` | base | `:hover` color flip + `.bg:after` `scale(0) → scale(2)` | 0.3s | `cubic-bezier(.32,.94,.6,1)` | hover |
-| `.ui-cursor .icon, .ui-cursor .bg` | `transform:translate(0) scale(0)` | `[data-cursor-type="view"] → scale(1)` | 0.3s | (linear) | JS mouse over a `[data-cursor-type="view"]` element |
-| `.ui-scroll .arrow .bg` | `transform:scale(.7)` | `:hover → scale(1)` | 0.3s | (linear) | hover |
-| `.ui-scroll .arrow .path` | `transform:rotate(0) scale(.7)` | `[data-ov-ft="1"] → rotate(-180deg) scale(.7)` (when footer enters viewport) | 0.7s | (linear) | scroll |
-| `.ui-scroll` (whole element) | `transform:translate3d(110%,0,0)` | `.is-loaded → translate3d(0,0,0)` | 1.4s | (linear) | page load |
-| `.is-menu-opened .ui-navi-bg` | `transform:translateY(-101%)` | `transform:translate(0)` | 0.45s | (linear) | menu open |
-| `.is-menu-opened .ui-navi-wrap .clip-y .t` | `transform:translateY(-120%)!important` | `translateY(0)!important` | 0.6s | (linear) | menu open |
-| `.is-menu-opened .ui-menu .y` | `transform:translateY(-100%)` | `transform:translateY(0)` | 0.6s | (linear) | menu open |
-| `.is-menu-opened #__app .ui-navi-wrap .clip-y .t[data-d="N"]` | base 0s delay | +`0.05s × N` delay (N=0..10) | 0.6s | (linear) | menu open, cascade |
-| `.cases-a .cases-h1 .l, .pickup-a .cases-h1 .l` | `opacity:.7` (`.entered .pickup-a` → `.5`) | `.selected` → `opacity:1` | 0.6s | `cubic-bezier(.32,.94,.6,1)` | hover/select |
-| `.is-img-loaded img, .is-video-loaded video` | `opacity:0; transform:translate(0) scale(1.1)` | `opacity:1; transform:translate(0) scale(1)` | 1.8s (transform) / 0.6s (opacity) | (linear) | media loaded |
-| `.is-any .js-gl-dom.gl-about8Group .js-bg-video-inview` | `opacity:0` | `.is-video-loaded → opacity:1` | 0.6s, delay 1.2s | (linear) | media loaded |
-| `.chat-input-t` | `opacity:0; transform:translate3d(0,140%,0) rotate(1deg)` | `[data-shown="1"] → opacity:1; transform:translateZ(0)` | 1.4s | `cubic-bezier(.32,.94,.6,1)` | panel reveal |
-| `.Sd` (top vignette) | `box-shadow:inset 0 6.25vw 5vw #000; height:12.5vw; width:calc(100%+12.5vw); left:-6.25vw` | fade in with `.Sd.fadein` 0.7s | 0.7s | (linear) | scroll |
-| `[data-ov-fb="1"] [data-bg="white"] .ui-scroll` color flip | `color:var(--col-black)` | `color:var(--col-white)` | 0.1s | (linear) | scroll past footer |
+| `rotate` | `.ui-budge .ring` | `--dur-budge` 24s (spec), infinite | linear | always (observed name and use; duration not recorded) | `from { transform: rotate(0deg) } to { transform: rotate(360deg) }` |
+| `hover` | `.ui-link-sns:hover .b` | 600ms | `--ease-wipe` `cubic-bezier(0.66, 0, 0.34, 1)` | hover (observed on markdown links; build uses it on social links) | `0% { transform: translateX(0) } 50% { transform: translateX(110%) } 50.01% { transform: translateX(-110%) } 100% { transform: translateX(0) }` (the `.b` parent needs `overflow: hidden` via `.ui-link-sns { overflow: hidden }`) |
+| `ge-marquee` | `.mq-anim` | `--mq-dur` (46s / 52s / 40s), infinite | linear | always; paused on row hover/focus | `from { transform: translate3d(0, 0, 0) } to { transform: translate3d(-50%, 0, 0) }` (spec; the original swaps slots with JS) |
+| `ge-pebble` | `.thumb .g` | 9s, infinite alternate | ease-in-out | always | `from { transform: scale(1.15) rotate(0deg); background-position: 0% 0% } to { transform: scale(1.3) rotate(25deg); background-position: 100% 100% }` (spec stand-in for looping thumb video) |
+| `ge-drift` | `.media .blob` | 22s, infinite alternate | ease-in-out | always while `#about` is near view (`animation-play-state` toggled by JS, spec) | `0% { transform: translate3d(0, 0, 0) scale(1) } 50% { transform: translate3d(12%, 8%, 0) scale(1.1) } 100% { transform: translate3d(-8%, 14%, 0) scale(0.95) }` (spec) |
+
+Transition "keyframes" (the real system; all observed unless marked):
+
+| Selector (target) | From | To | Duration | Easing | Trigger |
+| --- | --- | --- | --- | --- | --- |
+| `.clip-y .t` | `translate3d(0, 140%, 0)` | `translate3d(0, 0, 0)` | 1400ms | `--ease-soft` | `is-loaded` (hero, header) / `data-shown` (others); delay 50ms × `d` |
+| `.slidein` | `opacity: 0; translate3d(0, 1em, 0)` | `opacity: 1` (0.9 for `.editor p`); `none` | 1400ms | `--ease-soft` (v1 lists linear; spec picks the house curve) | `data-shown` |
+| `.fadein` | `opacity: 0` | `opacity: 1` (`.Sd`: `--vignette-opacity`) | 700ms | linear | `is-loaded` / `data-shown` |
+| `.zoomin` | `scale(0)` (`.ui-budge`) / `scale(0.92)` + radius (`.Pf-body`, spec) | `scale(1)` | 700ms / 1400ms | linear / `--ease-soft` | `is-loaded` / `data-shown` |
+| `.hr > div` | `scaleX(0)` | `scaleX(1)` | 1200ms | `--ease-soft` | `data-shown` |
+| `.thumb` | `opacity: 0` | `opacity: 0.9` | 1400ms | `--ease-soft` | `data-shown` on its `.pickup-li` |
+| `.ui-link .b` | `scaleX(0)` | `scaleX(1)` | 300ms | `--ease-soft` | hover / focus / current |
+| `.ui-btn::after` | `scale(0)` | `scale(2)` | 300ms | `--ease-soft` | hover / focus / current |
+| `.ui-cursor .bg, .icon` | `scale(0)` | `scale(1)` | 300ms | `--ease-soft` | pointer over `[data-cursor="view"]` |
+| `.ui-scroll` | `translate3d(110%, 0, 0)` | `translate3d(0, 0, 0)` | 1400ms | `--ease-soft` | `is-loaded` |
+| `.ui-scroll .arrow .bg` | `scale(0.7)` | `scale(1)` | 300ms | `--ease-soft` | hover / focus |
+| `.ui-scroll .ic` | `rotate(180deg)` | `rotate(0deg)` | 700ms | `--ease-soft` | footer visible |
+| `.ui-navi-bg` | `translateY(-101%)` | `translateY(0)` | 450ms | `--ease-soft` | menu open |
+| `.ui-navi-a .t` | `translateY(-120%)` | `translateY(0)` | 600ms | `--ease-soft` | menu open; delay `150ms + 50ms × d` |
+| `.ui-menu .y` | `translateY(0)` | `translateY(-50%)` | 600ms | `--ease-soft` | menu open |
+| `.pickup-a .l` | `opacity: 0.7` | `0.5` (others) / `1` (selected) | 600ms | `--ease-soft` | hover / focus |
+| `.Hd`, `.ui-scroll` color | `--col-white` | `--col-black` | 100ms | linear | `html[data-ov]` change |
+| `.Sm-mail .t` | `translateY(0)` | `-100%` / `-200%` | 600ms | `--ease-soft` | hover / copied |
+| `#js-back` | `opacity: 0` | `opacity: 1` | 700ms | linear | `is-loaded` |
 
 ### JS-driven animations
 
-| Library | Animation / timeline | Trigger | Notes |
-| --- | --- | --- | --- |
-| GSAP | `gsap.timeline()` opening — slides the hero wordmark rows in one-by-one | `is-loading-a` removed | One timeline per page, uses `power2.in` for the row's exit |
-| GSAP | `gsap.to(this.logo.elems[i], {duration:.6, ease:"power2.in", y:"-120%", onComplete:...})` | page load | Lifts logo pieces out as loading state ends |
-| GSAP | `gsap.config({nullTargetWarn:!1})` | global, set on init | Suppresses GSAP warnings for null targets |
-| GSAP | `gsap.registerPlugin(ScrollTrigger)` | global, set on init | Wired once at module init |
-| ScrollTrigger | `ScrollTrigger.create(e,t)` instances | per element with `data-scroll-type` | Drives the `is-tr-start` ↔ `is-tr-end` body classes |
-| THREE | `THREE.WebGLRenderer.render()` in `requestAnimationFrame` | always | Continuous WebGL render loop |
-| IntersectionObserver | toggles `data-shown` and `data-visible` attributes on `.js-iv` elements | viewport entry | This is the engine for the 1.4s reveal transitions above |
-| Vue transitions | `<transition name="...">` on `<nuxt-link>` route changes | route change | Page-level crossfade is replaced by the 0.4s `is-tr-start` "slide-out-up" effect |
+1. **`boot()` load sequence** (replaces the original GSAP logo lift-out
+   and `is-loading-a` removal):
+   1. `html` starts with classes `js is-loading-a` (set by the inline head script).
+   2. Wait for `document.fonts.ready` or 1500ms, whichever first.
+   3. Wait two animation frames (so the hidden state paints).
+   4. Remove `is-loading-a`, add `is-loaded`. CSS then runs: hero words (delay 200ms + 50ms × d), header words (delay 400ms + 50ms × d, spec), description `.fadein` (delay 600ms, spec), vignette `.fadein`, badge `.zoomin` (delay 800ms, spec), scroll disk slide-in (delay 1000ms, spec), canvas fade.
+   5. Start the observer for in-view reveals.
+2. **Particle field** (`requestAnimationFrame`, stand-in for the WebGL
+   scene): per frame, clear; for each particle update position by its
+   velocity plus 2 % of the eased pointer offset times its depth; wrap
+   at the edges; draw a filled circle `fillStyle = rgba(219, 214, 208, alpha)`;
+   then draw the pointer glow (radial gradient from
+   `rgba(220, 86, 72, 0.10)` to `rgba(220, 86, 72, 0)`, radius 18vw) at the
+   eased pointer. Details in Behavior "Particle field".
+3. **Cursor follow:** per frame `cx += (mx - cx) * 0.18`, same for y;
+   `cursor.style.transform = translate3d(cx px, cy px, 0)`.
+4. **Progress ring:** on `scroll` (rAF-throttled) set
+   `bar.style.strokeDashoffset = 1 - scrollY / (scrollHeight - innerHeight)`.
+5. **Menu cascade:** set each link's `--d`; toggling `is-menu-opened`
+   lets CSS run the stagger.
 
 ### Page transitions
 
-When the user navigates between routes, the body receives
-`is-tr-start` first (pointer-events disabled on everything),
-then `is-loaded` again after the next page's chunks are parsed.
-During `is-tr-start.is-loaded`, every `.t` and `.slidein` element
-is forced to `transform:translate3d(0,-120%,0)` (or
-`translate3d(0,-2em,0)` for editor paragraphs) with
-`transition:transform .4s cubic-bezier(.4,0,.68,.06)!important` —
-i.e. everything "lifts up out of the page" over 400 ms with a
-sharp decel curve. The next page then animates in the same way
-the home page loaded.
+The original lifts every visible `.t`, `.o` and `.slidein` element out
+upward on route change: `html.is-tr-start.is-loaded` forces
+`transform: translate3d(0, -120%, 0)` (editor paragraphs `-2em`) with
+`transition: transform 400ms cubic-bezier(0.4, 0, 0.68, 0.06) !important`,
+then the next page reveals with the 1400ms soft curve. The build is one
+page and does not navigate. It reuses the exit for the placeholder links
+only (spec): clicking a link with `href="#"` (Archives, AI, JA, social)
+runs `liftOut()` — add `is-tr-start` to `html` for `--dur-exit` 400ms,
+then remove it so the words fall back in with the normal 1400ms reveal;
+`preventDefault()` keeps the URL unchanged. In-page anchors scroll
+smoothly (`html { scroll-behavior: smooth }`, off under reduced motion).
+
+---
+
+## Behavior & State
+
+### Bootstrapping
+
+- **Elements:** `html`, `body`.
+- **State:** inline head script: `document.documentElement.classList.add('js', 'is-loading-a')`. In `script.js`: `reduced = matchMedia('(prefers-reduced-motion: reduce)')`, `fine = matchMedia('(hover: hover) and (pointer: fine)')`, `mobile = matchMedia('(max-width: 640px)')`.
+- **Events:** `DOMContentLoaded` → `initReveals()`, `initHeaderTone()`, `initMenu()`, `initCases()`, `initCursor()`, `initScrollDisk()`, `initParticles()`, `initMail()`, `initPlaceholders()`, then `boot()`. Each init in its own `try { } catch (e) { }`.
+- **Pseudo-code `boot()`:** `Promise.race([document.fonts ? document.fonts.ready : Promise.resolve(), wait(1500)])` → `raf(raf(() => { html.classList.remove('is-loading-a'); html.classList.add('is-loaded'); }))`.
+- **Edge cases:** no JS → `html` lacks `.js`, so every hidden state is scoped under `.js` (`.js .clip-y .t { transform: … }`, `.js .fadein { opacity: 0 }`, etc.) and content shows immediately; the menu is not reachable but every target is on the page. Safety: if `is-loaded` has not been added 3000ms after `DOMContentLoaded`, add it.
+
+### Reveal on scroll
+
+- **Elements:** `.js-iv` (and every `.slidein`, `.fadein`, `.zoomin`, `.clip-y` outside hero and header).
+- **State:** attribute `data-shown="0"` written by JS at init, set to `"1"` once.
+- **Events:** `IntersectionObserver` with `rootMargin: '0px 0px -12% 0px'`, `threshold: 0.15` → set `data-shown="1"`, unobserve.
+- **CSS hook:** `.is-loaded [data-shown="1"].clip-y .t, .is-loaded [data-shown="1"] .clip-y .t { transform: translate3d(0,0,0) }`, and likewise for `.slidein`, `.fadein`, `.zoomin`, `.hr`, `.thumb`.
+- **Edge cases:** no IO support → set all to `"1"`. Elements already in view at load reveal right after `is-loaded`. Reduced motion → set all to `"1"` immediately; transitions are `none`.
+
+### Header tone (light / dark flip)
+
+- **Elements:** `[data-bg]` sections, `html`.
+- **State:** `html[data-ov="dark"|"light"]` (spec name; the original uses `data-ov-hb` / `data-ov-fb`).
+- **Events:** IntersectionObserver over every `[data-bg]` with `rootMargin: '0px 0px -100% 0px'` and `threshold: 0` (observes the top edge line where the header sits); the last intersecting entry wins: `data-bg="white"` → `data-ov="light"`, `"black"` → `"dark"`.
+- **Effect:** `.Hd`, `.ui-scroll` `color: var(--col-white)` under `dark`, `var(--col-black)` under `light`, 100ms.
+- **Edge cases:** while the menu is open, force `dark` look for the header (`html.is-menu-opened .Hd { color: var(--col-white) }`).
+
+### Menu
+
+- **Elements:** `.ui-menu`, `#menu`, `.ui-navi-a`.
+- **State:** `open = false`; `html.is-menu-opened`; `#menu[inert]` when closed; `aria-expanded`; `aria-label` swaps between `a11y.menuOpen` and `a11y.menuClose`.
+- **Events:**
+  1. click `.ui-menu` → toggle.
+  2. `Escape` while open → close and focus `.ui-menu`.
+  3. click a `.ui-navi-a` with an in-page `href` → close; let the anchor scroll (after 450ms so the overlay is lifting, spec).
+  4. Focus trap while open: Tab cycles `.ui-menu` + every link in `#menu`.
+  5. `body { overflow: hidden }` while open (spec) — scrollbar compensation not needed (overlay is full screen).
+- **Pseudo-code open:** `menu.removeAttribute('inert')`; `html.classList.add('is-menu-opened')`; `toggle.setAttribute('aria-expanded','true')`; after 150ms focus the first link.
+- **Current item:** the header-tone observer also records the section under the header; the matching menu link gets `aria-current="true"` (Home for `#hero` and `#intro`, Cases for `#cases`, About for `#about`, Contact for `#contact`).
+- **Edge cases:** reduced motion → overlay appears without transforms.
+
+### Cases (hover states)
+
+- **Elements:** `.pickup-ul`, `.pickup-a`.
+- **Events (fine pointer only):** `pointerenter` on a `.pickup-a` → add `.is-entered` to `.pickup-ul` and `.is-selected` to the link; `pointerleave` → remove both. `focusin` / `focusout` on a link → same classes (all pointers).
+- **CSS:** `.pickup-ul.is-entered .pickup-a .l { opacity: 0.5 }`, `.pickup-a.is-selected .l { opacity: 1 }`, `.pickup-a.is-selected .mq-anim { animation-play-state: paused }`.
+- **Edge cases:** touch → no classes; all titles at opacity 1 (`@media (hover: none) { .pickup-a .l { opacity: 1 } }`).
+
+### Cursor
+
+- **Elements:** `.ui-cursor`, every `[data-cursor="view"]`.
+- **State:** `mx, my` (pointer), `cx, cy` (eased); `.ui-cursor[data-cursor-type="view"|""]`.
+- **Events:** `pointermove` on `window` → update `mx, my`; `pointerover` / `pointerout` with `closest('[data-cursor="view"]')` → set or clear the type; `pointerleave` on `document` → clear.
+- **Edge cases:** not initialised unless `fine.matches`; reduced motion → the cursor jumps (no lerp) but still scales; hidden while the menu is open.
+
+### Scroll disk
+
+- **Elements:** `.ui-scroll`, `.ui-scroll .bar`, `footer#contact`.
+- **State:** `progress` 0–1; `.is-top` when the footer intersects.
+- **Events:** `scroll` (passive, rAF-throttled) → update the ring; IO on the footer → toggle `.is-top` and swap the `aria-label` (`a11y.scrollDown` ↔ `a11y.scrollTop`); click → if `.is-top` `scrollTo({ top: 0 })` else `scrollBy({ top: innerHeight * 0.9 })` (smooth unless reduced).
+- **Edge cases:** page shorter than the viewport → hide the disk.
+
+### Particle field
+
+- **Elements:** `canvas#js-back`, `#hero`.
+- **State:** `particles[]` of `{ x, y, r, z, vx, vy, a }`: `x, y` random in the canvas; `z` depth 0.2–1; `r = 0.6 + z * 1.8` CSS px; `vx = (Math.random() - 0.5) * 0.12 * z`, `vy = -0.05 - 0.1 * z` (slow upward drift); `a = 0.06 + z * 0.22`. Count per Blueprint 1. Pointer target `tx, ty` (center when no pointer), eased `px += (tx - px) * 0.06`.
+- **Size:** canvas backing store = CSS size × `Math.min(devicePixelRatio, 2)`; `ctx.setTransform(dpr, 0, 0, dpr, 0, 0)`; recompute on `resize` (debounced 150ms), keeping particles inside.
+- **Draw:** `ctx.clearRect`; for each particle: `x += vx; y += vy`; wrap (`y < -5 → y = h + 5`, etc.); draw at `x + (px - w/2) * 0.02 * z`, `y + (py - h/2) * 0.02 * z`; then the orange glow at `(px, py)` only if `fine.matches`.
+- **Run:** only while `#hero` intersects the viewport (IO) and `document.visibilityState === 'visible'`.
+- **Edge cases:** reduced motion → draw one static frame, no loop; `getContext` null → return.
+
+### Copy email
+
+- **Elements:** `.Sm-mail`, `#mail-status`.
+- **Events:** click → `navigator.clipboard.writeText(address)` where `address` is read from the first `.t` text (`hello@studio.example`); on success add `.is-copied` for 2000ms and write copy `footer.copiedSr` into `#mail-status`; if the Clipboard API is missing or rejects, select nothing and set `location.href = 'mailto:' + address` instead (spec).
+- **Edge cases:** repeated clicks restart the 2000ms timer.
+
+### Placeholder links
+
+- **Elements:** every `a[href="#"]`.
+- **Events:** click → `preventDefault()`; if the link is inside `#menu`, close the menu; run `liftOut()` (Page transitions) unless reduced motion.
 
 ---
 
@@ -669,353 +937,449 @@ the home page loaded.
 
 ### 3D models
 
-The site ships 2 GLTF 2.0 models, both Draco-compressed. They are
-the in-house team mascots: a fox and a lizard, each member of
-the team is assigned one (per the FAQ: "Team Animals — Hiroki
-Noma (Lizard), Kenta Toshikura (Rabbit), Misato Daikuhara
-(Raccoon), Mikiko Kikuka (Cat), Nobuaki Honma (Fox), Natsuko
-Sakai (Goat), Meguru...").
-
-| Local path | Format | Size | Source URL | Notes |
-| --- | --- | --- | --- | --- |
-| `tools/tmp/garden-eight/models/fox__54b3ed26.gltf` | glTF 2.0 JSON | 5,620 B | `https://garden-eight.com/assets/models/blender/fox/e/fox.gltf` | Exported by "Khronos glTF Blender I/O v1.7.33"; 1 mesh, 2 materials (`fox` PBR + `eye` PBR), 1 image (color texture), 1 binary buffer (`fox.bin`). Uses `KHR_draco_mesh_compression`. |
-| `tools/tmp/garden-eight/models/lizard__86cdd8e6.gltf` | glTF 2.0 JSON | 6,024 B | `https://garden-eight.com/assets/models/blender/lizard/d/lizard.gltf` | Exported by "Khronos glTF Blender I/O v1.2.75"; 1 mesh (`lizardBody` node), 2 materials, 1 image, 1 binary buffer (`lizard.bin`). Uses `KHR_draco_mesh_compression` level 4, position quantization 14, texcoord quantization 10. |
-
-Both are Draco-compressed (no `.bin` file in the dump — the
-binary is fetched at runtime by the THREE GLTFLoader with
-DracoLoader). The team's other animal mascots (rabbit, raccoon,
-cat, goat) are not in the dump and are presumably fetched
-on-demand from the same `/assets/models/blender/...` tree.
+Observed: two Draco-compressed glTF 2.0 models, `fox.gltf` (5,620 B JSON,
+1 mesh, 2 materials, 1 texture) and `lizard.gltf` (6,024 B JSON), loaded
+by three.js GLTFLoader on the about pages as team mascots (other animals
+fetched on demand). **Build:** no 3D models (spec).
 
 ### Fonts
 
-All three font files are present in the dump and are
-preloaded from the `<head>`.
-
-| Family | Weights | Format(s) | Source | Self-hosted? |
+| Family | Weights | Format | Original source | Build |
 | --- | --- | --- | --- | --- |
-| Lausanne (TWK Lausanne) | 200, 300, 400 | woff2 | `https://garden-eight.com/assets/fonts/lausanne/TWKLausanne-{200,300,400}.woff2` | yes (also preloaded) |
-| gunsan | 600 | woff2 | `https://garden-eight.com/assets/fonts/gunsan.woff2` | yes (also preloaded) |
+| TWK Lausanne | 200, 300, 400 | woff2 (self-hosted, preloaded, `font-display: swap`) | `/assets/fonts/lausanne/TWKLausanne-{200,300,400}.woff2` | Inter 200/300/400 (Google Fonts) |
+| gunsan | 600 | woff2 (self-hosted, preloaded) | `/assets/fonts/gunsan.woff2` | Playfair Display 600 (Google Fonts) |
+| Noto Sans CJK JP | 300 | system fallback | — | not used |
 
-Local dump paths: `tools/tmp/garden-eight/fonts/TWKLausanne-200__42375966.woff2`
-(34,752 B), `tools/tmp/garden-eight/fonts/TWKLausanne-300__60b15389.woff2`
-(33,244 B), `tools/tmp/garden-eight/fonts/TWKLausanne-400__eebe8d2b.woff2`
-(35,144 B), `tools/tmp/garden-eight/fonts/gunsan__590dd846.woff2`
-(17,076 B).
-
-Both families use `font-display: swap` (declared in the inline
-`@font-face` blocks). No italic or condensed variants are
-shipped. Japanese is rendered in `noto-sans-cjk-jp` — not
-self-hosted in this dump; the site relies on the system
-fallback chain `lausanne, noto-sans-cjk-jp, sans-serif`.
+Weight 300 is loaded for completeness of the substitution but only 200
+and 400 are used by the build's components; the build MAY drop 300 from
+the URL only if it also drops it everywhere (spec: keep the URL exactly
+as given).
 
 ### Images
 
-Inline `<img>` and `data-*` references in the homepage (only
-the home page was captured by Playwright). The site also ships
-many JPG/WebP thumbnails per case study under
-`https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/{slug}/...`
-— three of which are referenced in the home page's marquee.
-
-| Local path (dump) | Type | Source URL | Notes |
-| --- | --- | --- | --- |
-| `tools/tmp/garden-eight/playwright/images/aboutFooter@1x.jpg__08ab5a4c.webp` | WebP (9,660 B) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@1x.jpg` | The poster for the "about" footer video |
-| `tools/tmp/garden-eight/playwright/images/aboutEight@1x.jpg__b4cda742.webp` | WebP (7,278 B) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@1x.jpg` | Same family; about-8 panel image |
-| `tools/tmp/garden-eight/playwright/images/homeFooter@1x.jpg__48043d4e.webp` | WebP (7,792 B) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@1x.jpg` | Home footer poster |
-| `tools/tmp/garden-eight/playwright/images/c3-1@1x.jpg__40ceb6e7.webp` | WebP (2,562 B) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/phil-studio/thumb@1x.jpg` | Case study "Phil Studio" thumb |
-| `tools/tmp/garden-eight/playwright/images/c3-2@1x.jpg__8358d891.webp` | WebP (2,360 B) | (likely same family, second case) | |
-| `tools/tmp/garden-eight/playwright/images/c3-3@1x.jpg__78b6ec99.webp` | WebP (3,254 B) | | |
-| `tools/tmp/garden-eight/playwright/images/c3-4@1x.jpg__1fb8c9ad.webp` | WebP (3,864 B) | | |
-| `tools/tmp/garden-eight/playwright/images/c3-5@1x.jpg__f713f0d1.webp` | WebP (4,654 B) | | |
-| `tools/tmp/garden-eight/playwright/images/c3-6@1x.jpg__cb5d9551.webp` | WebP (656 B) | | |
-| n/a | PNG (1200×630 OG) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/ogp.png` | OGP image, also Twitter `summary_large_image` |
-| n/a | PNG (192×192) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/icon/icon-192x192.png` | `apple-touch-icon` |
-| n/a | SVG | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/icon/favicon.svg` | `rel="icon"` + `rel="mask-icon"` |
-| n/a | JPG/WebP (Hachi avatar) | `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/ai/icon/hachi-icon1.jpg.webp` | The chatbot's round avatar |
-
-The case-study images in the dump are all `@1x` (1× DPR). The
-`@2x` variants are referenced in the home markup via
-`data-d2x="https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/{slug}/thumb@2x.jpg"`
-and are served by the live site. None of the `images/` directory
-in the dump actually contains the case thumbs at full size —
-only the lazy-loaded WebP variants that were captured after the
-case thumbs scrolled into view.
+Observed: WebP/JPG case thumbnails (`thumb@1x/@2x`) and footer posters
+from a CloudFront CDN, an OGP image (1200×630) and a 192×192 touch icon.
+**Build:** no raster images (spec). Pebbles and media are CSS gradients.
 
 ### SVGs & icons
 
-- **Inline SVGs observed in HTML:** the wordmark "Tokyo-mon"
-  character (in `.Sm` and `.logovr`) is a single 160×90 viewBox
-  path. It is inlined and is the only "illustration" on the
-  site.
-- **Standalone SVG files in dump:** none. The favicon SVG
-  (`favicon.svg`) lives only on the live CDN and is referenced
-  via `<link rel="icon">` — not present as a local file.
-- **Icon system:** a custom 3-symbol sprite defined in a hidden
-  `<div class="As"><svg><symbol>...` block at the bottom of
-  `<body>`. Symbols: `#i-start` (spark), `#i-arrow` (arrow),
-  `#i-circle` (circle). Re-used by `<use xlink:href="#...">` in
-  the scroll-progress disk and the chat icon. There is **no**
-  external icon library.
+Observed: the three-symbol sprite and the inline studio mark. **Build:**
+the original-path sprite and the figure-eight mark from Visual Language →
+Iconography; favicon as a data URI.
 
 ### Audio & video
 
-| Local path | Type | Notes |
-| --- | --- | --- |
-| n/a (live CDN) | MP4 — `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@1x.mp4` | The "About" full-bleed video at the bottom of the home. Sources for `@1x`, `@2x`, and `@mb` are listed in `data-d1x`, `data-d2x`, `data-mob`. Poster is `.jpg` |
-| n/a (live CDN) | MP4 — `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/photoyoshi/thumb.mp4` | Looping autoplay thumb for the "Takamitsu Motoyoshi" case study in the marquee |
-| n/a (S3) | WebP — `https://gdn8.s3.ap-northeast-1.amazonaws.com/v3-1/assets/cases/photoyoshi/thumb@poster.jpg.webp` | The `data-poster` for the photoyoshi loop |
-| n/a | MP4 / H.264 | The site uses `<video>` with `data-src`, `data-poster`, `data-d1x`, `data-d2x`, `data-mob`. The JS class `js-bg-video-inview` swaps the right source for the viewport. No `<audio>` is used. |
+Observed: an autoplaying, muted, looping about-panel video (`@1x`, `@2x`,
+`@mb` MP4 sources chosen by viewport) and one looping case thumbnail
+video; no audio. **Build:** no `<video>` and no `<audio>` (spec).
 
-There is no in-dump media; all video is served from the
-`d1oo4riy5et4sg.cloudfront.net` CDN and one poster is served
-from the S3 origin `gdn8.s3.ap-northeast-1.amazonaws.com`.
+### Substitution plan for the build
+
+| Original asset | Build substitute | Exact recipe |
+| --- | --- | --- |
+| WebGL background (three.js, blur pass) | `canvas#js-back` Canvas 2D particle field | Behavior "Particle field"; colors `--particle` and `--col-orange` |
+| Case thumbnail videos / images | `.thumb .g` CSS gradient pebble | `radial-gradient(circle at 30% 28%, var(--thumb-Na) 0%, var(--thumb-Nb) 78%)`, `background-size: 160% 160%`, `ge-pebble` 9s |
+| About-panel video | `.media` with three blurred `.blob` | Components "Gradient media"; `ge-drift` 22s |
+| Studio character mark | figure-eight mark | two circles r 22 at x 58 and 102, `stroke-width: 6` |
+| Sprite (spark, arrow, circle) | redrawn sprite | Visual Language → Iconography |
+| TWK Lausanne / gunsan | Inter / Playfair Display | Google Fonts link in Head |
+| Hachi chatbot, fox and lizard models | none | out of scope |
+| Real case names, client names, address, email | fictional copy | Copy deck |
 
 ---
 
 ## Motion & Interaction
 
 ### Principles
-- Default easing for reveals and "elegant" motion is
-  `cubic-bezier(0.32, 0.94, 0.6, 1)` — a soft decel.
-- Default easing for "exit / fast" motion is
-  `cubic-bezier(0.4, 0, 0.68, 0.06)` — a sharp accel-decel.
-- Default easing for "spring / bouncy" hover state is
-  `cubic-bezier(0.66, 0, 0.34, 1)` — for the link underline wipe.
-- Default duration: 0.1s (color, header chrome), 0.3s (link
-  underline, button color flip, cursor scale), 0.6s (button
-  label, link clip-y hover), 0.7s (fade-in, zoom-in, card
-  hover), 1.2s (horizontal/vertical rule grow), 1.4s (large
-  reveals: text clip-y, slide-in, marquee selection), 1.8s
-  (image scale-in after load).
-- Page transitions are 0.4s sharp (transition-out) followed
-  by a 1.4s soft reveal on the new page.
+
+- One house curve for everything that arrives: `--ease-soft`
+  `cubic-bezier(0.32, 0.94, 0.6, 1)`, a fast start that settles softly.
+- One sharp curve for things that leave: `--ease-exit`
+  `cubic-bezier(0.4, 0, 0.68, 0.06)`, 400ms.
+- Long reveals, short feedback: 1400ms for words and panels, 600ms for
+  labels, 300ms for hover feedback, 100ms for color flips.
+- Motion is vertical: words rise from below their masks; the menu drops
+  from above; the only horizontal motion is the marquee and underline
+  growth from the left.
+- Stagger is always 50ms per item (`--stagger`).
+- Nothing bounces, nothing overshoots, nothing blinks.
 
 ### Specific behaviors
-- **Link hover:** the `.a .b` 1px-tall bar scales from
-  `scaleX(0)` to `scaleX(1)` over 0.3s, anchored to the
-  left of the link. The active route's bar is `scaleX(1)` by
-  default.
-- **Button press:** the `.ui-btn` `.bg:after` (a 100%×100% white
-  circle) scales from `scale(0)` to `scale(2)` over 0.3s, and
-  the text color flips to the inverse of the background.
-- **Section reveal on scroll:** every `.js-iv` element with
-  `[data-shown="1"]` lifts in from `translateY(140%)` to
-  `translateY(0)`. Sibling `[data-d="N"]` cells stagger by
-  0.05s. The `.slidein` class variant is used for editor h2/h3
-  and reveals with a 1em upward translate and opacity 0→1.
-- **Marquee:** a left-to-right marquee of 3-slot tiles; each
-  tile takes 100vw and 2.5× the marquee's height in the same
-  font size, swapping every 4-5s.
-- **Page transition:** when the user clicks an `<a class="ui-link-hn">`
-  or a `<a class="ui-link-wrap">`, the body gets `is-tr-start`
-  first (all `.t / .o / .slidein` lift out with 0.4s sharp),
-  then Vue loads the new chunk, then the new page's elements
-  reveal in the standard 1.4s soft.
-- **Header reveal on scroll:** the header is a `position:fixed`
-  top bar; the `.ui-scroll` element slides in from
-  `translate3d(110%,0,0)` to `translate3d(0,0,0)` over 1.4s
-  when `.is-loaded` is set.
-- **Footer background change:** when the page background flips
-  to black (entering the `.Pf` section), all foreground colors
-  flip from `--col-black` to `--col-white` over 0.1s. This is
-  driven by the `data-ov-hb` / `data-ov-fb` attributes toggled
-  by the GSAP `ScrollTrigger` instances.
+
+- **Load:** charcoal page with empty masks → hero words rise one after
+  another (What, can, we, make, next) → header words → description fades
+  → spark badge zooms → scroll disk slides in from the right.
+- **Scroll:** each block reveals once when 15 % in view; header and disk
+  flip color at the hero/intro boundary and again at the cases/about
+  boundary; the progress ring fills; at the footer the disk arrow turns
+  to point up.
+- **Case rows:** marquees run at different speeds, row 2 the other way;
+  hovering a row pauses it, brightens it and dims the others; the cursor
+  bubble grows on it.
+- **Links:** hairline grows left to right on hover; social links wipe
+  their line out and back in.
+- **Menu:** label rolls MENU → CLOSE; deep-charcoal sheet drops in 450ms;
+  six serif links drop into their masks 50ms apart.
+- **Email:** hover rolls the label to the copy hint; click rolls to the
+  confirmation and back after 2s.
 
 ### Reduced motion
-- The site checks `window.matchMedia('(prefers-reduced-motion:
-  reduce)')` and adds `is-reduced` to `<html>`. Under that
-  class, all transitions are forced to `none!important` and
-  the WebGL canvas is replaced by a static DOM (`.js-gl-dom`
-  is shown with its underlying image). The marquee becomes a
-  static left-indent (`padding-left:3.125vw`) instead of a
-  scrolling animation.
-- The site also has `.is-low` (low-end GPU) and `.is-resizing`
-  fallbacks: both force the same `transition:none!important`
-  on the animated elements.
+
+Under `@media (prefers-reduced-motion: reduce)` (the original adds
+`is-reduced` to `html` and forces `transition: none !important`):
+
+- `*, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }` and every hidden state is shown (`.clip-y .t`, `.slidein`, `.fadein`, `.zoomin`, `.hr > div`, `.thumb` at their final values).
+- Marquees stop; `.mq-anim { padding-left: 3.125vw }` (observed static indent) and the duplicated `.mq-t` stays (it is off-screen to the right).
+- The particle field draws one static frame; the cursor does not lerp; `ge-drift`, `ge-pebble` and `rotate` do not run.
+- Smooth scrolling is off (`html { scroll-behavior: auto }`).
+- The menu still opens and closes (instantly).
 
 ---
 
+## Responsive Behavior
+
+| Breakpoint | Media query | Side padding | Changes |
+| --- | --- | --- | --- |
+| Cap | `(min-width: 1920px)` | 12.5vw | clamp maxima reached; display stops at 286.66px |
+| Desktop (base) | — | 12.5vw | as specified (tuned at 1440×900) |
+| Laptop | `(max-width: 1280px)` | 12.5vw | header 60px; `.ui-btn` height 28px |
+| Tablet | `(max-width: 1180px)` | 12.5vw | hero padding `18.75vw 0 10.42vw`; badge bottom-right of hero |
+| Landscape phone | `(max-width: 844px) and (orientation: landscape)` | 12.5vw | `--fs-display: 11.944vw`; hero `min-height: auto` |
+| Small tablet | `(max-width: 768px)` | 12.5vw | `.col-wrap` stacks; menu links left; footer keeps one row |
+| Mobile | `(max-width: 640px)` | 20px | token overrides; hero 15.5vw; cases 17.916vw; footer 2×2; cursor off; disk 48px |
+| Short | `(max-height: 560px)` | — | hero padding `12vh 0` |
+
+Per section:
+
+- **Header:** always one row; wordmark and label never wrap (`white-space: nowrap`).
+- **Hero:** staircase always three rows; at ≤640px the row offsets shrink (row 2 `0.6em`, `._next` `0.5em`); description moves to full width under the header; badge 64px bottom-right.
+- **Intro:** centered ≥641px, left-aligned ≤640px.
+- **Cases:** marquee lines keep scrolling at every width; meta row under each.
+- **About:** panel `100svh − header` on desktop, 3:2 on mobile; text columns stack ≤768px.
+- **Footer:** one grid row ≥641px; 2×2 ≤640px.
+
+**320px rule:** at 320×640, `document.documentElement.scrollWidth === 320`
+with the menu closed and open. Guarantees: hero at 15.5vw (49.6px) — the
+widest row "make next" is ≈ 5.3em ≈ 262px with the 0.5em gap, inside the
+280px between 20px paddings; `.mq` and `.pickup-wrap` have
+`overflow: hidden`; the `.Sd` vignette is inside `#hero` which has
+`overflow: hidden` (its negative left offset cannot widen the page);
+the footer email (`hello@studio.example`, 20 characters at 12px ≈ 125px)
+fits a half column; menu links at 44px fit ("Archives" ≈ 190px).
+`overflow-x: hidden` on `body` or `html` is NOT allowed as a fix.
+
+**Touch:** `(hover: none)` → no cursor, case titles at full opacity,
+email shows the address and confirms on tap, menu links and pills show
+their underline/fill on `:active`. No information exists only on hover.
+
+---
 ## Content & Voice
 
-- **Tone:** Quiet, confident, hand-crafted. The site itself is
-  treated as the studio's most visible case study. Copy is
-  short — usually a single short paragraph per section. There
-  is no marketing puffery, no testimonials, no client logos on
-  the home page.
-- **Voice examples (paraphrased):**
-  - Hero description: "We are a digital design studio based in
-    Tokyo." (the `meta description` and the `.description` lead
-    on the home page)
-  - Section intro: "We approach every projects with wonder
-    fueled by a boundless spirit of inquisitiveness."
-  - Footer column: "Our goal has always been to make a great
-    website in a playful, yet humble way. We are driven by a
-    willing mind and a sincere attitude to make cool things."
-  - FAQ bot: friendly, frequently uses expressions of gratitude
-    ("Just ask!", "We look forward to hearing from you!"),
-    soft error framing ("As an AI, I might occasionally
-    provide incorrect information...").
-- **Sentence length:** short to medium. Active voice. First-
-  person plural ("we") throughout.
-- **Capitalization:** The header chrome is in `text-transform:
-  uppercase` (so the nav reads "HOME / CASES / ABOUT /
-  ARCHIVES / CONTACT / AI / CLOSE / MENU / JA"). All other
-  copy is sentence case. The serif wordmark ("Garden / One")
-  is in the studio's chosen mixed case.
-- **Punctuation:** Em-dashes are used for parenthetical asides
-  ("playful, yet humble way"). Curly quotes are not used —
-  straight ASCII `"` and `'` are preferred.
-- **CTA vocabulary:** "View Cases", "About Us", "Top", "Mail"
-  (the email link), "Copy to clipboard / Copied" (the email
-  state), and the `>3em` 4-point spark icon (`#i-start`) for
-  decorative emphasis in some headings.
-- **Locales:** two — `en` (default) and `ja`. The Japanese
-  variant is served at `/ja/...` and uses `noto-sans-cjk-jp`
-  with a slightly heavier editor weight (300 vs 200) and
-  tighter line-height (1.4 vs 1.6).
+- **Tone:** quiet, warm, a little playful; confident without claims.
+  The work and the motion do the persuading.
+- **Person:** first person plural ("we").
+- **Sentence length:** short. One idea per line; the intro is three
+  short lines; the about statement is two sentences.
+- **Capitalization:** sentence case in copy; header chrome, small meta
+  labels and the about link are uppercase via CSS (write the copy in
+  sentence case). The logo's second word is uppercased by `.js-p`.
+- **Punctuation:** periods; an em-dash for one aside at most; straight
+  quotes; no exclamation marks.
+- **CTA vocabulary:** see all cases, meet the studio, menu / close,
+  click to copy / copied (the original says "View Cases", "About Us"
+  and "Copy to clipboard"; the build rewords them).
+- **Original words kept:** only the hero line "What can we make next"
+  (5 words) as the signature, plus three one-word UI labels (menu,
+  close, copied) — 8 words in all. Every other string below
+  is written for the build. Case, client and place names are fictional;
+  there is no street address, phone number or real email.
+
+### Copy deck for the build
+
+| Key | Where | Text | Chars |
+| --- | --- | --- | --- |
+| `a11y.skip` | `.skip` | Skip to content | 15 |
+| `brand.w1` | `.ui-name` word 1 | Garden | 6 |
+| `brand.w2` | `.ui-name .js-p` | Eight | 5 |
+| `a11y.home` | `.ui-name[aria-label]` | Garden Eight, back to top | 25 |
+| `menu.open` | `.ui-menu` line 1 | Menu | 4 |
+| `menu.close` | `.ui-menu` line 2 | Close | 5 |
+| `a11y.menuOpen` | `.ui-menu[aria-label]` closed | Open menu | 9 |
+| `a11y.menuClose` | `.ui-menu[aria-label]` open | Close menu | 10 |
+| `nav.home` | menu link 1 | Home | 4 |
+| `nav.cases` | menu link 2 | Cases | 5 |
+| `nav.about` | menu link 3 | About | 5 |
+| `nav.archives` | menu link 4 | Archives | 8 |
+| `nav.contact` | menu link 5 | Contact | 7 |
+| `nav.ai` | menu link 6 | AI | 2 |
+| `menu.meta` | menu footer left | Design and code · Tokyo | 23 |
+| `menu.en` | pill 1 | EN | 2 |
+| `menu.ja` | pill 2 | JA | 2 |
+| `hero.desc` | `.description` | A small studio making calm, carefully built websites — one considered detail at a time, from Tokyo. | 98 |
+| `a11y.h1` | `h1[aria-label]` | What can we make next | 21 |
+| `hero.w1` | row 1 | What | 4 |
+| `hero.w2` | row 2 word 1 | can | 3 |
+| `hero.w3` | row 2 word 2 | we | 2 |
+| `hero.w4` | row 3 word 1 | make | 4 |
+| `hero.w5` | row 3 `._next` | next | 4 |
+| `intro.l1` | intro line 1 | We start every project curious, | 31 |
+| `intro.l2` | intro line 2 | stay with it until it feels simple, | 35 |
+| `intro.l3` | intro line 3 | and then polish it once more. | 29 |
+| `intro.meta` | `.intro-meta` | Design and development under one roof | 37 |
+| `cases.heading` | `h2.visually-hidden` | Selected cases | 14 |
+| `case1.title` | marquee 1 `.l` | Kiri Ceramics | 13 |
+| `case1.meta` | meta row 1 | Online shop and identity · 2026 | 31 |
+| `case2.title` | marquee 2 `.l` | Halden Print | 12 |
+| `case2.meta` | meta row 2 | Editorial website · 2025 | 24 |
+| `case3.title` | marquee 3 `.l` | Ume Joinery | 11 |
+| `case3.meta` | meta row 3 | Brand site and catalogue · 2025 | 31 |
+| `a11y.caseSuffix` | appended to each case `aria-label` | , view case | 11 |
+| `cases.view` | `.ui-link-hn .label` | See all cases | 13 |
+| `cases.count` | `.ui-link-hn .num` | 03 | 2 |
+| `about.heading` | `h2.visually-hidden` | About the studio | 16 |
+| `about.mediaAlt` | `.Pf-body[aria-label]` | Slow-moving fields of charcoal, bone and a little orange | 56 |
+| `about.caption` | `.Pf-caption` | Playful, never loud. | 20 |
+| `about.label` | `.col .label` | About | 5 |
+| `about.body` | editor paragraph | We are a small team of designers and developers who like the parts of the web nobody asks about: the easing curve, the empty state, the second look. We would rather make one thing well than many things fast. | 214 |
+| `about.link` | `.ui-link-bl .label` | Meet the studio | 15 |
+| `a11y.top` | `.Sm-logo[aria-label]` | Back to top | 11 |
+| `footer.year` | `.Sm-year` | © 2026 | 6 |
+| `social.ig` | social 1 | IG | 2 |
+| `social.x` | social 2 | X | 1 |
+| `social.in` | social 3 | IN | 2 |
+| `a11y.ig` | social 1 `aria-label` | Instagram (placeholder) | 23 |
+| `a11y.x` | social 2 `aria-label` | X (placeholder) | 15 |
+| `a11y.in` | social 3 `aria-label` | LinkedIn (placeholder) | 22 |
+| `footer.email` | mail line 1 | hello@studio.example | 20 |
+| `footer.copy` | mail line 2 | Click to copy | 13 |
+| `footer.copied` | mail line 3 | Copied | 6 |
+| `a11y.mail` | `.Sm-mail[aria-label]` | Copy email address hello@studio.example | 39 |
+| `footer.copiedSr` | `#mail-status` | Email address copied | 20 |
+| `a11y.scrollDown` | `.ui-scroll[aria-label]` | Scroll down | 11 |
+| `a11y.scrollTop` | `.ui-scroll[aria-label]` at footer | Back to top | 11 |
+
+Marquee text per case: `.mq-t` repeats the `.item` (pebble, title,
+spark) three times; with two `.mq-t` copies each title appears six
+times per row in the DOM, all inside the `aria-hidden` `.mq`.
 
 ---
 
 ## Information Architecture
 
-Top-level routes (derived from the manifest and the i18n
-config in `js/manifest__0e32888e.js`):
+Original routes: `/` (home), `/cases`, `/about` (3D mascot panels, team
+grid), `/archives` (WebGL plane gallery), `/contact` (Tokyo clock,
+address), `/ai` (chatbot fed by two JSON files), `/privacy-policy`,
+`/terms`, error routes, and `/ja/…` for every route.
 
-- `/` — marketing homepage (the `home` page). Single page
-  rendered as `.Ph` (hero) + `.Pb` (intro + case marquee +
-  View Cases) + `.Pf` (about-us full-bleed video panel) +
-  `.Sm` (logo / address / SNS / mail row).
-- `/cases` — the case-study index. Same shell, the `.pickup-ul`
-  becomes a vertical scroll of every case.
-- `/about` — the about page. Same shell, leads with a `.Ph`
-  hero, then the `gl-about8Group` 3D character panel, then
-  the team grid (`team-ul / .team-li`, 3 columns), then the
-  `gl-aboutFooterGroup` 3D panel.
-- `/archives` — the archive page. Full-bleed WebGL canvas
-  with case-study items as draggable planes (`archive-ul,
-  archive-li, archive-a`).
-- `/contact` — the contact page. Clock (`Of .clock`) +
-  address block + email form.
-- `/ai` — the chatbot page. Chat form fixed at the bottom,
-  Hachi avatar, scroll-back conversation log.
-- `/404`, `/400`, `/403`, `/offline` — error routes. The
-  `404` page is the visible one in the dump.
-- `/privacy-policy`, `/terms` — legal pages. Plain markdown
-  render with the standard `.markdown` styling.
-- `/ja/...` — Japanese variant of every route above.
-- `/_api/chatApi/json/setting.json` and `/_api/chatApi/json/faq.json` —
-  Notion-backed JSON API for the chatbot. Not user-visible
-  routes, but the bot reads them at runtime.
+The build is the homepage only:
+
+- `#hero` — staircase headline, description, spark badge
+- `#intro` — three-line statement
+- `#cases` — three case marquees and "view cases"
+- `#about` — media panel and statement
+- `#contact` (footer) — mark, year, social, copy email
+
+Menu targets: Home → `#hero`, Cases → `#cases`, About → `#about`,
+Contact → `#contact`; Archives, AI, JA and the three social links are
+`href="#"` placeholders (lift-out effect, no navigation).
 
 ---
 
 ## Accessibility
 
-- **Color contrast:** the design is essentially a two-tone
-  monochrome system; text and background always reach at least
-  13:1 (off-white `#DBD6D0` on near-black `#1E1F1F` is ~12.8:1;
-  black on off-white is the same). The "translucent black at
-  30%" border on chat inputs is the lowest-contrast surface
-  (`rgba(30,31,31,0.3)` on `hsla(33,13%,84%,0.3)` — measured at
-  ~1.4:1 but used only as a 1px hairline border, not as text).
-- **Focus indicators:** outlines are explicitly preserved
-  (`[data-bg=black] a { outline-color: var(--col-white) }`,
-  `[data-bg=white] a { outline-color: var(--col-black) }`).
-  The default browser focus ring is not suppressed.
-- **Keyboard:** every interactive element is reachable via
-  `Tab`. The nav menu's `<a>` items have `pointer-events:none`
-  only on the active route (`.nuxt-link-exact-active`); all
-  others keep focus. The chat textarea accepts focus on
-  page load (`.chat-textarea`).
-- **Screen reader landmarks:** `<header class="Hd">`, `<nav>`
-  inside the menu, `<main class="Pc s-body" data-page-name=
-  "home">` (which carries the `data-page-name` for the screen
-  reader's breadcrumb context), and a final `<footer class="Sm">`
-  (implicitly the wrapping `<div>`). The wordmark uses
-  `<h1 aria-label="Garden Eight">`.
-- **ARIA labels:** the email-copy `<a>` has
-  `data-name="hello" data-domain="garden-eight.com"` rather
-  than the literal email (so screen readers announce the
-  obfuscated form). The case-study links use
-  `aria-label="<case title>"` (e.g. `aria-label="Takamitsu
-  Motoyoshi"`, `aria-label="Phil Studio"`). The scroll button
-  has `aria-label="Scroll"`.
-- **Reduced motion:** the `is-reduced` body class disables
-  all transitions (`.is-reduced.is-any * { transition:none
-  !important }`) and replaces the marquee with a static indent.
-- **WebGL fallback:** if WebGL is unavailable
-  (`[data-webgl="false"]`), the canvas is hidden, `.js-gl-dom`
-  containers get a magenta `2px solid #f0f` debug outline,
-  and the underlying DOM (images / videos) is shown. The
-  `is-low` and `is-reduced` classes do the same.
-- **Alt text:** every case thumb in the marquee has
-  `aria-label="<case title>"` on the wrapping anchor. The
-  wordmark SVG has a `<title>Garden Eight</title>` for screen
-  reader announcement.
+| Pair | Ratio | Where | Verdict |
+| --- | --- | --- | --- |
+| `#DBD6D0` on `#1E1F1F` | 11.44:1 | hero, about, footer text | AAA |
+| `#1E1F1F` on `#DBD6D0` | 11.44:1 | intro, cases text | AAA |
+| `#DBD6D0` on `#1C1D1D` | 11.70:1 | menu links, cursor arrow, badge (decor) | AAA |
+| `#A39E99` on `#1E1F1F` | 6.22:1 | muted labels on charcoal | AA |
+| `#5A5856` on `#DBD6D0` | 4.90:1 | muted labels on bone | AA |
+| `#DC5648` on `#1E1F1F` | 4.30:1 | spark badge (graphic) | ≥3:1 non-text, OK |
+| `#DC5648` on `#DBD6D0` | 2.66:1 | marquee spark separators (decorative, `aria-hidden`) | decoration only; MUST NOT carry text |
+
+- **Focus:** the original keeps outlines and colors them per surface
+  (`[data-bg="black"] a { outline-color: var(--col-white) }`, white
+  sections black). The build: `:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }` everywhere; `.pickup-a` uses `outline: 2px solid currentColor; outline-offset: -6px`; never `outline: none` without a replacement.
+- **Keyboard:** Tab order: skip link → wordmark → menu toggle → (menu
+  links and pills when open) → case links → view cases → about us →
+  footer mark → social links → email button → scroll disk. Escape closes
+  the menu; focus is trapped while it is open; the closed menu is `inert`.
+- **Landmarks:** `header`, `nav[aria-label="Main"]` (inside the menu),
+  `main#main`, `footer`. One `h1` (hero, `aria-label` with the whole
+  line); `h2` per section (visually hidden for cases and about).
+- **Motion:** reduced motion honoured as in Motion & Interaction; no
+  content depends on animation; marquee text is duplicated decoration
+  and is `aria-hidden`, with the case name in the link's `aria-label`.
+- **Live region:** `#mail-status` announces the copy result.
+- **Pointer:** the custom cursor never replaces the system cursor
+  (`cursor` stays `pointer` on links) (spec; the original hides nothing
+  either).
+- **Language:** `<html lang="en">`; the `JA` pill has `lang="ja"`.
+
+---
+
+## Build Specification
+
+### Files
+
+- `showcase/html/garden-eight/index.html` — links `../../css/garden-eight/style.css`
+  and `../../js/garden-eight/script.js` (two levels up, exactly).
+- `showcase/css/garden-eight/style.css` — tokens first, then reset and
+  base, primitives (mask word, links, pills), sections in DOM order,
+  fixed UI (scroll disk, cursor), keyframes, media queries in the order
+  1280 → 1180 → 844 landscape → 768 → 640 → 560 short → `(hover: none)`
+  → `(prefers-reduced-motion: reduce)` last.
+- `showcase/js/garden-eight/script.js` — one IIFE, `'use strict'`, no
+  modules, no libraries.
+
+### Head
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden Eight — design study</title>
+  <meta name="description" content="A one-page study of a quiet studio site: poster-scale serif staircase, masked word reveals, case marquees and a warm two-tone palette.">
+  <meta name="theme-color" content="#1E1F1F">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Ccircle cx='27' cy='27' r='27' fill='%231E1F1F'/%3E%3Cpath d='M27 8C28.4 20 34 25.6 46 27C34 28.4 28.4 34 27 46C25.6 34 20 28.4 8 27C20 25.6 25.6 20 27 8Z' fill='%23DC5648'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/garden-eight/style.css">
+  <script>document.documentElement.classList.add('js', 'is-loading-a');</script>
+  <script src="../../js/garden-eight/script.js" defer></script>
+</head>
+```
+
+Base styles (after the tokens):
+
+```css
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--col-black); scroll-behavior: smooth; }
+body { margin: 0; background: var(--col-black); color: var(--col-white); font: 400 var(--fs-body)/var(--lh-body) var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+::selection { background: var(--col-white); color: var(--col-black); }
+[data-bg="white"] ::selection { background: var(--col-black); color: var(--col-white); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+```
+
+### Repository test constraints
+
+`tests/run-tests.js` requires: the three files; doctype and title; at
+least one `<section>` or `<main>`; at least 3 colors in the CSS; at least
+one `@media` query; at least one font reference; `node --check` passes;
+HTML ≥ 100 lines, CSS ≥ 300 lines, JS ≥ 100 lines; no `console.error`
+outside a `catch` block.
+
+### Build order
+
+1. Create the three files with the `<head>` above exactly.
+2. Paste the `:root` token block verbatim, then the base styles; add the ≤640px token overrides at the end of the stylesheet (inside the last mobile block).
+3. Write the full DOM from the skeleton with every copy-deck string; content must read correctly with CSS and JS off.
+4. Build the primitives: `.clip-y`/`.t` mask word (hidden states scoped under `.js`), `.ui-link` and its variants with `.b`, `.ui-btn`, the sprite and the figure-eight mark.
+5. Style the header (`.ui-name`, `.ui-menu` two-line label) and the `html[data-ov]` color rules.
+6. Style the hero: `.Sd` vignette, `.description`, `.ui-budge` with ring and spark, and the `.site-title` staircase (row pitch, paddings, `._next`).
+7. Style the intro (three centered lines, meta) and the cases section: `.mq` marquees, pebbles with gradients, separators, meta rows, `.hr`, view link; add `ge-marquee` and `ge-pebble`.
+8. Style the about section: `.Pf-body` panel with `.media` blobs and caption, `.col-wrap` columns; add `ge-drift`.
+9. Style the footer grid, the email button's three-line mask, the scroll disk and the cursor; add `rotate` and `hover` keyframes.
+10. Style the menu overlay (background drop, link cascade, footer pills).
+11. Add the media queries in the order given in Files, then `(hover: none)` and `(prefers-reduced-motion: reduce)`.
+12. JS: bootstrapping, `boot()`, reveal observer, header-tone observer, safety timeout.
+13. JS: menu (toggle, Escape, focus trap, inert, current item), placeholder links with `liftOut()`.
+14. JS: cases hover classes, cursor follow, scroll disk (ring, arrow, click), copy email with live region, particle field.
+15. Check every Acceptance Criteria item at 1440×900, 1024×768, 768×1024, 375×812, 320×640 and with reduced motion.
+
+### Do not
+
+- Do not copy text, logo artwork, images, video, models or code from the original site; the only original words are the hero line and generic UI labels.
+- Do not use real case or client names (no names from the original's case list) and do not print a street address, phone number or any email other than `hello@studio.example`.
+- Do not load three.js, GSAP, ScrollTrigger or any other script; do not use jsdelivr, unpkg or cdnjs (the earlier sample build loaded three.js from jsdelivr).
+- Do not use Fraunces or Inter for display words; display words are Playfair Display 600 and functional text is Inter 200/400.
+- Do not declare `@font-face` with the original family names (`lausanne`, `gunsan`).
+- Do not use pure `#FFFFFF` or `#000000` for text or surfaces; `#000000` appears only in the vignette shadow.
+- Do not put orange on bone as text, and do not use orange for any surface or button.
+- Do not set the hero size with a pixel clamp such as `clamp(40px, 7.2vw, 96px)`; the hero is `min(14.93vw, 286.66px)` (15.5vw on mobile) and fills the width.
+- Do not center the hero rows without their `padding-left` offsets; the staircase is the signature.
+- Do not show "CLOSE" on the menu label while the menu is closed.
+- Do not add sections the blueprint does not have (no clock section, no team grid, no blockquote, no chat); order is hero → intro → cases → about → footer.
+- Do not animate with `left`/`top`/`width`; use `transform` and `opacity` only.
+- Do not hide overflow on `html` or `body` to pass the 320px check.
+- Do not remove focus outlines.
+- Do not call `console.error` outside a `catch`.
+
+---
+
+## Acceptance Criteria
+
+### Visual
+
+- [ ] At 1440×900 the hero background reads `rgb(30, 31, 31)` (`#1E1F1F`) and hero text `rgb(219, 214, 208)` (`#DBD6D0`).
+- [ ] At 1440×900 `.site-title` computes to Playfair Display 600 at `214.99px` (±1px) with `letter-spacing: 0px`.
+- [ ] At 1440×900 the three hero rows are offset to the right by `0.4em`, `1.3em` and `0` with `._next` offset `1.3em`, and the vertical distance between row baselines is `0.6em` (±0.02em).
+- [ ] The `.ui-budge` ring is dashed `#DC5648` and the disc is `#1C1D1D`; the ring's computed `animation-name` is `rotate`.
+- [ ] `#intro` and `#cases` backgrounds are `#DBD6D0` with `#1E1F1F` text; `#about` and the footer are `#1E1F1F`.
+- [ ] Each `.thumb` is a circle of `0.53em` (≈ 114px at 1440) inside the marquee line and shows a gradient; `.l` titles are Playfair Display 600 at the same size as the hero.
+- [ ] The wordmark reads "Garden EIGHT" in Inter 400 at `15px` (±0.5px) at 1440 wide.
+- [ ] `.description` is Inter 200 at `15px`, line-height `24px`, at 1440 wide, top-left under the wordmark.
+- [ ] Only Inter and Playfair Display are requested from Google Fonts.
+- [ ] No text anywhere computes to `#DC5648`.
+
+### Structure
+
+- [ ] DOM order inside `main`: `#hero`, `#intro`, `#cases`, `#about`; then `footer#contact`; no other sections.
+- [ ] Exactly one `h1` with `aria-label="What can we make next"` and five `.t` words with `data-d` 0–4.
+- [ ] Three `.pickup-li` links, each with a `.mq` containing exactly two `.mq-t` copies.
+- [ ] The menu has six links in the order Home, Cases, About, Archives, Contact, AI, plus EN and JA pills.
+- [ ] No `<script src>` points outside `../../js/garden-eight/`; no `<video>`, `<audio>` or `<img>` elements exist.
+- [ ] `hello@studio.example` is the only email address in the three build files, and none of the strings `garden-eight.com`, `cloudfront`, `jsdelivr` appear.
+- [ ] CSS and JS paths are `../../css/garden-eight/style.css` and `../../js/garden-eight/script.js`.
+
+### Behavior
+
+- [ ] On load, hero words rise from below their masks one after another (≈ 50ms apart) and finish within 2.2s; the scroll disk slides in from the right.
+- [ ] `html` loses `is-loading-a` and gains `is-loaded` within 3000ms even if fonts never load.
+- [ ] Scrolling `#intro` into view reveals its three lines with a 50ms stagger; `.hr` grows left to right over ~1.2s.
+- [ ] When the top of `#intro` passes under the header, the wordmark and menu label turn `#1E1F1F` within 100ms; they turn back to `#DBD6D0` over `#about`.
+- [ ] Hovering a case row (fine pointer) pauses its marquee, sets its `.l` to opacity 1 and the other rows to 0.5, and grows the cursor bubble to full size.
+- [ ] Clicking the menu toggle drops the overlay (`translateY(-101%)` → `0` over 450ms), swaps the label to CLOSE, moves focus to Home; Escape closes it and returns focus.
+- [ ] Clicking the email button writes `hello@studio.example` to the clipboard (or opens a mailto link if the API is missing), shows "Copied" for 2s and announces it in `#mail-status`.
+- [ ] The scroll disk's ring fills with scroll progress; with the footer in view its arrow points up and a click scrolls to the top.
+- [ ] Clicking a placeholder link (`href="#"`) leaves the URL unchanged and plays the 400ms lift-out.
+- [ ] No console errors when Google Fonts is blocked or `canvas.getContext('2d')` returns `null`.
+
+### Responsive
+
+- [ ] At 320×640 `document.documentElement.scrollWidth` is `320` with the menu closed and open.
+- [ ] At 375×812 the hero is `58.125px` (15.5vw), the description spans the width under the header, and the badge is 64px at the bottom right of the hero.
+- [ ] At 375×812 the footer is a 2×2 grid and the custom cursor is not displayed.
+- [ ] At 768×1024 the about text columns are stacked.
+- [ ] At 1440×900 the header is 90px tall (6.25vw); at 1200×800 and at 375×812 it is 60px.
+
+### Accessibility
+
+- [ ] The first Tab shows the skip link; Enter moves focus into `main`.
+- [ ] Every interactive element shows a visible outline on `:focus-visible`.
+- [ ] With `prefers-reduced-motion: reduce`, all content is visible immediately, marquees are static with a `3.125vw` indent, the badge does not rotate and the canvas does not animate.
+- [ ] Every text pair listed in the Accessibility table as text computes to at least 4.5:1.
+- [ ] Marquees, canvas, cursor, badge and vignette are `aria-hidden="true"`; each case link has an `aria-label` with its fictional name.
 
 ---
 
 ## Sources
 
-Every URL the dump and this specification were built from:
-
-- `https://garden-eight.com/` — homepage (entry-point HTML,
-  cached at `tools/tmp/garden-eight/html/asset_43__fcf6d0b3`)
-- `https://garden-eight.com/_app/85c6b91.js` — Nuxt 2.4.0 + Vue
-  2.4.0 + CoreJS polyfill bundle
-- `https://garden-eight.com/_app/a2881b3.js` — main app + GSAP
-  3.12.1 + @nuxtjs/i18n 1.4.1 + ScrollTrigger + NoSsr component
-- `https://garden-eight.com/_app/ef88170.js` — WebGL bundle
-  (THREE r133 + glslify + GLTFLoader + custom shaders)
-- `https://garden-eight.com/_app/a036b2b.js` — runtime bootstrap
-- `https://garden-eight.com/_app/8c3651d.js`,
-  `https://garden-eight.com/_app/8929ffd.js` — footer SFCs
-- `https://garden-eight.com/_app/static/1779191522/state.js` —
-  initial `window.__NUXT__` state (includes `state.projects`,
-  `state.time.tokyo`, `state.time.copen`)
-- `https://garden-eight.com/_app/static/1779191522/payload.js` —
-  Nuxt asyncData payload
-- `https://garden-eight.com/_app/static/1779191522/manifest.js` —
-  route manifest
-- `https://garden-eight.com/assets/fonts/lausanne/TWKLausanne-200.woff2`
-- `https://garden-eight.com/assets/fonts/lausanne/TWKLausanne-300.woff2`
-- `https://garden-eight.com/assets/fonts/lausanne/TWKLausanne-400.woff2`
-- `https://garden-eight.com/assets/fonts/gunsan.woff2`
-- `https://garden-eight.com/assets/models/blender/fox/e/fox.gltf`
-- `https://garden-eight.com/assets/models/blender/lizard/d/lizard.gltf`
-- `https://garden-eight.com/assets/icon/favicon.svg`
-- `https://garden-eight.com/assets/icon/icon-192x192.png`
-- `https://garden-eight.com/assets/manifest.json`
-- `https://garden-eight.com/_api/chatApi/json/setting.json` —
-  Notion API, last edited 2024-09-24
-- `https://garden-eight.com/_api/chatApi/json/faq.json` — Notion
-  FAQ DB (12 entries, bilingual)
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/ogp.png`
-  — OGP / Twitter card
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@1x.jpg`
-  — about footer poster
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@1x.mp4`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@2x.mp4`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/img/any/any_homeFooterGroup@mb.mp4`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/photoyoshi/thumb.mp4`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/photoyoshi/thumb@poster.jpg.webp`
-  (also served from `gdn8.s3.ap-northeast-1.amazonaws.com`)
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/phil-studio/thumb@1x.jpg`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/phil-studio/thumb@2x.jpg`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/anai-wood/thumb@1x.jpg`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/cases/anai-wood/thumb@2x.jpg`
-- `https://d1oo4riy5et4sg.cloudfront.net/v3-1/assets/ai/icon/hachi-icon1.jpg.webp`
-- `https://garden-eight.com/404.html` — error route (also
-  cached at `tools/tmp/garden-eight/html/404__f91fe188.html`)
-
-External (third-party):
-- `https://cdn.jsdelivr.net` — preconnect target (no actual
-  loads in the dump; likely a fallback for Vue/three if needed)
-- `https://gdn8.s3.ap-northeast-1.amazonaws.com` — S3 origin for
-  large asset poster images
+- https://garden-eight.com/ (homepage HTML and Playwright DOM in the v1 dump; not re-opened for v2 — network blocked)
+- Dump files cited by v1: `tools/tmp/garden-eight/playwright/homepage.html` (inline CSS with the `:root` tokens and keyframes), `html/asset_43__fcf6d0b3`, `html/404__f91fe188.html`, `js/85c6b91__55ce1346.js`, `js/a2881b3__2b366779.js`, `js/ef88170__9076b12e.js`, `js/manifest__0e32888e.js`, `fonts/*.woff2`, `models/fox__54b3ed26.gltf`, `models/lizard__86cdd8e6.gltf`, `playwright/images/*.webp`
+- Original asset hosts referenced by v1 (not used by the build): the site's `/_app/`, `/assets/` and `/_api/chatApi/json/` paths, a CloudFront CDN and an S3 bucket for media
+- Repository files used for v2: `websites/garden-eight/design.md` (v1), `template/design.md`, `tests/run-tests.js`, `showcase/html/garden-eight/index.html`, `showcase/css/garden-eight/style.css`, `showcase/js/garden-eight/script.js` (earlier sample build, read only to find drift)
+- `ge-hero.png` (repo root, 1440×1000). Its description text matches the earlier sample build's `index.html` word for word, so it is a screenshot of that build, not of the original. Values "observed in ge-hero.png" are used only where they agree with the dump-derived values (staircase offsets and pitch, wordmark position, badge and scroll-disk placement, vignette); its "CLOSE" label at rest and the flat-cut glyph bottoms are treated as sample-build defects.
 
 ---
 
 ## Changelog
 
+- 2026-12-18 — v2 rewrite by design.md-gen v2: template v2 structure; Google Fonts substitutes (Inter, Playfair Display); paste-ready tokens; page blueprint, DOM skeleton, component state tables, behaviors and copy deck; corrected bone-on-charcoal contrast to 11.44:1; wordmark recorded as "Garden EIGHT" (v1 wrote "Garden / One"); acceptance checks added.
 - 2026-06-20 — Initial draft by opencode lead.

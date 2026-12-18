@@ -2,18 +2,59 @@
 
 > A structured design specification of **https://k72.ca**, written so a
 > human or agent can reconstruct its look-and-feel without seeing the
-> original site.
+> original site, and so a small coding model can build a faithful
+> sample page from this file alone.
 >
-> **Status:** Draft · **Last updated:** 2026-06-20 · **Author:** design.md_gen agent
+> **Status:** Draft · **Spec version:** v2 · **Last updated:** 2026-12-18 · **Author:** design.md-gen v2
 > **Source dump:** `tools/tmp/k72/` (gitignored)
+> **Build target:** `showcase/html/k72/index.html`, `showcase/css/k72/style.css`, `showcase/js/k72/script.js`
+
+<!--
+HOW TO READ THIS FILE (v2 conventions)
+
+- Every value is either OBSERVED (taken from the dump or a screenshot of
+  the original) or SPECIFIED (a decision this spec makes so the build is
+  unambiguous). Mark SPECIFIED values with "(spec)" where the reader
+  could mistake them for an observation. Unmarked values are observed.
+- MUST, MUST NOT and SHOULD carry their RFC 2119 meaning in the Build
+  Specification and Acceptance Criteria sections.
+- A builder reads this file top to bottom once, then builds in the order
+  given in "Build Specification → Build order".
+-->
 
 ---
 
 ## Overview
 
-K72 is a French-Canadian creative agency based in Montréal. The homepage is a single full-bleed cinematic splash: a looping autoplaying background video, an oversized centred French punchline ("L'étincelle qui génère la créativité" — *the spark that generates creativity*) with a yellow-green hand-drawn ellipse drawn around the word "créativité", a small body paragraph, and two giant pill-shaped CTAs. A fixed black header sits on top with a tiny custom "K72" logotype (top-left) and a "Menu" button (top-right). The whole first paint is dark (`#000000` base, white type) with a single signature accent — a fluorescent yellow-green `#D3FD50`. Copy is exclusively in French; the agency treats the site itself as a portfolio piece, with a custom-built loader, smooth scroll, a marquee banner, and a full-screen video modal. The visual register is confident, editorial, animation-heavy, and unmistakably French-Québécois in voice.
+K72 is a French-language creative agency in Montréal whose homepage is a single cinematic title card. A looping film fills the viewport behind a giant, centred, uppercase three-line punchline set in a light neo-grotesque; a live, stadium-shaped thumbnail of that same film sits inline between two words of the headline, and a fluorescent lime ellipse draws itself around the last word. Below it a short paragraph, two huge outlined pill buttons and a ticking Montréal clock complete the first screen; a black fixed header carries a small wordmark and a Menu button that opens a full-screen, column-wiping mega-menu with 3D-flipping links. The palette is black, white and one electric lime `#D3FD50`; every glyph is one typeface family; motion is class-driven (`is-loading → is-loaded → is-ready`) with lines dropping in through clipping masks on strong ease-out curves. The design aims to feel like an agency showreel: bold, editorial, confident, with technical flourishes (canvas compositing, path drawing) used sparingly.
 
-**Category:** Marketing (creative agency) · **Primary surface observed:** Homepage (`/`) · **Tone:** Confident, editorial, French-language, restrained palette with one bright accent · **Framework detected:** None — a hand-rolled ES module bundle that imports Locomotive Scroll, GSAP 3.12.7, Swiper 11.2.8, a `modujs` micro-framework, and a custom `modularLoad` SPA-style router, served as a single `app.js` file.
+**Category:** Marketing (creative agency portfolio)
+**Primary surface observed:** Homepage (`/`) only; inner routes were blocked by a bot challenge and are inferred from CSS classes and JS modules
+**Tone:** confident, editorial, French-Québécois, restrained palette with one bright accent
+**Framework detected (if any):** none — hand-rolled ES-module bundle (`app.js`) with `modujs`, a custom SPA loader (`modularLoad`), Locomotive Scroll 4, GSAP 3.12.7 (CSSPlugin, DrawSVGPlugin, SplitText) and Swiper 11.2.8
+
+### Signature traits (must survive any rebuild)
+
+1. **Black, white, one lime:** `#000000` page, `#FFFFFF` type, `#D3FD50` used for hover fills, `::selection`, the drawn ellipse and the banner; nothing else is saturated.
+2. **Giant uppercase light punchline:** H1 at `9.5vw` (136.8px at 1440) weight 300, line-height `0.8666`, centred, three explicit lines that drop in from `translateY(-120%)` through `overflow: hidden` masks, 900ms `cubic-bezier(0.23, 1, 0.32, 1)`, 135ms stagger.
+3. **The inline monitor:** a `<canvas>` (`1.66em × 0.73em`) inside line 2 of the H1 that redraws the background film every frame, clipped to a stadium (`roundRect`, radius = height/2).
+4. **The lime ellipse:** a 2px `#D3FD50` SVG ellipse that draws itself around the last word over 2s, holds, erases mirrored, redraws — forever.
+5. **Outlined pill CTAs:** uppercase labels at `6.5vw` (93.6px at 1440), `3px solid currentColor` border, `border-radius: 999em`, `line-height: 0.7`; hover turns text and border lime in 150ms.
+6. **Column wipes:** the loader and the menu are built from 5 vertical black columns that scale/drop with a right-to-left 75–255ms stagger.
+7. **3D menu flip:** mega-menu links (`7.2rem`) flip in from `perspective(80vw) rotateX(90deg)`, and on hover a lime overlay with a looping marquee slides in from the side the pointer entered.
+8. **Live Montréal clock:** `MONTRÉAL_HH:MM:SS` in uppercase, updated every 250ms in the `America/Toronto` time zone.
+
+### What the sample build is (and is not)
+
+- **Is:** a single static page (`index.html` + one CSS + one JS file)
+  that reproduces the layout, type, color, spacing, components and
+  motion described here, with original placeholder copy and generated
+  imagery.
+- **Is not:** a copy of the original's text, logo artwork, photos,
+  videos, 3D models or code. Those are replaced as described in
+  "Assets → Substitution plan for the build".
+
+The sample is the homepage first screen exactly as observed, followed by three short sections composed from components the original CSS defines for inner pages (a project list using the team-row wipe, the rotated lime banner, the black footer). Those three are marked (spec) in Page Blueprint.
 
 ---
 
@@ -21,510 +62,991 @@ K72 is a French-Canadian creative agency based in Montréal. The homepage is a s
 
 ### Color
 
-The site is essentially two-tone. Black, white, and a single electric lime. The lime is used for selection, hover, focus, the hand-drawn underline ellipse around "créativité", the marquee banner, the case-study list scrollbar, the scrollbar track accent, and a banner CTA. Everything else is monochrome on the theme.
-
 | Role | Token | Value | Notes |
 | --- | --- | --- | --- |
-| Background (base, dark theme) | `html[data-theme=dark]` | `#000000` (black) | Forced by `data-theme="dark"` on `<html>` |
-| Background (light theme fallback) | `html` | `#FFFFFF` (white) | Default; site always loads in dark |
-| Background (loader veil) | `.c-loader:before` | `#1D1D1D` (very-dark-grey) | `opacity: 0.8` over page during load |
-| Background (video modal) | `.c-video-modal_bg` | `#1D1D1D` (very-dark-grey) | `opacity: 0.95` when active |
-| Background (menu panels) | `.c-menu_bg_col` | `#000000` (black) | Five vertical columns |
-| Background (team row hover) | `.c-team_row:before` | `#D3FD50` (lime) | Wipe-up on hover |
-| Background (banner CTA) | `.c-banner` | `#D3FD50` (lime) | `color: #000000` on the text |
-| Background (blog filter active) | `.c-blog-list_filters_el.-active` | `#000000` (black) | Inverts against grey default |
-| Text (primary) | `body, html[data-theme=dark]` | `#FFFFFF` (white) | |
-| Text (secondary / muted) | `.c-menu_langswitcher` | `rgba(255, 255, 255, 0.3)` (30% white) | |
-| Text (tertiary / dim) | `.c-team_title` | `rgba(0, 0, 0, 0.5)` (50% black, light theme) | |
-| Text (decorative) | `.c-team_featured_member_name` | `#D3FD50` (lime) | Big marquee names, light theme |
-| Accent (selection) | `::selection` | `#D3FD50` bg, `#000000` text | Same as primary accent |
-| Accent (hover/focus) | `.c-button:hover`, `.c-header_link:hover:after` | `#D3FD50` (lime) | Wipes up to fill the pill |
-| Accent (decorative circle) | `.c-circle svg` | `stroke: #D3FD50` (lime) | `stroke-width: 2px`, `fill: transparent` |
-| Border (menu item) | `.c-menu_main-nav_item` | `1px solid rgba(255, 255, 255, 0.5)` (50% white) | |
-| Border (filter pill) | `.c-blog-list_filters_container` | `gap: 1px` (visual seam) | |
-| Form input border | `.c-form_input` | `1px solid lightgray` | Light-theme forms only |
+| Background (base) | `--bg-base` | `#000000` | `html[data-theme=dark]`; the homepage always loads dark |
+| Background (elevated) | `--bg-elevated` | `#1D1D1D` | loader veil (`opacity 0.8`), menu veil (`0.7`), video-modal backdrop (`0.95`) |
+| Background (subtle) | `--bg-subtle` | `#0D0D0D` | (spec) base colour of the generated hero film |
+| Background (light theme) | `--bg-light` | `#FFFFFF` | `html` default (light) theme, used by the `#projets` section in the build |
+| Text (primary) | `--text-primary` | `#FFFFFF` | all type on dark |
+| Text (secondary) | `--text-secondary` | `rgba(255, 255, 255, 0.6)` | (spec) replaces the observed 30 % white for readable secondary text |
+| Text (muted) | `--text-muted` | `rgba(255, 255, 255, 0.3)` | observed `.c-menu_langswitcher`; decorative only (fails contrast) |
+| Text (on light) | `--text-on-light` | `#000000` | light theme primary |
+| Text (on light, dim) | `--text-on-light-dim` | `#666666` | (spec) replaces observed `rgba(0, 0, 0, 0.5)` on `.c-team_title` |
+| Accent | `--accent` | `#D3FD50` | "lime"; hover fills, selection, ellipse, banner, scrollbar thumb |
+| Accent (hover) | `--accent-hover` | `#D3FD50` | same value; the hover is a colour/fill change *to* lime, not a darker lime |
+| Text on accent | `--on-accent` | `#000000` | every label sitting on lime |
+| Border | `--border` | `rgba(255, 255, 255, 0.5)` | `.c-menu_main-nav_item` top/bottom hairline |
+| Border (light) | `--border-light` | `rgba(0, 0, 0, 0.2)` | `.c-team_featured` bottom hairline; project rows in the build |
+| Border (strong light) | `--border-strong-light` | `#000000` | blog list / details top rules (`1px solid #000000`) |
 
-Dark-mode is the default and only observed theme on the homepage. No automatic theme switch, no light/dark toggle in the header. Selection always uses `#D3FD50` against `#000000` regardless of theme.
+Contradictions resolved:
+
+- v1 states lime on black is 15.4:1 and 30 % white on black ~5.5:1. Recomputed: `#D3FD50` on `#000000` is **17.94:1**; `rgba(255,255,255,0.3)` on black (= `#4D4D4D`) is **2.48:1**. The build therefore uses 30 % white only for decoration and `rgba(255,255,255,0.6)` (= `#999999`, 7.37:1) for readable secondary text.
+- v1 lists form borders as named `lightgray`; forms are not on the homepage and are not built.
+
+- **Usage ratios** (first screen, 1440×900): film (dark, generated) ≈ 70 %, black chrome ≈ 15 %, white type ≈ 13 %, lime ≈ 1–2 % (ellipse stroke; rises to 100 % of a row or the banner on hover).
+- **Pairings** (WCAG contrast, computed):
+
+| Text | Background | Ratio | Use |
+| --- | --- | --- | --- |
+| `#FFFFFF` | `#000000` | 21.00 | all dark-theme text |
+| `#FFFFFF` | `#1D1D1D` | 16.86 | modal close, menu over veil |
+| `#FFFFFF` | `#0D0D0D` (film base) | 19.44 | H1 over the film (film is kept ≤ 30 % luminance, see Substitution plan) |
+| `#D3FD50` | `#000000` | 17.94 | lime hover text/borders on black |
+| `#000000` | `#D3FD50` | 17.94 | labels on lime fills |
+| `rgba(255,255,255,0.6)` = `#999999` | `#000000` | 7.37 | (spec) secondary text |
+| `rgba(255,255,255,0.3)` = `#4D4D4D` | `#000000` | 2.48 | decorative only (separator, inactive lang when not focusable text) |
+| `#000000` | `#FFFFFF` | 21.00 | light-theme text |
+| `#666666` | `#FFFFFF` | 5.74 | (spec) light-theme secondary |
+| `#D3FD50` | `#FFFFFF` | 1.17 | FORBIDDEN — never lime text on white |
+
+- **Theme switching:** `<html data-theme="dark">` is the observed initial state. Locomotive's `data-scroll-call="themeUpdate"` switches the theme per section, and `html` carries `transition: color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), background-color 0.6s cubic-bezier(0.215, 0.61, 0.355, 1)`. Build: an IntersectionObserver sets `data-theme="light"` while `#projets` covers the viewport's middle line, and `dark` otherwise (Behavior → Theme switch).
+- **Selection:** `::selection { background: #D3FD50; color: #000000; }` in both themes.
 
 ### Typography
 
-K72 ships exactly one typeface, **Lausanne**, in two weights (300 light, 500 medium), self-hosted as `.woff2`/`.woff`. Every visible glyph on the homepage uses it. The site has no serif, no monospace, no display face. Lausanne is a contemporary neo-grotesque in the same lineage as Neue Haas Grotesk; the agency uses it for everything from a 136.8 px uppercase hero line down to 11 px legal microcopy. The stack is paired with a 9-step native system stack as fallback.
+One family only (observed: Lausanne 300 + 500, self-hosted). The build substitutes Inter Tight (see Font sourcing).
+
+Weight note (inferred from CSS font matching, not directly observed): the original loads only the 300 and 500 files, while most rules ask for weight 400. Browsers resolve a 400 request to the 500 file when 300 and 500 are the only faces, so every "400" role actually renders in the medium cut. The build loads 300 and 500 and uses **500 wherever the original CSS says 400**.
+
+Root font size is fluid by breakpoint (observed): `14px` up to 999px, `15px` 1000–1199px, `16px` 1200–1599px, `17px` 1600–1999px, `18px` 2000–2399px, `20px` from 2400px.
 
 | Role | Family | Weight | Size | Line-height | Tracking |
 | --- | --- | --- | --- | --- | --- |
-| Display (H1 hero) | `Lausanne` | 300 | `9.5vw` (≈ `136.8px` at 1440px viewport) | `0.8666` (`118.56px`) | normal, `text-transform: uppercase` |
-| Display (secondary hero) | `Lausanne` | 300 | `12vw` on `max-width: 999px` | `0.8666` | uppercase |
-| H1 (project summary) | `Lausanne` | 700 (default `.c-heading.-h1`) | `8.75rem` → `4.5rem @ ≤699px` | `0.886` | uppercase |
-| H1-big | `Lausanne` | 700 | `12.5rem` → `5.625rem @ ≤699px` | `0.885` | uppercase |
-| H2 | `Lausanne` | 600 | `1.75rem` | inherited | normal |
-| H3 | `Lausanne` | 600 | `1.5rem` | inherited | normal |
-| H4 | `Lausanne` | 600 | `1.25rem` | inherited | normal |
-| H5 | `Lausanne` | 500 | `1.125rem` | inherited | normal |
-| H6 | `Lausanne` | 500 | `1rem` | inherited | normal |
-| Menu link (mega-nav) | `Lausanne` | 400 | `7.2rem` (≈ `115.2px` at 1440px) | `0.75` (`86.4px`) | normal |
-| Button / Pill (CTA) | `Lausanne` | 400 | `6.5vw` FR, `7vw` EN, `10.5vw @ ≤999px` | `0.7` | normal, uppercase |
-| Body L (large copy) | `Lausanne` | 400 | `3.5rem` → `1.5rem @ ≤699px` | `1.0` | normal |
-| Body (default) | `Lausanne` | 400 | `1rem` | `1.5` | normal |
-| Body S / small | `Lausanne` | 400 | `0.875rem` | inherited | normal |
-| Caption / micro | `Lausanne` | 400 | `0.6875rem` | inherited | normal |
-| Time / location (clock) | `Lausanne` | 400 | `1.25rem @ ≥1400px` | inherited | normal |
-| Hero subline | `Lausanne` | 400 | `14px` (computed) | `21px` | normal |
-| Label (form) | `Lausanne` | 400 | `1rem` | inherited | normal |
-| Social pill (`FB / IG / IN / BE`) | `Lausanne` | 400 | `2.1875rem` (`35px`) | `0.7` | normal |
+| Display (H1 punchline) | `var(--font-sans)` | 300 | `var(--fs-punchline)` = `9.5vw` (≥1000), `12vw` (700–999), `11vw` (≤699, spec) | 0.8666 | `0` (normal) |
+| CTA pill | `var(--font-sans)` | 500 | `var(--fs-cta)` = `6.5vw` (≥1000), `10.5vw` (≤999) | 0.7 | `0` |
+| Menu link | `var(--font-sans)` | 500 | `var(--fs-menu)` = `7.2rem` (≥1000), `14vw` (≤999, spec) | 0.75 | `0` |
+| Banner | `var(--font-sans)` | 500 | `var(--fs-banner)` = `11vw` | 0.75 | `0` |
+| Footer head | `var(--font-sans)` | 500 | `var(--fs-footer-head)` = `5vw` (landscape), `10vw` (portrait, spec) | 0.86 | `0` |
+| Row name (H3) | `var(--font-sans)` | 500 | `var(--fs-row)` = `2.5rem` (≥700), `1.25rem` (≤699, spec; observed 16px) | 1 | `0` |
+| Social pill | `var(--font-sans)` | 500 | `var(--fs-social)` = `2.1875rem` | 0.7 | `0` |
+| Quicknav label | `var(--font-sans)` | 500 | `var(--fs-quicknav)` = `1.25rem` | 0.9 | `0` |
+| Section label | `var(--font-sans)` | 500 | `var(--fs-label)` = `1.25rem` | 1 | `0` |
+| Body | `var(--font-sans)` | 500 | `var(--fs-body)` = `1rem` | 1.5 | `0` |
+| Body S (hero paragraph) | `var(--font-sans)` | 500 | `var(--fs-body-s)` = `0.875rem` (≥1000), `1rem` (≤999, spec) | 1.5 | `0` |
+| Clock | `var(--font-sans)` | 500 | `var(--fs-clock)` = `1rem`, `1.25rem` (≥1400) | 1 | `0` |
+| Micro (legal) | `var(--font-sans)` | 500 | `var(--fs-micro)` = `0.6875rem` | 1.3 | `0` |
 
-Font stack, from the inline critical CSS: `Lausanne, -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif`. Two `@font-face` declarations preload 300 + 500 in `woff2` first, `woff` fallback. `font-display: swap` everywhere. No variable font; weights are bundled separately.
+Resolved px (root 14 at 375 and 768; 16 at 1440):
 
-`text-transform: uppercase` is used aggressively: hero, h1, h1-big, menu links, CTAs, socials, time labels, marquee names, footer legals. Lowercase appears only in body paragraphs and the time digits.
+| Token | 375px | 768px | 1440px |
+| --- | --- | --- | --- |
+| `--fs-punchline` | 41.25px (11vw) | 92.16px (12vw) | 136.8px (observed computed) |
+| `--fs-cta` | 39.38px | 80.64px | 93.6px (observed computed) |
+| `--fs-menu` | 52.5px (14vw) | 107.52px (14vw) | 115.2px (observed computed) |
+| `--fs-banner` | 41.25px | 84.48px | 158.4px |
+| `--fs-footer-head` | 37.5px (10vw) | 76.8px (10vw) | 72px (5vw) |
+| `--fs-row` | 17.5px | 35px | 40px |
+| `--fs-social` | 30.63px | 30.63px | 35px (observed computed) |
+| `--fs-quicknav` | 17.5px | 17.5px | 20px (observed computed) |
+| `--fs-body` | 14px | 14px | 16px |
+| `--fs-body-s` | 14px (spec) | 14px (spec) | 14px (observed computed) |
+| `--fs-micro` | 9.63px | 9.63px | 11px (observed computed) |
+
+Notes:
+
+- **text-transform:** `uppercase` on H1, CTAs, menu links, banner, footer head, row names, quicknav, menu button, socials, clock, legal links, section labels. Lowercase/sentence case only in the hero paragraph and row descriptions.
+- **Optical baseline:** uppercase blocks carry `padding-top: 0.2em; margin-top: -0.2em` (text-lines items) or `::before { content: ""; display: block; height: 0; margin-top: 0.023em; }` (rows). The build uses the first on `.tl-item` / `.tl-inner` and the second on `.c-row_name`.
+- **Font features:** none observed. Clock digits use `font-variant-numeric: tabular-nums` (spec) so the seconds do not jitter.
+- **text-wrap:** none on display lines (lines are authored explicitly; MUST NOT wrap). `white-space: nowrap` on each `.tl-inner`.
+- **Hyphenation:** none.
+- **Split markup:** the original uses GSAP SplitText (`type: "lines"`, `linesClass: "c-text-lines_item"`) and wraps each line in `.c-text-lines_item > .c-text-lines_item_outer > .c-text-lines_item_inner`. The build authors the three lines by hand with the same three-level structure (class names shortened to `.tl-item > .tl-outer > .tl-inner`).
+
+#### Font sourcing for the build
+
+| Original family | Build family (Google Fonts) | Weights to load | Fallback stack | Why this substitute |
+| --- | --- | --- | --- | --- |
+| Lausanne 300 / 500 (self-hosted, licensed) | Inter Tight | 300, 500 | `"Inter Tight", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Helvetica, Cantarell, Ubuntu, Roboto, Noto, Arial, sans-serif` | neo-grotesque with tight default spacing for display sizes, a true light 300, flat terminals and a large x-height close to Lausanne; its narrow uppercase keeps the 9.5vw lines inside the viewport |
+
+The fallback stack after the first family is the original's own system stack (observed). The build MUST use exactly:
+
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&display=swap" rel="stylesheet">
+```
+
+The build MUST NOT reference "Lausanne" or "Archivo" anywhere.
 
 ### Spacing & radius
 
-- **Base unit:** 10 px (the container gutter is `0.625rem` = 10 px, repeated everywhere: `0.625rem` ↔ 10 px, `1.25rem` ↔ 20 px, `2.5rem` ↔ 40 px, `5rem` ↔ 80 px, `7.5rem` ↔ 120 px, `10rem` ↔ 160 px, `12.5rem` ↔ 200 px, `15rem` ↔ 240 px).
-- **Scale:** 10, 20, 30, 40, 50, 60, 80, 100, 120, 160, 200, 240 px.
-- **Radii:** `0` (most blocks); `1.25rem` (20 px, team/case-study media); `1.875rem` (30 px, image gallery, mobile case visual); `2.5rem` (40 px, video-thumb, slider on hover); `3.5rem` (56 px, large image blocks, fancy gallery); `50px` (blog card image, hard-coded not rem); `999em` (CTAs, socials, loader spinner — full pill).
-- **Shadows:** None observed. Elevation is done with scale transforms and overlay wipes, not box-shadow.
-- **Negative margin trick:** the text-lines pattern relies on `padding-top: 0.2em, margin-top: -0.2em` (and the same on the inner span) to keep the line-height consistent while still allowing `overflow: hidden` on the outer to clip the slide-in.
-- **Optical baseline:** many text blocks include a `::before` `content: ""; display: block; height: 0; margin-top: 0.023em;` to push the text up by 0.023 em — this is K72's standard optical-baseline correction.
+- **Base unit:** `0.625rem` (10px at the 16px root, 8.75px at 14px).
+- **Scale** (observed multiples of 10px):
 
-### Shadow tokens
+| Token | Value | px @16 root | Typical use |
+| --- | --- | --- | --- |
+| `--space-1` | `0.625rem` | 10 | container gutter, CTA side margin |
+| `--space-2` | `1.25rem` | 20 | row padding, label gaps |
+| `--space-3` | `1.875rem` | 30 | footer gaps |
+| `--space-4` | `2.5rem` | 40 | CTA top margin, text offset distance |
+| `--space-5` | `3.125rem` | 50 | header height |
+| `--space-8` | `5rem` | 80 | section margin (mobile) |
+| `--space-12` | `7.5rem` | 120 | hero top padding (spec) |
+| `--space-16` | `10rem` | 160 | section padding (desktop, spec) |
+| `--space-24` | `15rem` | 240 | section margin (desktop, observed) |
 
-- No `box-shadow` is set anywhere in the stylesheet. Depth is faked with:
-  - Scale transforms (1.05× on hover).
-  - A black `::after` overlay wipe on work-thumbs.
-  - `mix-blend-mode: difference` (e.g. on the project-summary visual, the image gallery cursor, the about-hero position label).
-  - Lime background fills on hover (`.c-team_row`, `.c-header_link`, `.c-button`).
+- **Grid math (observed):** a fixed rail `--rail: 13.125rem` (210px @16) is reserved for fixed UI; everything else is measured in twentieths of `(100vw - var(--rail))`: `--col: calc((100vw - var(--rail)) / 20)`. A width of "n columns" is written `calc(var(--col) * n + k)` where `k` adds the gutters (v1 examples: hero paragraph `3/20 + 1.25rem`, block text `16/20 + 9.375rem`, text indent `5/20 + 3.125rem`).
+- **Section padding:** dark sections `padding: var(--space-16) var(--space-1)` (spec); first screen see Page Blueprint.
+- **Radii:**
 
-### Border tokens
+| Token | Value | Use |
+| --- | --- | --- |
+| `--radius-0` | `0` | almost every block |
+| `--radius-sm` | `1.25rem` | team/portrait media |
+| `--radius-md` | `1.875rem` | mobile case visuals |
+| `--radius-lg` | `2.5rem` | video thumb, elastic list hover |
+| `--radius-xl` | `3.5rem` | large image blocks |
+| `--radius-pill` | `999em` | CTAs, socials, quicknav-less pills, spinner, pill images, monitor (via canvas clip) |
 
-- Single-pixel white at 50% opacity: `.c-menu_main-nav_item` (`border-top: 1px solid rgba(255, 255, 255, 0.5)` and the same for `:last-child` `border-bottom`).
-- Single-pixel solid black on light-theme elements (`.c-blog-details_excerpt`, `.c-blog-list_container`, `.c-blog-details_related`, `.c-blog-details_author_footer` all use `border-top: 1px solid #000000`).
-- Single-pixel solid black at 20% on `.c-team_featured` (`border-bottom: 1px solid rgba(0, 0, 0, 0.2)`).
-- No dotted or dashed borders observed. No multi-color borders.
+- **Shadows:** none anywhere (observed). Depth comes from scale, overlay wipes and `mix-blend-mode: difference`. The build MUST NOT use `box-shadow` except as a focus ring fallback (it does not; focus uses `outline`).
+- **Borders / hairlines:** `1px solid var(--border)` on menu items (top on each, bottom on the last); `2px solid currentColor` on `.c-button`; `3px` on `.c-button.-thicker`; `1px solid var(--border-light)` between light-theme rows (spec, from `.c-team_featured`).
+- **Z-index layers (observed values):**
+
+| Token | Value | Layer |
+| --- | --- | --- |
+| `--z-film` | `10` | fixed hero figure |
+| `--z-content` | `20` | hero content and later sections |
+| `--z-menu` | `800` | full-screen menu |
+| `--z-loader` | `850` | loader |
+| `--z-header` | `900` | fixed header |
+| `--z-modal` | `1000` | video modal |
+| `--z-skip` | `1100` | (spec) skip link |
 
 ### Iconography
 
-- **Style:** Custom hand-drawn, single-stroke line icons. All stroke-based (`stroke="currentColor"` or `stroke="#FFFFFF"`), stroke width `2` or `3`, `stroke-linecap="square"`, no fills. One filled icon (`globe`) for the clock; everything else is linework.
-- **Library:** Custom **SVG sprite** at `/assets/images/sprite.svg` (9 symbols): `arrow`, `big-arrow`, `burger`, `close`, `globe`, `happy`, `heart`, `logo`, `quote`, `quote-fr`. Referenced via `<use xlink:href="assets/images/sprite.svg#burger">` etc.
-- **Default sizes:** Burger `63×10` (CSS sized to `3.8125rem × 0.5rem`), close `139×139` (CSS `8.125rem × 8.125rem`), globe `24×24` (CSS `1.5em × 1.5em`), heart `70×83` (CSS `1em × 0.714em`), logo `103×44` (CSS `7.3125rem × 3.125rem`).
-- **Special icons:** The K72 monogram in the corner of the header is the same `logo` path rendered inline (not via `<use>`); the `#heart` icon is used inside the menu-link overlay to mean "love" and `#globe` accompanies the Montréal time.
+- **Style:** custom single-stroke line icons, `stroke="currentColor"`, stroke width 2–3, `stroke-linecap="square"`, no fills (except globe and heart, which are filled).
+- **Library:** custom SVG sprite (`/assets/images/sprite.svg`, 10 symbols: `arrow`, `big-arrow`, `burger`, `close`, `globe`, `happy`, `heart`, `logo`, `quote`, `quote-fr`), used via `<use xlink:href>`.
+- **Sizes:** burger `3.8125rem × 0.5rem` (viewBox 63×10); close `8.125rem` square (viewBox 139×139); globe `1.5em` (viewBox 24×24); heart `1em × 0.714em` (viewBox 70×83).
+- **Inventory for the build** (all inline SVG, simple geometry, written for the build):
+
+| Icon | viewBox | Markup | CSS |
+| --- | --- | --- | --- |
+| Burger | `0 0 63 10` | `<path d="M0 1.5H63M14 8.5H63" stroke="currentColor" stroke-width="3" stroke-linecap="square" fill="none"/>` (two lines, the lower one shorter from the left) | `width: 3.8125rem; height: 0.5rem` |
+| Close | `0 0 139 139` | `<path d="M4 4L135 135M135 4L4 135" stroke="currentColor" stroke-width="3" stroke-linecap="square" fill="none"/>` | `width: 8.125rem; height: 8.125rem` (≥1000), `4rem` (≤999, spec) |
+| Globe | `0 0 24 24` | `<circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M1 12H23M12 1C8 5 8 19 12 23M12 1C16 5 16 19 12 23" stroke="#000000" stroke-width="1.5" fill="none"/>` | `width: 1.5em; height: 1.5em; margin-right: 1em` |
+| Heart | `0 0 70 83` | `<path d="M35 80L6 44C-2 33 2 12 18 10C27 9 33 15 35 22C37 15 43 9 52 10C68 12 72 33 64 44Z" fill="currentColor"/>` | `width: 1em; height: 0.714em` (inside the Contact overlay marquee) |
+| Arrow (back to top) | `0 0 24 24` | `<path d="M12 22V3M4 11L12 3L20 11" stroke="currentColor" stroke-width="2" stroke-linecap="square" fill="none"/>` | `width: 1em; height: 1em` |
+| Ellipse (circle) | `0 0 100 40` | `<ellipse cx="50" cy="20" rx="49" ry="19" pathLength="1"/>` | see Components → Circle |
+| Logo | — | text wordmark `K72`, never a traced monogram | see Components → Logo |
+
+---
+
+## Design Tokens
+
+```css
+:root {
+  /* color */
+  --bg-base: #000000;
+  --bg-elevated: #1D1D1D;
+  --bg-subtle: #0D0D0D;
+  --bg-light: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.3);
+  --text-on-light: #000000;
+  --text-on-light-dim: #666666;
+  --accent: #D3FD50;
+  --accent-hover: #D3FD50;
+  --on-accent: #000000;
+  --border: rgba(255, 255, 255, 0.5);
+  --border-light: rgba(0, 0, 0, 0.2);
+  --border-strong-light: #000000;
+  --veil-loader: rgba(29, 29, 29, 0.8);
+  --veil-menu: rgba(29, 29, 29, 0.7);
+  --veil-modal: rgba(29, 29, 29, 0.95);
+  --film-1: #3A2E25;
+  --film-2: #23313A;
+  --film-3: #4A4A4A;
+  --film-shade: rgba(0, 0, 0, 0.35);
+
+  /* type */
+  --font-sans: "Inter Tight", -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Helvetica, Cantarell, Ubuntu, Roboto, Noto, Arial, sans-serif;
+  --fw-light: 300;
+  --fw-regular: 500;           /* original "400" renders with the 500 file */
+  --fs-punchline: 9.5vw;
+  --fs-cta: 6.5vw;
+  --fs-menu: 7.2rem;
+  --fs-banner: 11vw;
+  --fs-footer-head: 5vw;
+  --fs-row: 2.5rem;
+  --fs-social: 2.1875rem;
+  --fs-quicknav: 1.25rem;
+  --fs-label: 1.25rem;
+  --fs-body: 1rem;
+  --fs-body-s: 0.875rem;
+  --fs-clock: 1rem;
+  --fs-micro: 0.6875rem;
+  --lh-punchline: 0.8666;
+  --lh-cta: 0.7;
+  --lh-menu: 0.75;
+  --lh-body: 1.5;
+
+  /* space + grid */
+  --space-1: 0.625rem;
+  --space-2: 1.25rem;
+  --space-3: 1.875rem;
+  --space-4: 2.5rem;
+  --space-5: 3.125rem;
+  --space-8: 5rem;
+  --space-12: 7.5rem;
+  --space-16: 10rem;
+  --space-24: 15rem;
+  --rail: 13.125rem;
+  --col: calc((100vw - var(--rail)) / 20);
+  --header-h: 3.125rem;
+  --gutter: var(--space-1);
+
+  /* radius, border, focus */
+  --radius-0: 0;
+  --radius-sm: 1.25rem;
+  --radius-md: 1.875rem;
+  --radius-lg: 2.5rem;
+  --radius-xl: 3.5rem;
+  --radius-pill: 999em;
+  --stroke-button: 2px;
+  --stroke-button-thick: 3px;
+  --hairline: 1px solid var(--border);
+  --focus-ring: 3px solid #D3FD50;
+  --focus-offset: 4px;
+
+  /* motion */
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out-circ: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-power2-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-power2-inout: cubic-bezier(0.455, 0.03, 0.515, 0.955);
+  --dur-micro: 150ms;
+  --dur-wipe: 200ms;
+  --dur-small: 300ms;
+  --dur-medium: 600ms;
+  --dur-large: 900ms;
+  --dur-xl: 1500ms;
+  --stagger-line: 135ms;
+
+  /* layers */
+  --z-film: 10;
+  --z-content: 20;
+  --z-menu: 800;
+  --z-loader: 850;
+  --z-header: 900;
+  --z-modal: 1000;
+  --z-skip: 1100;
+}
+
+/* Root font-size steps (observed, min-width) */
+html { font-size: 14px; }
+@media (min-width: 1000px) { html { font-size: 15px; } }
+@media (min-width: 1200px) { html { font-size: 16px; } }
+@media (min-width: 1600px) { html { font-size: 17px; } }
+@media (min-width: 2000px) { html { font-size: 18px; } }
+@media (min-width: 2400px) { html { font-size: 20px; } }
+
+/* Component overrides (observed, max-width) */
+@media (max-width: 999px) { :root { --fs-punchline: 12vw; --fs-cta: 10.5vw; --fs-menu: 14vw; --fs-body-s: 1rem; } }
+@media (max-width: 699px) { :root { --fs-punchline: 11vw; --fs-row: 1.25rem; } }
+@media (max-aspect-ratio: 1/1) { :root { --fs-footer-head: 10vw; } }
+
+/* Light theme (observed html default; used by #projets in the build) */
+html[data-theme="light"] {
+  --bg-base: #FFFFFF;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --border: rgba(0, 0, 0, 0.2);
+}
+
+/* Breakpoints (observed):
+   (max-width: 699px) mobile · (max-width: 999px) tablet-portrait and below
+   (min-width: 1000px) · (min-width: 1200px) · (min-width: 1400px) clock size
+   (min-width: 1600px) · (min-width: 2000px) · (min-width: 2400px)
+   (max-aspect-ratio: 1/1) portrait · (min-aspect-ratio: 1/1) landscape
+   (hover: hover) and (pointer: fine) → hover-only effects              */
+```
 
 ---
 
 ## Layout & Grid
 
-- **Breakpoints (from CSS @media queries):** `≤699 px` mobile, `700–999 px` tablet-portrait, `1000–1199 px` tablet-landscape, `1200–1599 px` desktop, `1600–1999 px` wide, `2000–2399 px` ultrawide, `≥2400 px` 4K. Also `max-aspect-ratio: 1/1` and `min-aspect-ratio: 1/1` are used throughout for square-vs-landscape branching.
-- **Container:** Fluid — `.o-container` adds `padding: 0.625rem 0.625rem` (`10px` sides). A "medium" variant computes `padding-left/right: calc((100vw - 13.125rem) * 2 / 20 + 1.875rem)` — i.e. everything is laid out on a 20-column grid with two outer "fixed" rails of `13.125rem` (210 px). Most blocks are sized as a fraction of `(100vw - 13.125rem)`, e.g. the punchline paragraph at `3/20 + 1.25rem`.
-- **Grid:** 20-column implicit grid (`.c-blog-list_header` and `.c-blog-details_*` are explicit `grid-template-columns: repeat(20, 1fr)`). Column width = `calc((100vw - 13.125rem) / 20 + 0.625rem)`. Gutter between columns = `0.625rem` (10 px) or `2.5rem` (40 px) on the `-gutter` layout helper.
-- **Vertical rhythm:** 10 px and 20 px multiples (`1.25rem`, `2.5rem`, `5rem`, `7.5rem`, `10rem`, `12.5rem`, `15rem`). Section margins are `15rem` desktop / `5rem` mobile.
-- **`rem` base:** the root `font-size` is fluid — `14px` ≤ 999 px, `15px` 1000–1199 px, `16px` 1200–1599 px, `17px` 1600–1999 px, `18px` 2000–2399 px, `20px` ≥ 2400 px. Every `rem` value therefore scales with the viewport. The transition on `html` is `transition: color 0.3s cubic-bezier(0.215, 0.61, 0.355, 1), background-color 0.6s cubic-bezier(0.215, 0.61, 0.355, 1)` so theme changes tween smoothly.
-- **Responsive helpers:** `.o-layout` is a flex/inline-block row with `-gutter`, `-gutter-small`, `-center`, `-right`, `-reverse`, `-flex`, `-top`, `-middle`, `-bottom`, `-stretch` modifier classes.
-- **Aspect-ratio queries:** the site uses `max-aspect-ratio: 1/1` (portrait) and `min-aspect-ratio: 1/1` (landscape) to switch many components. This is more accurate than width-based queries for "is the screen square?".
-- **Page structure (homepage):**
-  1. **Fixed top header**, 3.125 rem (50 px) tall, transparent over the hero, contains the K72 monogram (left, `7.3125rem × 3.125rem`) and the "Menu" button (right, `3.125rem × width: 3/20-of-grid + 2.5rem`).
-  2. **Quick-nav row** appears *after* the loader once the user is past 200 px of scroll: two large "Projets (17)" / "Agence" links whose backgrounds wipe up lime on hover.
-  3. **Hero** — full-bleed background figure, fixed-position `<video>` with poster fallback, scale `1.5 → 1.0` on `.is-loaded` (900 ms `cubic-bezier(0.165, 0.84, 0.44, 1)`). An absolutely-positioned `<canvas>` sits *inside* the H1, sandwiched between the words "qui" and "génère", drawing the live video frame masked by a rounded rectangle (`roundRect` + `destination-in`) — this is the small "monitor" element.
-  4. **H1 punchline** — three lines: "L'étincelle / qui [video-monitor] génère / la [circled]créativité[/circled]". The lime circle around "créativité" is an inline `<svg><ellipse>` animated with GSAP DrawSVGPlugin.
-  5. **Body paragraph** — narrow column on the right edge, `width: calc((100vw - 13.125rem) * 3/20 + 1.25rem)` (1600+) down to `18.75rem` on mobile.
-  6. **Two CTAs** centred: "Projets" / "Agence", pill buttons, 6.5 vw FR, 7 vw EN, scale on entry from `translateY(2.5rem)` and `opacity 0 → 1`, 600 ms, second one delayed 100 ms.
-  7. **Local clock** bottom-left — `MONTREAL_16:02:40`, ticks every 250 ms in `America/Toronto` timezone.
-  8. **Footer** (only appears on `/agence`, `/contact`, `/blogue` etc., not on the homepage) — black, min-height `62vh` on landscape, with a 3-column `c-footer_foot` grid: `[legals] [clock] [back-to-top]`.
-  9. **Global `.c-video-modal`** — fixed, full-screen, hidden by default, opens to play a Vimeo / YouTube / MP4 in a `16:9` frame.
+- **Max content width:** none — full-bleed. All widths are fractions of the viewport.
+- **Page gutter:** `var(--gutter)` = `0.625rem` on both sides at every breakpoint (observed `.o-container { padding: 0.625rem }`).
+- **Grid:** implicit 20-column grid on `(100vw - 13.125rem)`. Explicit where needed: `display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); column-gap: var(--space-1);` (observed on blog/details; the build uses it in `#projets` head and the footer). Column width helper: `--col: calc((100vw - var(--rail)) / 20)`.
+- **Breakpoints:** the original is mixed: root font-size steps are `min-width`; component overrides are `max-width: 999px` and `max-width: 699px`; orientation uses `max-aspect-ratio: 1/1` / `min-aspect-ratio: 1/1`. The build MUST follow the same split: write desktop component styles as the default, then `(max-width: 999px)` and `(max-width: 699px)` overrides; root font-size steps are `min-width`.
 
-### Computed-style fingerprint (from `playwright/computed-styles.json` at 1440 × 900 viewport)
+| Name | Query | Root font-size |
+| --- | --- | --- |
+| mobile | `(max-width: 699px)` | 14px |
+| tablet | `(min-width: 700px) and (max-width: 999px)` (written as `max-width: 999px` override) | 14px |
+| desktop S | `(min-width: 1000px)` | 15px |
+| desktop | `(min-width: 1200px)` | 16px |
+| wide | `(min-width: 1600px)` | 17px |
+| ultrawide | `(min-width: 2000px)` | 18px |
+| 4K | `(min-width: 2400px)` | 20px |
 
-This is what the browser actually renders on the homepage, in DOM order:
+- **Vertical rhythm:** multiples of 10px; sections separated by `15rem` desktop / `5rem` mobile (observed section margins).
 
-| Element (class) | `font-family` | `font-size` | `font-weight` | `line-height` | `color` | `background-color` | `border-radius` |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| `c-loader_col` | Lausanne + sys stack | `16px` | `400` | `24px` | `rgb(255, 255, 255)` | `rgb(0, 0, 0)` | `0` |
-| `c-header_logo` (a) | Lausanne | `16px` | `400` | `24px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-header_quicknav_link` (a) | Lausanne | `16px` | `400` | `24px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-header_quicknav_link > span` | Lausanne | `20px` | `400` | `18px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-header_menu-btn` | Lausanne | `16px` | `400` | `normal` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-menu_bg_col` | Lausanne | `16px` | `400` | `24px` | `rgb(255, 255, 255)` | `rgb(0, 0, 0)` | `0` |
-| `c-menu_langswitcher` | Lausanne | `16px` | `400` | `24px` | `rgba(255, 255, 255, 0.3)` | transparent | `0` |
-| `c-menu_main-nav_link` (a) | Lausanne | `115.2px` | `400` | `86.4px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-menu_main-nav_link_overlay_inner` (div) | Lausanne | `115.2px` | `400` | `86.4px` | `rgb(0, 0, 0)` | `rgb(211, 253, 80)` (lime) | `0` |
-| `c-pill-image` (div) | Lausanne | `115.2px` | `400` | `86.4px` | `rgb(0, 0, 0)` | transparent | `115085px` (pill) |
-| `c-menu_footer_legals_link` (a) | Lausanne | `11px` | `400` | `14.3px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-socials_link` (a, `c-button`) | Lausanne | `35px` | `400` | `24.5px` | `rgb(255, 255, 255)` | transparent | `34965px` (pill) |
-| `c-home_punchline` (h1) | Lausanne | `136.8px` | `300` | `118.56px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-text-lines_item` (div) | Lausanne | `136.8px` | `300` | `118.56px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-text-lines_item_outer` (span) | Lausanne | `136.8px` | `300` | `118.56px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-home_monitor` (canvas) | Lausanne | `136.8px` | `300` | `118.56px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `mark` (inside h1) | Lausanne | `136.8px` | `300` | `118.56px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-home_text` (p) | Lausanne | `14px` | `400` | `21px` | `rgb(255, 255, 255)` | transparent | `0` |
-| `c-home_ctas_link` (a, `c-button -thicker`) | Lausanne | `93.6px` | `400` | `65.52px` | `rgb(255, 255, 255)` | transparent | `93506.4px` (pill) |
-| `c-video-modal_bg` (div) | Lausanne | `16px` | `400` | `24px` | `rgb(255, 255, 255)` | `rgb(29, 29, 29)` | `0` |
-| `c-video-modal_inner` (div) | Lausanne | `16px` | `400` | `24px` | `rgb(255, 255, 255)` | `rgb(0, 0, 0)` | `0` |
+Page flow, top to bottom: `#loader` (fixed, covers everything until loaded) → `#header` (fixed) → `#menu` (fixed, closed) → `.c-home_background` (fixed film, behind content) → `#accueil` (100svh title card: H1, paragraph, CTAs, clock) → `#projets` (spec, light theme project rows) → `#banniere` (spec, rotated lime marquee) → `#contact` (spec, black footer) → `#video-modal` (fixed, closed).
 
-Note: the H1 punchline has `padding: 0.05px 144px` (a 0.05 px top/bottom padding collapse-prevention + 144 px horizontal gutter), and `c-home_punchline` `font-size: 9.5vw` on ≥1000 px. The CTAs are `93.6px` because the `c-home_ctas_link` `font-size: 7vw` × 1440px / 100 ≈ 100.8 px (FR `6.5vw` ≈ 93.6 px) and the rendered value is `93.6px`.
+---
 
-### Class taxonomy
+## Page Blueprint
 
-The site has ~250 component classes plus 24 utility classes. Prefix convention:
+### 0. Skip link (`.skip-link`)
 
-- `c-` — **c**omponent (UI block with its own JS module or self-contained logic). ~60 examples: `c-loader`, `c-header`, `c-menu`, `c-button`, `c-heading`, `c-home`, `c-home_punchline`, `c-circle`, `c-dot`, `c-pill-image`, `c-text-lines`, `c-clock`, `c-socials`, `c-team`, `c-blog-list`, `c-video-modal`, `c-banner`, `c-cta-slides`, `c-image-gallery`, `c-caption-gallery`, `c-layered-punchline`, `c-project-summary`, `c-work-thumb`, `c-fancy-gallery`, `c-accordion`, `c-blockquote`, `c-faq`, `c-form_*`, `c-elastic-list`, `c-audio-sample`, `c-footer`, `c-section`, `c-about-hero`, `c-preview-bar`, `c-scroll*`, `c-stack`, `c-tabs`, `c-cta-slides`, `c-blog-details_*`, `c-video-featured`, `c-image-gallery_*`, `c-block-image`, `c-block-text`, `c-blockquote-author`, `c-article-*`, `o-article-wysiwyg`, `c-cta-slides`, `c-page-head`.
-- `o-` — **o**bject (utility pattern, no JS). E.g. `o-container`, `o-container -medium`, `o-container -small`, `o-layout`, `o-layout -gutter`, `o-layout -flex`, `o-text -micro / -small / -medium / -large`, `o-wysiwyg`, `o-ratio`, `o-article-wysiwyg`, `o-article-img`.
-- `u-` — **u**tility (single-purpose). E.g. `u-indent`, `u-z-index-2`, `u-screen-reader-text`, `u-1\/1` … `u-5\/5`, `u-1\/6` … `u-4\/6`, `u-2\:1`, `u-4\:3`, `u-16\:9`, `u-anim`, `u-anim-scroll`, `u-anim-scroll -reverse`, `u-anim -delay-1` … `u-anim -delay-20`.
-- `is-` — **state** classes (toggled by JS). E.g. `is-loaded`, `is-loading`, `is-ready`, `is-active`, `is-inview`, `is-current`, `is-new`, `is-changed`.
-- `has-` — **context** classes (toggled by JS, affect descendants). E.g. `has-scroll-smooth`, `has-scroll-scrolling`, `has-scroll-dragging`, `has-menu-opened`, `has-preview-bar-active`, `has-no-js`, `hide-quicknav`.
-- `data-` — **behavioural** attributes consumed by the JS modules. E.g. `data-module-load="m1"`, `data-module-header="m2"`, `data-module-monitor="m6"`, `data-module-circle="home"`, `data-load-container`, `data-header="menu-toggler"`, `data-video-modal="close"`, `data-main-nav="link"`, `data-module-time="m4"`, `data-module-time="m7"`, `data-scroll-call="...", id="..."`, `data-src`, `data-word`.
+- **Purpose:** keyboard bypass (missing in the original).
+- **Box:** `position: fixed; top: var(--space-1); left: var(--space-1); z-index: var(--z-skip); transform: translateY(-200%)`; on `:focus-visible` `transform: none`.
+- **Contents:** `<a class="skip-link c-button" href="#contenu">` copy `skip.label`; `font-size: var(--fs-label); background: var(--bg-base); color: var(--text-primary)`.
 
-### Modifier convention
+### 1. Loader (`#loader.c-loader`)
 
-- `.-thicker`, `.-active`, `.-inview`, `.-hover`, `.-no-margin`, `.-padright`, `.-radius`, `.-reverse`, `.-flex`, `.-center`, `.-right`, `.-middle`, `.-top`, `.-bottom`, `.-stretch`, `.-dark-hover`, `.-allow-overflow`, `.-smaller`, `.-half-mobile`, `.-smaller-padding`, `.-last`, `.-play`, `.-playing`, `.-visible`, `.-rotate`, `.-above`, `.-new`, `.-micro`, `.-small`, `.-medium`, `.-large`, `.-padded`, `.-rounded`, `.-full`.
+- **Purpose:** cover the first paint, then reveal the page with a column wipe.
+- **Box:** `position: fixed; inset: 0; z-index: var(--z-loader); display: flex; pointer-events: all` while `html.is-loading`; `pointer-events: none` after `is-loaded`. `cursor: wait` on `html.is-loading`.
+- **Contents:**
+  1. `.c-loader_veil` — `position: absolute; inset: 0; background: var(--bg-elevated); opacity: 0.8`; fades to 0 over `--dur-medium` `--ease-out-cubic` on `is-loaded`.
+  2. Five `.c-loader_col` — `background: var(--bg-base); height: 100%; margin-left: -1px` (removes seams); `flex-grow: 4, 4, 6, 3, 3` (observed proportions 4/20, 4/20, 6/20, 3/20, 3/20); `transform-origin: top center; transform: scaleY(1)`; on `is-loaded` → `scaleY(0)` over `--dur-small` `--ease-out-cubic` with delays col5 75ms, col4 120ms, col3 165ms, col2 210ms, col1 255ms (right-to-left, observed).
+  3. `.c-loader_spinner` — `position: absolute; right: var(--space-2); bottom: var(--space-2); width: 2.5rem; height: 2.5rem; display: flex; align-items: flex-end; z-index: 1`; four `<i>` bars `flex-grow: 1; height: 100%; margin-left: -1px; background: var(--text-primary); transform-origin: bottom center; animation: loaderSpinnerCol 1s var(--ease-out-cubic) infinite` with delays `-0.1s, -0.2s, -0.3s, -0.4s`; spinner hides (`opacity: 0`, 300ms) on `is-loaded`.
+- **Responsive:** `(max-width: 999px)` 3 columns of equal `flex-grow: 1` (cols 4–5 `display: none`); `(max-width: 699px)` 2 columns (col 3 also hidden). Delays of the visible columns stay 75ms/120ms/165ms right-to-left.
+- **Motion:** Animations → `k72-load`.
+
+### 2. Header (`#header.c-header`)
+
+- **Purpose:** wordmark, quick navigation, menu trigger.
+- **Box:** `position: fixed; top: 0; left: 0; right: 0; height: 0; z-index: var(--z-header); color: var(--text-primary)` (children are absolutely positioned; the header itself takes no space). Colour follows the theme (`#FFFFFF` dark, `#000000` light) and is forced white while `html.has-menu-opened` or `html.is-loading`.
+- **Contents:**
+  1. `<a class="c-header_logo" href="#accueil">` — `position: absolute; top: 0; left: var(--space-1); width: 7.3125rem; height: var(--header-h); display: flex; align-items: center`; text `brand.wordmark` in `--font-sans` 500, `font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em` (spec wordmark sizing to fill the observed 117×50 box); `aria-label` copy `brand.label`.
+  2. `<nav class="c-header_quicknav" aria-label>` — `position: absolute; top: 0; left: calc(var(--col) * 6 + 7.5rem)` (spec placement); `display: flex; gap: var(--space-1); align-items: flex-start`. Two `<a class="c-header_quicknav_link">`:
+     - item 1: `width: calc(var(--col) * 4); height: 3.4375rem` (observed 55px), copy `quicknav.projects`;
+     - item 2: `width: calc(var(--col) * 6); height: 5.625rem` (observed 90px), copy `quicknav.agency`.
+     Each: `display: flex; align-items: flex-end; padding: 0 var(--space-1) var(--space-1); background: var(--bg-base)`-coloured `::before` that is always `#000000` (spec: black tab in both themes); label `font-size: var(--fs-quicknav); line-height: 0.9; text-transform: uppercase; color: #FFFFFF; position: relative; z-index: 2`. Lime `::after` wipe on hover (Components → Quicknav link). Hidden `(max-width: 999px)` (spec).
+  3. `<button class="c-header_menu-btn" aria-expanded="false" aria-controls="menu">` — `position: absolute; top: 0; right: 0; width: calc(var(--col) * 3 + 2.5rem); min-width: 8rem; height: var(--header-h); background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: space-between; padding: 0 1.5625rem 0 var(--space-1); border: 0`; label `<span>` copy `menu.button` uppercase `font-size: var(--fs-label)`; burger SVG right.
+- **Motion:** quicknav items enter from `translateY(-100%)` → 0 over `--dur-medium` `--ease-out-cubic`, delays 300ms (item 1) and 150ms (item 2) after `is-ready` (observed); hide again (`translateY(-100%)`) when `html.hide-quicknav` (scrollY > 200).
+- **Responsive:** `(max-width: 999px)` quicknav hidden; menu button `width: auto; min-width: 7rem`.
+
+### 3. Menu (`#menu.c-menu`)
+
+- **Purpose:** full-screen navigation.
+- **Box:** `position: fixed; inset: 0; z-index: var(--z-menu); visibility: hidden; pointer-events: none`; `html.has-menu-opened` → `visibility: visible; pointer-events: all`. Use `inert` on `#menu` while closed.
+- **Contents:**
+  1. `.c-menu_bg` — `position: absolute; inset: 0; display: flex`; `::before` veil `background: var(--veil-menu)`, `opacity 0 → 1` over 600ms; five `.c-menu_bg_col` (`flex-grow` 4,4,6,3,3; `background: #000000; margin-left: -1px`) dropping `translateY(-100%) → 0` over 300ms `--ease-out-cubic`, delays col5 75ms → col1 255ms (observed).
+  2. `.c-menu_langswitcher` — `position: absolute; top: var(--space-1); left: var(--space-1); font-size: var(--fs-label); text-transform: uppercase`; `<span class="-active">FR</span>` (`--text-primary`), separator `/` (`--text-muted`, `aria-hidden`), `<a class="-link" href="#" lang="en">EN</a>` (`--text-secondary`, lime on hover/focus); fades in 300ms after 300ms.
+  3. `<button class="c-menu_close" aria-label>` — `position: absolute; top: 0; right: 0; width: 8.125rem; height: 8.125rem; color: #FFFFFF; background: transparent; border: 0`; close SVG; enters `translateX(100%) → 0` 300ms; copy `menu.close`.
+  4. `<nav class="c-menu_nav" aria-label>` — `position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%)`; `<ul class="c-menu_main-nav">` with four `<li class="c-menu_main-nav_item">` (`border-top: var(--hairline)`; last also `border-bottom`; `perspective` set on the li as `transform: perspective(80vw) rotateX(90deg)` → `rotateX(0)`), each holding a `.c-menu_main-nav_link` (Components → Menu link). Copy `menu.links[0..3]`.
+  5. `.c-menu_footer` — `position: absolute; left: var(--space-1); right: var(--space-1); bottom: var(--space-1); display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-1); align-items: center`; columns: legal links (`--fs-micro`, uppercase, `display: flex; gap: var(--space-2)`), clock (Components → Clock), socials (right-aligned `.c-socials`). `opacity 0 → 1` 600ms after 450ms. Hidden `(max-width: 999px)` (observed).
+- **Responsive:** `(max-width: 999px)` 3 bg columns; `(max-width: 699px)` 2; close button `4rem` square; links `14vw`.
+
+### 4. Background film (`.c-home_background`)
+
+- **Purpose:** the looping film behind the title card.
+- **Box:** `<figure class="c-home_background" aria-hidden="true">` `position: fixed; inset: 0; margin: 0; z-index: var(--z-film); background: var(--bg-subtle); overflow: hidden; transform: scale(1.5); transform-origin: center`; `html.is-loaded` → `transform: scale(1)` over `--dur-large` `--ease-out-quart` (observed 1.5 → 1).
+- **Contents:** `<canvas id="film" class="c-home_film">` `width: 100%; height: 100%; display: block` drawn by Behavior → Hero film; `::after` overlay `background: var(--film-shade)` (spec, keeps white H1 ≥ 7:1).
+- **Responsive:** none (always covers).
+- **Note:** it stays fixed; later sections have opaque backgrounds and `position: relative; z-index: var(--z-content)` so they scroll over it.
+
+### 5. Hero title card (`#accueil.c-home`)
+
+- **Purpose:** the whole first impression: punchline, paragraph, two choices, clock.
+- **Box:** `<section id="accueil" class="c-home">` `position: relative; z-index: var(--z-content); min-height: 100svh` (observed JS sets `min-height = innerHeight`; `svh` replaces it); `display: flex; flex-direction: column; justify-content: center; align-items: center; padding: var(--space-12) var(--gutter) var(--space-8)` (spec vertical distribution); background transparent (film shows through).
+- **Contents:**
+  1. `<h1 class="c-home_punchline">` — role Display, colour `--text-primary`, `text-align: center` (observed centred), `padding: 0 10vw` (observed `0 144px` at 1440 = 10vw; spec: 0 at ≤699px), `margin: 0`. Three `.tl-item` lines:
+     - line 1: copy `hero.line1`.
+     - line 2 (`.tl-item.-allow-overflow`): copy `hero.line2a`, then `<canvas class="c-home_monitor" aria-hidden="true">` (Components → Monitor), then copy `hero.line2b`.
+     - line 3 (`.tl-item.-allow-overflow`): copy `hero.line3a`, then `<mark class="c-circle">` containing copy `hero.line3b` and the ellipse SVG (Components → Circle).
+  2. `<p class="c-home_text">` — role Body S, colour `--text-primary`, `text-align: left`, `width: calc(var(--col) * 4 + 1.25rem)` at 1000–1599px (spec) and `calc(var(--col) * 3 + 1.25rem)` from 1600px (observed); `align-self: flex-end; margin: var(--space-4) 10vw 0 0` (spec: right edge aligned with the H1 padding); copy `hero.text`.
+  3. `<ul class="c-home_ctas">` — `display: flex; flex-wrap: wrap; justify-content: center; list-style: none; padding: 0; margin: 0`; two `<li class="c-home_ctas_item">` each `margin: var(--space-4) var(--space-1) 0` (observed `2.5rem 0.625rem 0`), holding `<a class="c-button -thicker">` with `font-size: var(--fs-cta)`; copy `hero.cta1` (`href="#projets"`), `hero.cta2` (`href="#contact"`).
+  4. `<p class="c-clock c-home_clock">` — `position: absolute; left: var(--gutter); bottom: var(--gutter)`; Components → Clock. Hidden `(max-width: 999px)` (observed).
+- **Decoration:** none beyond the film, monitor and ellipse.
+- **Motion:** Animations → `k72-load` (lines, text, CTAs, clock, monitor, circle).
+- **Responsive:** `(max-width: 999px)`: H1 `12vw`, CTAs `10.5vw` and wrap to two rows centred, paragraph `width: 18.75rem; max-width: 100%; align-self: center; margin-right: 0` (observed 18.75rem on mobile), clock hidden. `(max-width: 699px)`: H1 `11vw` (spec), `padding: 0`. At 320px no line overflows (see Responsive Behavior).
+
+### 6. Projects (`#projets.c-projects`, spec composition)
+
+- **Purpose:** show selected work with the observed lime row wipe (`.c-team_row` pattern) and the theme switch to light.
+- **Box:** `position: relative; z-index: var(--z-content); background: var(--bg-base); color: var(--text-primary); padding: var(--space-16) var(--gutter) var(--space-24)`; `data-theme-section="light"`.
+- **Contents:**
+  1. `.c-projects_head` — 20-col grid: `<h2 class="c-label">` copy `projects.title` on columns `1 / 11`; `<p class="c-label">` copy `projects.count` on `11 / 17`; `<button class="c-button c-projects_reel" data-video-open>` copy `projects.reel` on `17 / 21`, `justify-self: end; font-size: var(--fs-label)`. `margin-bottom: var(--space-8)`.
+  2. `<ol class="c-rows">` — `list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border)`; five `<li>` each containing `<a class="c-row" href="#projets">` (Components → Project row): index, name, discipline, year with dot. Copy `projects.rows[0..4]`.
+- **Motion:** rows `.u-anim-scroll` (opacity 0 → 1, `translateY(-2.5rem)` → 0, 600ms `--ease-out-cubic`, `-delay-n` = 100ms × n); theme switch 600ms background / 300ms colour.
+- **Responsive:** `(max-width: 699px)` head stacks (label, count, button each full width, `gap: var(--space-2)`); row grid collapses (see component).
+
+### 7. Banner (`#banniere.c-banner-section`, spec composition of observed `.c-banner`)
+
+- **Purpose:** a loud, rotated lime marquee linking to contact.
+- **Box:** `position: relative; z-index: var(--z-content); background: var(--bg-base); padding: var(--space-24) 0; overflow: hidden` (the rotated band must not cause horizontal scroll).
+- **Contents:** `<a class="c-banner" href="#contact">` — Components → Banner; copy `banner.text` (repeated 4× per inner, two inners).
+- **Motion:** `bannerInner` 5s linear infinite; rotation `-5deg` scrolling down, `5deg` scrolling up (observed `[data-scroll-direction]`), transition `transform var(--dur-medium) var(--ease-out-cubic)` (spec).
+- **Responsive:** padding `var(--space-8) 0` at `(max-width: 699px)`.
+
+### 8. Footer (`#contact.c-footer`, spec composition of observed `.c-footer`)
+
+- **Purpose:** contact call, legal, clock, back to top, socials.
+- **Box:** `<footer id="contact" class="c-footer">` `position: relative; z-index: var(--z-content); background: #000000; color: #FFFFFF; padding: var(--space-1); min-height: 62vh` on `(min-aspect-ratio: 1/1)` (observed); `display: flex; flex-direction: column; justify-content: space-between`.
+- **Contents:**
+  1. `.c-footer_head` — `display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2); font-size: var(--fs-footer-head); line-height: 0.86; text-transform: uppercase; padding-top: var(--space-8)`; `<h2>` copy `footer.title`; `<a class="c-button -thicker" href="mailto:bonjour@agence.example">` copy `footer.email` at `font-size: calc(var(--fs-footer-head) * 0.5)` (spec).
+  2. `.c-socials` row — `margin-top: var(--space-4)`; four social pills, copy `footer.socials`.
+  3. `.c-footer_foot` — `display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-1); align-items: center; margin-top: var(--space-8); padding-top: var(--space-1); border-top: var(--hairline)` (observed 3 columns `[legals] [clock] [back-to-top]`):
+     - legals: `<ul>` of three links + a `<button>` (consent options), `--fs-micro`, uppercase, `display: flex; flex-wrap: wrap; gap: var(--space-2)`; lime on hover/focus (observed `c-footer_legals_link`); copy `footer.legal[0..3]`.
+     - clock: Components → Clock.
+     - back-to-top: `<a class="c-footer_top-btn" href="#accueil">` `justify-self: end; font-size: 1.25rem; text-transform: uppercase; display: inline-flex; gap: 0.4em; align-items: center` + arrow icon; copy `footer.top`.
+- **Responsive:** `(max-width: 999px)` `.c-footer_foot` becomes `grid-template-columns: 1fr auto` and the clock is hidden (observed); `(max-aspect-ratio: 1/1)` `min-height: auto`, head font `10vw`.
+
+### 9. Video modal (`#video-modal.c-video-modal`)
+
+- **Purpose:** play the showreel (observed component; the build plays a generated film instead of an iframe).
+- **Box:** `position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: center; justify-content: center; visibility: hidden`; `.is-open` → `visible`. `role="dialog" aria-modal="true" aria-labelledby="video-modal-title"`.
+- **Contents:**
+  1. `.c-video-modal_bg` — `position: absolute; inset: 0; background: var(--veil-modal); transform: scaleY(0); transform-origin: top center`; open → `scaleY(1)` 600ms `--ease-out-cubic`.
+  2. `.c-video-modal_content` — `position: relative; width: 80%` (90% at `(max-width: 1199px)`).
+  3. `.c-video-modal_inner` — `position: relative; padding-bottom: 56%; background: #000000; opacity: 0`; open → `opacity: 1` over 1s after 600ms (observed). Holds `<canvas class="c-video-modal_film">` (`position: absolute; inset: 0; width: 100%; height: 100%`) drawn by the same film renderer.
+  4. `<h2 id="video-modal-title" class="u-sr">` copy `modal.title`.
+  5. `<button class="c-video-modal_close">` — `position: absolute; top: var(--space-1); right: var(--space-1); font-size: var(--fs-label); text-transform: uppercase; color: #FFFFFF; background: none; border: 0`; enters `translateY(-100%) → 0`; copy `modal.close`.
+
+### DOM skeleton
+
+```html
+<html lang="fr" data-theme="dark" class="no-js is-loading">
+<body>
+  <a class="skip-link c-button" href="#contenu"></a>
+  <div id="loader" class="c-loader" aria-hidden="true">
+    <div class="c-loader_veil"></div>
+    <div class="c-loader_col"></div><div class="c-loader_col"></div><div class="c-loader_col"></div><div class="c-loader_col"></div><div class="c-loader_col"></div>
+    <div class="c-loader_spinner"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <header id="header" class="c-header">
+    <a class="c-header_logo" href="#accueil" aria-label=""></a>
+    <nav class="c-header_quicknav" aria-label="">
+      <a class="c-header_quicknav_link -first" href="#projets"><span></span></a>
+      <a class="c-header_quicknav_link -second" href="#contact"><span></span></a>
+    </nav>
+    <button class="c-header_menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="c-header_menu-btn_label"></span>
+      <svg class="c-icon-burger" viewBox="0 0 63 10" aria-hidden="true" focusable="false"></svg>
+    </button>
+  </header>
+  <div id="menu" class="c-menu" inert>
+    <div class="c-menu_bg"><i class="c-menu_bg_col"></i><!-- ×5 --></div>
+    <p class="c-menu_langswitcher"><span class="-active"></span><span aria-hidden="true">/</span><a class="-link" href="#" lang="en"></a></p>
+    <button class="c-menu_close" type="button" aria-label=""><svg viewBox="0 0 139 139" aria-hidden="true" focusable="false"></svg></button>
+    <nav class="c-menu_nav" aria-label="">
+      <ul class="c-menu_main-nav">
+        <li class="c-menu_main-nav_item">
+          <a class="c-menu_main-nav_link" href="#projets">
+            <span class="c-menu_main-nav_label"></span>
+            <span class="c-menu_main-nav_overlay" aria-hidden="true">
+              <span class="c-menu_main-nav_overlay_inner">
+                <span class="c-menu_marquee">
+                  <span class="c-menu_marquee_group"><i class="c-pill-image -p1"></i><span></span><i class="c-pill-image -p2"></i><span></span></span>
+                  <span class="c-menu_marquee_group"><i class="c-pill-image -p1"></i><span></span><i class="c-pill-image -p2"></i><span></span></span>
+                </span>
+              </span>
+            </span>
+          </a>
+        </li>
+        <!-- ×4: projets, agence (#accueil), contact (#contact, heart icon instead of pill images), blogue (#banniere) -->
+      </ul>
+    </nav>
+    <div class="c-menu_footer">
+      <ul class="c-menu_legals"></ul>
+      <p class="c-clock"></p>
+      <ul class="c-socials"></ul>
+    </div>
+  </div>
+  <figure class="c-home_background" aria-hidden="true"><canvas id="film" class="c-home_film"></canvas></figure>
+  <main id="contenu" tabindex="-1">
+    <section id="accueil" class="c-home" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="c-home_punchline">
+        <span class="tl-item"><span class="tl-outer"><span class="tl-inner"></span></span></span>
+        <span class="tl-item -allow-overflow"><span class="tl-outer"><span class="tl-inner"> <canvas class="c-home_monitor" aria-hidden="true"></canvas> </span></span></span>
+        <span class="tl-item -allow-overflow"><span class="tl-outer"><span class="tl-inner"> <mark class="c-circle"><span class="c-circle_word"></span><svg class="c-circle_svg" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><ellipse cx="50" cy="20" rx="49" ry="19" pathLength="1"/></svg></mark></span></span></span>
+      </h1>
+      <p class="c-home_text"></p>
+      <ul class="c-home_ctas">
+        <li class="c-home_ctas_item"><a class="c-button -thicker" href="#projets"></a></li>
+        <li class="c-home_ctas_item"><a class="c-button -thicker" href="#contact"></a></li>
+      </ul>
+      <p class="c-clock c-home_clock"><svg class="c-clock_globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span class="c-clock_city"></span><time class="c-clock_time" data-clock></time></p>
+    </section>
+    <section id="projets" class="c-projects" data-theme-section="light" aria-labelledby="projects-title">
+      <div class="c-projects_head">
+        <h2 id="projects-title" class="c-label"></h2>
+        <p class="c-label"></p>
+        <button class="c-button c-projects_reel" type="button" data-video-open aria-haspopup="dialog"></button>
+      </div>
+      <ol class="c-rows">
+        <li class="u-anim-scroll"><a class="c-row" href="#projets"><span class="c-row_index"></span><span class="c-row_name"></span><span class="c-row_tag"></span><span class="c-row_year"><i class="c-dot" aria-hidden="true"></i></span></a></li>
+        <!-- ×5 -->
+      </ol>
+    </section>
+    <section id="banniere" class="c-banner-section" aria-label="">
+      <a class="c-banner" href="#contact">
+        <span class="c-banner_track">
+          <span class="c-banner_inner"><span></span><span></span><span></span><span></span></span>
+          <span class="c-banner_inner" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        </span>
+      </a>
+    </section>
+  </main>
+  <footer id="contact" class="c-footer">
+    <div class="c-footer_head"><h2></h2><a class="c-button -thicker" href="mailto:bonjour@agence.example"></a></div>
+    <ul class="c-socials"><li class="c-socials_item"><a class="c-button c-socials_link" href="#"><span class="u-sr"></span><span aria-hidden="true"></span></a></li><!-- ×4 --></ul>
+    <div class="c-footer_foot">
+      <ul class="c-footer_legals"></ul>
+      <p class="c-clock"></p>
+      <a class="c-footer_top-btn" href="#accueil"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span></span></a>
+    </div>
+  </footer>
+  <div id="video-modal" class="c-video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" hidden>
+    <div class="c-video-modal_bg"></div>
+    <div class="c-video-modal_content"><div class="c-video-modal_inner"><canvas class="c-video-modal_film"></canvas></div></div>
+    <h2 id="video-modal-title" class="u-sr"></h2>
+    <button class="c-video-modal_close" type="button"></button>
+  </div>
+</body>
+</html>
+```
 
 ---
 
 ## Components
 
-### Loader (`.c-loader`)
+### Logo wordmark (`.c-header_logo`)
 
-A custom fullscreen reveal used to cover the first paint while assets and fonts load. Five vertical black columns scale up from `transform: scale3d(1, 0, 1)` to fill the screen (`0.3 s`, `cubic-bezier(0.215, 0.61, 0.355, 1)`, staggered `0.075/0.12/0.165/0.21/0.255 s` from the rightmost to the leftmost column). A dark-grey veil (`#1D1D1D` at `opacity 0.8`) sits behind them. A 4-bar `loaderSpinnerCol` EQ-style spinner (`#FFFFFF` bars) animates in the bottom-right corner. When the bundle finishes loading (`is-loaded` class), the columns scale back down to zero and the spinner collapses.
+- **Anatomy:** text `K72` only (the original's monogram is an inline SVG; the build MUST NOT draw or trace it).
+- **Size:** box `7.3125rem × 3.125rem`; text 500, `2.25rem`, `line-height: 1`, `letter-spacing: -0.02em`, colour `currentColor`.
 
-- **Anatomy:** `.c-loader > .c-loader_spinner` (4 white EQ bars) + `.c-loader_col` × 5 (black scaleY panels). The body has class `is-loading` while loading and `is-loaded` once ready; `is-ready` is added 300 ms after `is-loaded` to trigger the text-line reveal.
-- **Widths at ≥1000 px:** 5 columns, widths `4/20`, `4/20`, `6/20`, `3/20`, `3/20` of `(100vw - 13.125rem)` plus 40 / 60 / 30 / 40 px padding, with `-1px` margin to eliminate seams.
-- **State:** pointer-events: all while loading, none after. Veil opacity `0.8 → 0` over 600 ms.
-- **Spinner:** 4 white EQ bars, each `flex-grow: 1`, `margin-left: -1px`, animated with `loaderSpinnerCol` `1s cubic-bezier(0.215, 0.61, 0.355, 1) infinite` and delays `-0.1 / -0.2 / -0.3 / -0.4 s` so the wave travels left-to-right. The bar tween is `transform: scale3d(1, 0.25, 1) → scale3d(1, 1, 1) → scale3d(1, 0.25, 1)` with `transform-origin: bottom center`.
-- **Widths on tablet (700–999 px):** 3 columns, 33.333 % each, delays `0.075 / 0.12 s` (the third column has no delay in the source — likely a bug).
-- **Widths on mobile (≤699 px):** 2 columns, 50 % each, delays `0.075 / 0.12 s`.
-- **JS hook:** the columns are NOT registered as a `data-module`; they are pure CSS. The `is-loaded` class is added by the global `app.init()` callback (`window.onload` → `init5()` → adds `is-loaded`).
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | none | `currentColor` (theme) | none | none | `color var(--dur-small) var(--ease-out-cubic)` |
+| Hover | none | `--accent` (dark theme) / `--text-on-light-dim` (light, spec) | none | none | `color var(--dur-micro)` |
+| Focus-visible | none | as hover | `outline: var(--focus-ring); outline-offset: var(--focus-offset)` | none | — |
+| Active / pressed | none | `currentColor` | none | `scale(0.97)` | `var(--dur-micro)` |
+| Menu open | none | `#FFFFFF` | none | none | — |
 
-### Header (`.c-header`)
+### Button / pill (`.c-button`)
 
-- **Height:** 3.125 rem (50 px) for the logo button, 8.125 rem (130 px) for the menu button when the quick-nav is visible.
-- **Anatomy:** `<a class="c-header_logo">` top-left with inline SVG `logo` (103×44 viewBox) and `u-screen-reader-text` "K72" for screen readers. Two `<a class="c-header_quicknav_link">` items ("Projets (17)", "Agence") that animate in from `translate3d(0, -100%, 0)` to `0` after load (delay `0.3 s` and `0.15 s`, 600 ms). `<button class="c-header_menu-btn">` with the `burger` icon and the text "Menu" — opens the full-screen `.c-menu`.
-- **Behavior:** Fixed, `pointer-events: all` (logo), `pointer-events: none` (quicknav until revealed). Color is `#000000` by default, `#FFFFFF` under `data-theme=dark`, `is-loading`, or `has-menu-opened`. On scroll past 200 px the body gets class `hide-quicknav` and the quicknav slides up out of view.
-- **Hover/focus:** the pill link gets a lime (`#D3FD50`) full-coverage wipe-up via a `::after` pseudo-element: `transform: translate3d(0, -102%, 0) → translate3d(0, 0, 0)` over `150 ms`. Text turns black over the lime.
-- **Quick-nav item heights:** the first item is `3.4375 rem` (55 px) tall and `4/20` of the grid wide; the second is `5.625 rem` (90 px) tall and `6/20` wide. They are anchored to the top of the viewport and use `align-items: flex-end` so the label hugs the bottom of the pill. Each item's background is a `::before` black `position: absolute` overlay (z-index 0); the label is z-index 2.
-- **Menu button:** `width: 3/20 of (100vw - 13.125rem) + 2.5rem`, `padding-right: 1.5625 rem`. The burger SVG is `3.8125 rem × 0.5 rem` (`stroke: currentColor`, two short horizontal lines slightly offset). The "Menu" label sits at `top: 2.8125 rem, left: 0.625 rem` and slides in from `translate3d(0, -100%, 0)` when the page is ready and the quicknav is enabled. On `min-width: 1000px, min-aspect-ratio: 1/1`, the menu button stretches to `height: 8.125 rem`, its `::before` background scales to `2.6×` vertical, and the label slides to `calc(5rem - 100%)`.
-- **Logo SVG geometry:** the K72 monogram is drawn with 7 hand-tuned rectangles in a 103×44 viewBox. The logo uses `fill: currentColor` and is sized `7.3125 rem × 3.125 rem` (117 × 50 px). On `has-preview-bar-active` the logo SVG scales to `0.6×` to make room for the preview bar.
+- **Anatomy:** `<a>` or `<button>`; uppercase label only. `display: inline-block; font-family: var(--font-sans); font-weight: 500; line-height: var(--lh-cta); padding: 0.22em 0.3em 0 0.3em; border: var(--stroke-button) solid currentColor; border-radius: var(--radius-pill); color: var(--text-primary); background: transparent; text-decoration: none; text-transform: uppercase; cursor: pointer` (observed values). The `0.22em` top padding is the optical-baseline correction for caps.
+- **Variants:** `-thicker` (`border-width: var(--stroke-button-thick)`, observed on hero CTAs); `-dark-hover` (hover fills black with white text, 300ms; used for the reel button on the light section).
+- **Font size:** set per instance (CTA `--fs-cta`, socials `--fs-social`, labels `--fs-label`).
 
-### Menu (`.c-menu`)
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | transparent | `currentColor` | `2px` (`3px` thicker) `currentColor` | none | `color var(--dur-micro) var(--ease-out-cubic)` |
+| Hover (`(hover: hover)`) | transparent | `--accent` (border follows, it is `currentColor`) | lime | none | `color var(--dur-micro) var(--ease-out-cubic)` |
+| Focus-visible | transparent | `--accent` | border lime + `outline: var(--focus-ring); outline-offset: var(--focus-offset)` (spec; original relies on colour only) | none | — |
+| Active / pressed | `--accent` | `--on-accent` | lime | `scale(0.98)` (spec) | `var(--dur-micro)` |
+| Disabled | transparent | `--text-muted` | `--text-muted` | none | `cursor: not-allowed` |
 
-A full-viewport overlay opened by the burger. Five vertical black columns animate down from the top (mirroring the loader), then a row of 4 main-nav links animates in with a 3D flip — `transform: perspective(80vw) rotateX(90deg) → rotateX(0deg)` — staggered `0.3 / 0.36 / 0.42 / 0.48 s`, 600 ms.
+On the light theme section, lime text on white is forbidden: `html[data-theme="light"] .c-button:hover` uses the `-dark-hover` treatment (background `#000000`, text and border `#FFFFFF`, 21:1), 300ms.
 
-- **Links:** "Projets", "Agence", "Contact", "Blogue". Each is rendered as an `<a class="c-menu_main-nav_link">` containing a `<span>` with the label, plus a `<div class="c-menu_main-nav_link_overlay_inner">` that is a horizontal marquee (CSS `@keyframes mainNavLoop`, `translate3d(0, 0) → translate3d(-100%, 0)`) showing the link text twice interleaved with a `c-pill-image` thumbnail (the relevant case-study or team thumbnail in a `2em × 0.714em` pill). On the "Contact" link, the pill-image is replaced by the `#heart` SVG icon. The marquee runs continuously, with each link offset by `-2s / -4s / -6s / -8s` so all four are at different points in the loop.
-- **Mega-nav link style:** `font-size: 7.2rem`, `line-height: 0.75`, transparent text by default, lime background fills on hover. The base link is a giant black bar; the overlay reveals lime (`#D3FD50`) with a circular black-on-lime label.
-- **Close button:** `c-menu_close` is 8.125 rem square, top-right, animates in from `translate3d(100%, 0, 0)`. Stroke `#FFFFFF`, hover stroke `#D3FD50`.
-- **Language switcher:** `fr / en` in the top-left, 30% white, `fr` is `-active` (full white), `en` is a link to `/en`.
-- **Footer:** `c-menu_footer` (clock, legal links, socials) is `opacity 0` and fades in to `1` over 600 ms with 450 ms delay once the menu opens. Disabled on mobile (`≤999 px`).
-- **Mega-nav overlay mechanics:** each link is a relative-positioned `<a>` that contains the label `<span>` and an absolutely-positioned `<div class="c-menu_main-nav_link_overlay">` which contains the `<div class="c-menu_main-nav_link_overlay_inner">` — a flex row with two duplicate groups (one absolutely positioned behind the other), each containing the `c-pill-image` and the label `<span>`. The overlay inner has `background-color: #D3FD50, color: #000000, padding: 23.04px 0 0` (the same `padding-top: 0.2em` as the text-lines pattern), and is animated with `@keyframes mainNavLoop` (`translate3d(0, 0) → translate3d(-100%, 0)`). Because the inner content is duplicated, the marquee loops seamlessly.
-- **Per-item delays:** `nth-child(1) { animation-delay: -2s }`, `nth-child(2) { -4s }`, `nth-child(3) { -6s }`, `nth-child(4) { -8s }` — each link's marquee is 2 s further into the loop.
-- **Image inside the pill:** the `c-pill-image` is `display: inline-block, width: 2em, height: 0.714em, border-radius: 999em, background-size: cover, background-position: center` — i.e. a small stadium-shaped thumbnail. The background image is set inline via `style="background-image: url('/images/caseStudies/...')"`.
-- **Menu background veil:** `.c-menu_bg:before` is `#1D1D1D` at `opacity 0.7` when the menu is open (transitions over 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`). It sits behind the five columns to darken the page underneath.
-- **Menu columns on tablet (700–999 px):** 3 columns, 33.333 % each, 4th and 5th `display: none`. Delays `0.21 / 0.165 / 0.12 s`.
-- **Menu columns on mobile (≤699 px):** 2 columns, 50 % each, columns 3–5 hidden. Delays `0.12 / 0.075 s`.
-- **Langswitcher link styling:** `c-menu_langswitcher_item.-active` is full white (`#FFFFFF`), `c-menu_langswitcher_item.-link` is `rgba(255, 255, 255, 0.3)` and turns lime on hover/focus. The active item is a `<span>`, the inactive is an `<a>` to `/en`.
-- **Footer grid on desktop:** 3-column grid `[legals] [clock] [back-to-top]` with `gap: 0.625 rem` and `align-items: center`. The clock column is hidden on `≤999 px`.
+### Quicknav link (`.c-header_quicknav_link`)
 
-### Button (`.c-button`)
+- **Anatomy:** black tab (`::before`, `position: absolute; inset: 0; background: #000000; z-index: 0`), lime wipe (`::after`, `position: absolute; inset: 0; background: var(--accent); transform: translateY(-102%); z-index: 1`), label `<span>` (`position: relative; z-index: 2`).
 
-- **Variants:** default, `-thicker` (border-width: 3px), `-dark-hover` (inverts to black-on-white on hover).
-- **Sizes:** font-size is set per-instance via `c-` components; the base is `2.1875rem`. Hero CTAs are `6.5 vw` FR, socials are `2.1875rem`, project-year circles use `1rem`.
-- **Anatomy:** uppercase label, `border: 2px solid currentColor`, `border-radius: 999em` (full pill), `line-height: 0.7`, `padding: 0.22em 0.3em 0 0.3em` — i.e. the label is vertically centred, the pill is just slightly taller than the text.
-- **States:** default (transparent fill, white border), hover/focus (color `#D3FD50`, no fill change for the default variant; for `-dark-hover` it fills black and turns the text white), focus ring is implicit (no custom ring drawn).
-- **Default vs. `-thicker`:** the only difference is the border-width (2px vs 3px). Used on the homepage CTAs ("Projets", "Agence") which need the heavier stroke to read at 6.5 vw size.
-- **Native `<button>` vs `<a>`:** the same class is used on `<button>` and `<a>` — no native reset, both are `display: inline-block`. The footer `c-footer_top-btn` and the socials are `<a>`; the menu burger and the video-modal close are `<button>`.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | black tab | `#FFFFFF` | none | `::after` `translateY(-102%)` | `transform var(--dur-micro) var(--ease-out-cubic)` |
+| Hover | lime fills from the top | `--on-accent` | none | `::after` `translateY(0)` | 150ms (observed) |
+| Focus-visible | as hover | `--on-accent` | `outline: 3px solid #FFFFFF; outline-offset: -6px` (inset, spec) | `::after` `translateY(0)` | — |
+| Active / pressed | lime | `--on-accent` | none | label `translateY(1px)` | — |
+| Hidden (`html.hide-quicknav`) | — | — | — | whole link `translateY(-100%)` | `var(--dur-medium) var(--ease-out-cubic)` |
 
-### Socials (`.c-socials`)
+### Menu button (`.c-header_menu-btn`)
 
-A flex row of pill buttons labelled `FB`, `IG`, `IN`, `BE` (Facebook, Instagram, LinkedIn, Behance). Each is a `c-button` (so it has the same pill border) at `font-size: 2.1875rem` (`35 px`), `border-radius: 999em`. Margins `0 0.1875rem` between items. They sit in the menu footer and (in the smaller variant) in the page footer.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | `#000000` | `#FFFFFF` (label + burger) | none | none | `color var(--dur-micro)` |
+| Hover | `#000000` | `--accent` | none | burger lower line `translateX(-0.5rem)` (spec) | `var(--dur-micro) var(--ease-out-cubic)` |
+| Focus-visible | `#000000` | `--accent` | `outline: var(--focus-ring); outline-offset: -4px` | none | — |
+| Active / pressed | `--accent` | `--on-accent` | none | none | — |
+| Open (`aria-expanded="true"`) | `#000000` | `#FFFFFF`; label text swaps to copy `menu.buttonOpen` | none | none | — |
 
-- **Anatomy:** `<ul class="c-socials">` of `<li class="c-socials_item">` with an `<a class="c-button c-socials_link">` inside. The `c-button` border is 2 px solid currentColor. The label is uppercase, with a `u-screen-reader-text` span holding the long name (e.g. "Facebook") and an `aria-hidden="true"` span holding the short label (`FB`).
-- **Position in DOM:** on the homepage the socials only appear inside the `.c-menu_footer` (the menu is not open by default). On `/contact` and the other interior pages the socials also appear in the `.c-footer_socials` and inside `.c-contact_socials_list` (with `font-size: 5vw` / `3.75 rem` / `10vw` depending on aspect ratio).
-- **Spacing:** margin `0 0.1875 rem` (3 px) between items. `border-radius: 999em` makes them stadium-shaped.
+### Menu link (`.c-menu_main-nav_link`)
 
-### Text-lines (`.c-text-lines`)
+- **Anatomy:** `display: block; position: relative; overflow: hidden; font-size: var(--fs-menu); line-height: var(--lh-menu); padding: 0.2em var(--gutter) 0; text-transform: uppercase; text-align: center; color: #FFFFFF; text-decoration: none`. Children: `.c-menu_main-nav_label` (the visible label), `.c-menu_main-nav_overlay` (`position: absolute; inset: 0; overflow: hidden; transform: translateY(101%)`) → `.c-menu_main-nav_overlay_inner` (`position: absolute; inset: 0; background: var(--accent); color: var(--on-accent); padding-top: 0.2em; transform: translateY(-101%)`) → `.c-menu_marquee` (`display: flex; width: max-content; animation: mainNavLoop 10s linear infinite`) with two identical `.c-menu_marquee_group` (`display: flex; align-items: center; gap: 0.3em; padding-right: 0.3em`). Each group: pill image, label, pill image, label. Per item `animation-delay: -2s, -4s, -6s, -8s` (observed).
+- **Pill image (`.c-pill-image`):** `display: inline-block; width: 2em; height: 0.714em; border-radius: var(--radius-pill); background: <recipe pill.n>` (Substitution plan). On the Contact link the two pills are replaced by heart SVGs (`width: 1em; height: 0.714em`).
+- **Direction-aware hover (pointer: fine only):** see Behavior → Menu link hover. Overlay and inner slide with opposite signs so the lime band appears to wipe across a static marquee.
 
-A reusable text-reveal pattern used by the H1 punchline and the layered punchline. Each line is wrapped in `.c-text-lines_item > .c-text-lines_item_outer > .c-text-lines_item_inner`. The `inner` span starts at `transform: translate3d(0, -120%, 0)` and slides to `0` over `0.9 s` `cubic-bezier(0.23, 1, 0.32, 1)` (a strong ease-out) once the parent gains `is-inview`. Staggered by `0.135 s` per line (CSS `:nth-child(2) → 0.135s`, `nth-child(3) → 0.27s`, etc., up to 5 lines). The `outer` has `overflow: hidden` to clip the inner during the slide. Set up at runtime by the `TextLines` JS module using GSAP's `SplitText` (`type: "lines"`, `linesClass: "c-text-lines_item"`).
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | transparent | `#FFFFFF` | item hairline `--border` | overlay `translateY(±101%)`, inner `translateY(∓101%)` | `transform var(--dur-small) var(--ease-power2-out)` |
+| Hover | lime band fills the row | `--on-accent` (marquee) | hairline | overlay `0`, inner `0` | 300ms (observed `HOVER_DURATION`) |
+| Focus-visible | as hover (enter from top) | `--on-accent` | `outline: 3px solid #FFFFFF; outline-offset: -3px` | overlay `0`, inner `0` | — |
+| Active / pressed | lime | `--on-accent` | hairline | marquee pauses (`animation-play-state: paused`) | — |
+| Entering (menu opening) | — | — | — | li `perspective(80vw) rotateX(90deg)` → `rotateX(0)` | 600ms `--ease-out-cubic`, delays 300/360/420/480ms (observed) |
 
-- **Negative-margin trick:** each `.c-text-lines_item` has `padding-top: 0.2em, margin-top: -0.2em` — the negative margin compensates for the line-height slack, so the line-height is preserved visually while the `outer` can still clip overflow. The `inner` repeats the padding/margin on top of itself to maintain the same line-box metrics.
-- **The `-allow-overflow` variant:** some lines need a child element (the canvas monitor, the lime circle) that must not be clipped by the `outer`'s `overflow: hidden`. Those lines get `class="c-text-lines_item -allow-overflow"` which sets `overflow: visible`.
-- **The `is-inview` trigger:** Locomotive Scroll adds `data-scroll` and toggles `is-inview` based on the element's intersection with the viewport. The CSS only animates the `inner` when the parent has both `is-ready` and `is-inview`.
-- **Stagger math:** the delay is `0.135 s` per child. The full hero H1 (3 lines) takes `0 + 0.135 + 0.27 = 0.405 s` from when `is-ready` is added to the last line being mid-flight, plus the 900 ms slide → total ≈ 1.3 s for the whole hero reveal.
+### Menu close (`.c-menu_close`)
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | transparent | stroke `#FFFFFF` | none | `translateX(0)` after open | `transform var(--dur-small) var(--ease-out-cubic)` |
+| Hover | transparent | stroke `--accent` (observed) | none | `rotate(90deg)` (spec) | `var(--dur-small)` |
+| Focus-visible | transparent | stroke `--accent` | `outline: var(--focus-ring); outline-offset: -8px` | none | — |
+| Active / pressed | transparent | stroke `--accent` | none | `scale(0.95)` | — |
+| Closed menu | — | — | — | `translateX(100%)` | — |
+
+### Social pill (`.c-socials_link`)
+
+- **Anatomy:** `.c-button` at `font-size: var(--fs-social)`, `margin: 0 0.1875rem` (observed 3px); label is a two-letter abbreviation in an `aria-hidden` span plus the full network name in a `.u-sr` span. States as `.c-button`.
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | transparent | `#FFFFFF` | `2px solid currentColor` | none | `color var(--dur-micro)` |
+| Hover | transparent | `--accent` | lime | none | 150ms |
+| Focus-visible | transparent | `--accent` | lime + `outline: var(--focus-ring); outline-offset: var(--focus-offset)` | none | — |
+| Active / pressed | `--accent` | `--on-accent` | lime | none | — |
+| Disabled / current | n/a | n/a | n/a | n/a | n/a |
+
+### Monitor (`.c-home_monitor`)
+
+- **Anatomy:** inline `<canvas>` inside H1 line 2.
+- **Size:** `display: inline-block; width: 1.66em; height: 0.73em; vertical-align: 0.04em; margin: 0 0.12em` (size observed; vertical-align and margin spec); at 1440 ≈ 227 × 99px. Canvas backing size = CSS size × `devicePixelRatio` (capped at 2).
+- **Appearance:** film frame cropped "object-fit: cover", clipped to a stadium (corner radius = height / 2). No border.
+- **Motion:** `monitorAppear` 900ms `--ease-out-quart` 500ms delay on `html.is-loaded` (observed).
+
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Before load | — | — | — | `translateY(-50%)`, `opacity: 0` | — |
+| Default (loaded) | live film | — | none | `translateY(0)`, `opacity: 1` | keyframes `monitorAppear` |
+| Hover / Focus / Active | not interactive | — | — | — | — |
+| Menu open | film paused (last frame kept) | — | — | — | — |
+| Reduced motion | static single frame | — | — | no appear motion | — |
 
 ### Circle (`.c-circle`)
 
-A single SVG `<ellipse>` drawn with GSAP `DrawSVGPlugin`. JS module `Circle` renders the SVG, then runs a tween from `drawSVG: "200% 200%"` to `drawSVG: "100%"` over 2 s `power2.inOut`, then a looping ping-pong (`repeat: -1`, `repeatDelay: 2s`, `delay: 2s`) that mirrors the SVG horizontally and re-draws. On the homepage the circle wraps the word "créativité" in the H1, with `stroke: #D3FD50`, `stroke-width: 2`, `fill: transparent`. The geometry is computed from `el.getBoundingClientRect()` on resize.
+- **Anatomy:** `<mark class="c-circle">` `position: relative; display: inline-block; background: none; color: inherit` → `.c-circle_word` (the word) + `<svg class="c-circle_svg">` `position: absolute; left: -0.12em; right: -0.12em; top: -0.02em; bottom: -0.16em; width: calc(100% + 0.24em); height: calc(100% + 0.18em); overflow: visible; pointer-events: none` (offsets spec).
+- **Stroke:** `ellipse { fill: none; stroke: var(--accent); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; }` (observed colour/width; `pathLength="1"` dash technique is the build's stand-in for DrawSVGPlugin).
+- **Motion:** `html.is-ready .c-circle_svg ellipse { animation: circleLoop 8s linear 750ms infinite; }` and `html.is-ready .c-circle_svg { animation: circleFlip 16s step-end 750ms infinite; }` (observed 2s draw, 2s holds, mirrored redraw, 750ms start offset).
 
-- **SVG generation:** `addSVG()` injects `<svg viewBox="0 0 W H"><ellipse cx="W/2" cy="H/2" rx="W/2 - 2" ry="H/2 - 2"/></svg>` — the `2` is the `WIDTH` constant that doubles as the stroke width, so the ellipse is inset by one stroke on each side and remains fully visible inside its container.
-- **Intro animation:** `gsapWithCSS.fromTo(svg.children[0], { drawSVG: "200% 200%" }, { duration: 2, ease: "power2.inOut", drawSVG: "100%" })`. After it completes the `onComplete` builds a new ping-pong timeline: `loop.set(svg, { scaleY: 1, scaleX: -1 })` → `loop.to(svg.children[0], { drawSVG: "200% 200%", duration: 2, ease: "power2.inOut" })` → `loop.set(svg, { scaleY: 1, scaleX: 1 })` → `loop.to(svg.children[0], { drawSVG: "100%", duration: 2, ease: "power2.inOut" })`. The `repeat: -1, repeatDelay: 2, delay: 2` make the loop feel deliberate, not frantic.
-- **Why mirror the SVG:** drawing a closed ellipse from `0% → 100%` would draw half of it, but `DrawSVGPlugin` traces the path in both directions when the start and end percentages differ. Going `200% 200% → 100%` traces a full lap, then a horizontal mirror + a second full lap = the lime loop "breathes" around the word.
-- **Initial state:** the `mark` element wraps the word in HTML; the inline SVG has `style="stroke-dashoffset: -870.397; stroke-dasharray: 1120.67px, 435.449px;"` set server-side (these values pre-compute the start of the DrawSVG trace for a 758×118.5 viewBox).
-
-### Home monitor (`.c-home_monitor`)
-
-A `<canvas>` placed inline inside the H1 punchline, between "qui" and "génère". The `Monitor` JS module draws the live `<video>` from the hero into the canvas every `requestAnimationFrame` frame, then composites a `roundRect` clip with `globalCompositeOperation = "destination-in"`, producing a stadium-shaped video thumbnail. The canvas fades and slides in via CSS keyframe `monitorAppear` (`translate3d(0, -50%, 0)` → `0`, `opacity 0 → 1`, 900 ms `cubic-bezier(0.165, 0.84, 0.44, 1)`, delay 500 ms) once `html.is-loaded`.
-
-- **Canvas size:** the canvas is `display: inline-block, width: 1.66em, height: 0.73em` in CSS (relative to the H1's `9.5 vw` font-size → roughly `227 × 99 px` at 1440 × 900). On resize, `compute()` re-reads `getBoundingClientRect()` and sets `canvas.width / .height` to the actual size.
-- **Video source:** `this.video = this.$("source", document.body)[0]` — the JS looks for the FIRST `<source>` element on the body, which is the `<source>` inside the hero `<video>` tag. The video's intrinsic aspect ratio is `videoWidth / videoHeight`.
-- **Object-fit math:**
-  - If `ctxRatio > videoRatio` (canvas is wider than video), the video is letterboxed vertically: `ctx.drawImage(video, 0, -(canvas.width * (1/videoRatio) - canvas.height) / 2, canvas.width, canvas.width * (1/videoRatio))`.
-  - Else the video is letterboxed horizontally: `ctx.drawImage(video, -(canvas.height * videoRatio - canvas.width) / 2, 0, canvas.height * videoRatio, canvas.height)`.
-- **Clip:** `ctx.globalCompositeOperation = "destination-in"; ctx.roundRect(0, 0, w, h, h/2).fill(); ctx.globalCompositeOperation = "source-over"` — the `destination-in` keeps only the part of the source that overlaps the destination, so the visible canvas is the intersection of the video frame and the rounded rectangle. The `h/2` radius makes the corners fully rounded, so the result is a stadium.
-- **Polyfill:** `CanvasRenderingContext2D.prototype.roundRect` is added at the top of `app.js` (lines 14232-14244) for browsers that don't yet ship it natively.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Before ready | none | word white | ellipse hidden (`dashoffset: 1`) | — | — |
+| Drawing | none | white | ellipse draws 0 → 100 % over 2s | `scaleX(1)` | `--ease-power2-inout` inside keyframes |
+| Holding | none | white | full ellipse | — | 2s |
+| Mirrored cycle | none | white | erases and redraws | svg `scaleX(-1)` | step at cycle boundary |
+| Reduced motion | none | white | full ellipse drawn, static (`dashoffset: 0`, no animation) | none | — |
 
 ### Clock (`.c-clock`)
 
-A flex row with a `#globe` icon and a label like `MONTREAL_16:02:40`. The icon is sized `1.5em × 1.5em`, the text sits in an uppercase `Lausanne` span. The `Time` JS module updates the inner `<span data-module-time>` every 250 ms via `Intl.DateTimeFormat({ timeZone: "America/Toronto", hourCycle: "h24" })`. Two instances are rendered on the homepage: one in the menu footer, one in the home content. The home instance is hidden on `≤999 px`.
+- **Anatomy:** `display: inline-flex; align-items: center; font-size: var(--fs-clock); line-height: 1; text-transform: uppercase; font-variant-numeric: tabular-nums; margin: 0` → globe SVG (`1.5em`, `margin-right: 1em`) + `.c-clock_city` (copy `clock.city`, followed by `_`) + `<time class="c-clock_time" data-clock>` (`HH:MM:SS`, 24h).
+- **Size:** `--fs-clock` 1rem, 1.25rem at `(min-width: 1400px)` (observed).
 
-- **Time format:** `hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h24"`, in the `America/Toronto` timezone (Montréal is on Eastern Time). The format produces `HH:MM:SS` 24-hour strings.
-- **Interval:** 250 ms (so the seconds tick is visible — a 1000 ms interval would only update once per second, which feels sluggish).
-- **Globe icon:** the `#globe` symbol from the sprite, filled with `currentColor` (no stroke), 24×24 viewBox. The CSS sizes it to `1.5em × 1.5em` and gives it `margin-right: 1em` so the label sits next to it.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | none | `--text-primary` | none | none | — |
+| Updating | none | digits change every 250ms tick (only when the string changes) | none | none | none (no animation on digits) |
+| Hover / Focus / Active | not interactive | — | — | — | — |
+| Hidden | `(max-width: 999px)` home + footer instances `display: none` | — | — | — | — |
+| Light theme | none | `#000000` | none | none | `color 0.3s` |
 
-### Background video (`.c-home_background`)
+### Project row (`.c-row`, from observed `.c-team_row`)
 
-A `position: fixed` `figure` that fills the viewport with the hero video. The figure has `background-image: url(poster)` plus a child `<video src="..." muted playsinline loop poster="...">`. The figure starts at `transform: scale3d(1.5, 1.5, 1)` and animates to `1, 1, 1` over 900 ms `cubic-bezier(0.165, 0.84, 0.44, 1)` once `is-loaded`. The video source is the Vimeo progressive MP4 (`https://player.vimeo.com/progressive_redirect/playback/1119600858/rendition/1080p/file.mp4?...`). On the homepage this is paused when the menu opens and resumed 750 ms after page load.
+- **Anatomy:** `<a class="c-row">` `position: relative; display: grid; grid-template-columns: calc(var(--col) * 2 + 1.25rem) 1fr calc(var(--col) * 4 + 2.5rem) calc(var(--col) * 2 + 1.25rem); align-items: baseline; gap: var(--space-1); padding: var(--space-1) var(--gutter); border-bottom: 1px solid var(--border); color: inherit; text-decoration: none; text-transform: uppercase; overflow: hidden`.
+  - `::before` lime wipe: `content: ""; position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top center; z-index: 0` (observed).
+  - Children `position: relative; z-index: 1`: `.c-row_index` (`--fs-label`, `--text-secondary`), `.c-row_name` (`--fs-row`, line-height 1, optical `::before` 0.023em), `.c-row_tag` (`--fs-label`), `.c-row_year` (`--fs-label`, `justify-self: end`, with `.c-dot` = `display: inline-block; width: 0.65em; height: 0.65em; border-radius: 50%; background: currentColor; margin-right: 0.3em; vertical-align: 0.05em`).
 
-- **Layering:** the figure is `z-index: 10` (above the dark `body` background). The home content (`.c-home_content`) is `z-index: 20` (above the figure). The header is `z-index: 900`, the loader is `z-index: 850`, the menu is `z-index: 800`, and the video modal is `z-index: 1000`.
-- **Video attributes:** `muted=""` (autoplay requires muted in modern browsers), `playsinline=""` (iOS no-fullscreen-on-play), `loop=""` (continuous), `data-monitor="source"` (so the `Monitor` module can find it), `data-home="video"`.
-- **Poster:** the same poster is used as both the `<video poster>` attribute and the `background-image` of the figure, so the static frame shows before the video starts.
-- **Background shorthand:** the inline style is `background-image: url('...'); background-size: cover; background-position: center center;` — the figure covers the viewport regardless of the video's aspect ratio.
-
-### Video modal (`.c-video-modal`)
-
-A fixed, full-screen overlay used to play case-study videos. The `c-video-modal_bg` is `#1D1D1D` at `opacity 0.95`, animated in with `transform: scale3d(1, 0, 1) → scale3d(1, 1, 1)` from `top center` over 600 ms. The `c-video-modal_inner` is a `16:9` (`padding-bottom: 56%`) black box, `opacity 0 → 1` over 1 s with 600 ms delay. The `c-video-modal_close` is a small uppercase "Fermer" button, top-right, slides in from `translateY(-100%)`. The JS module `VideoModal` detects the host (`youtube` / `vimeo` / `mp4`) and injects either an `<iframe>` (YouTube or Vimeo with `?autoplay=1&loop=1&autopause=0`) or a `<video controls autoplay>`. Closes via the close button or Escape.
-
-- **Width:** `c-video-modal_content` is `width: 80%` desktop / `90%` on `≤1199 px`. The 16:9 aspect is enforced by the `padding-bottom: 56%` on the `inner` div.
-- **Open delay:** the JS waits 500 ms (`appendDelay`) before injecting the iframe so the open animation has time to start. The iframe's `?autoplay=1` makes it start playing as soon as it loads.
-- **Close timing:** the iframe is destroyed 250 ms (`emptyTimeout`) after the close click so the closing animation is visible.
-- **Escape key:** `document.addEventListener("keyup", this.closeBind)` listens for the Escape key and calls `close()`.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | `--bg-base` (white in light theme) | `--text-primary` | bottom `--border` | `::before scaleY(0)` | `transform var(--dur-small) var(--ease-out-cubic)` |
+| Hover | lime wipes down from the top | `--on-accent` (all children, including index) | bottom `--border` | `::before scaleY(1)` | 300ms (observed) |
+| Focus-visible | as hover | `--on-accent` | `outline: 3px solid #000000; outline-offset: -3px` | `scaleY(1)` | — |
+| Active / pressed | lime | `--on-accent` | — | name `translateX(0.2em)` (spec) | `var(--dur-micro)` |
+| Disabled / current | n/a | n/a | n/a | n/a | n/a |
 
 ### Banner (`.c-banner`)
 
-A full-width, lime (`#D3FD50`) `transform: rotate(-5deg)` marquee used as a case-study CTA. The text is uppercase `font-size: 11vw`, line-height 0.75, padded 120 vw wide. The inner content is duplicated and the marquee (`@keyframes bannerInner`, `5 s linear infinite`) slides the inner `transform: translate3d(0, 0) → translate3d(-100%, 0)`. Under `html[data-scroll-direction=up]` the banner flips to `rotate(5deg)`. On hover a white wipe (`:before` `scale3d(1, 0, 1) → 1`) reveals underneath the lime.
+- **Anatomy:** `<a class="c-banner">` `display: block; position: relative; width: 120vw; margin-left: -10vw; background: var(--accent); color: var(--on-accent); font-size: var(--fs-banner); line-height: 0.75; text-transform: uppercase; text-decoration: none; padding: 0.2em 0 0.05em; transform: rotate(-5deg); overflow: hidden` (observed width, margin, rotation). `::before` white wipe: `position: absolute; inset: 0; background: #FFFFFF; transform: scaleY(0); transform-origin: bottom center`. `.c-banner_track` `display: flex; width: max-content; position: relative; z-index: 1; animation: bannerInner 5s linear infinite` holding two identical `.c-banner_inner` (`display: flex; flex-shrink: 0; gap: 0.3em; padding-right: 0.3em`).
+- **Note:** the observed CSS animates each `.c-banner_inner` by `-100%`; the build animates the track by `-50%` (one inner width), which is the same visual loop with less markup.
 
-- **Skew/rotation:** `transform: rotate(-5deg)` tilts the whole banner counter-clockwise by 5°. The width is `120vw` and the left margin is `-10vw` so the banner extends past both viewport edges even when rotated.
-- **Marquee:** the `c-banner_inner` is duplicated, `display: flex, flex-shrink: 0`, animated with `bannerInner 5s linear infinite`. Each iteration slides the inner by `-100%`, so the second copy seamlessly takes the place of the first.
-- **Scroll-direction reactivity:** the `[data-scroll-direction]` attribute is set by the Locomotive `Scroll` module on every scroll. When the user scrolls up, the banner tilts to `+5deg` (clockwise), giving a "windshield-wiper" feel.
-- **Hover:** the `::before` is a white panel `transform: scale3d(1, 0, 1)` with `transform-origin: bottom center`, which expands to `scale3d(1, 1, 1)` on `:hover / :focus` over 200 ms. So the white reveals from the bottom of the banner under the lime text.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default (scrolling down) | `--accent` | `--on-accent` | none | `rotate(-5deg)` | `transform var(--dur-medium) var(--ease-out-cubic)` |
+| Scrolling up (`html[data-scroll-direction="up"]`) | `--accent` | `--on-accent` | none | `rotate(5deg)` | same |
+| Hover | white wipes up from the bottom | `--on-accent` | none | `::before scaleY(1)` | 200ms (observed) |
+| Focus-visible | as hover | `--on-accent` | `outline: var(--focus-ring); outline-offset: 6px` | — | — |
+| Active / pressed | `#FFFFFF` | `--on-accent` | none | track `animation-play-state: paused` | — |
 
-### Team row (`.c-team_row`)
+### Footer back-to-top (`.c-footer_top-btn`) and legal links
 
-A list row that wipes lime on hover. The `::before` pseudo-element is `#D3FD50`, `transform: scale3d(1, 0, 1)` (origin top), and goes to `scale3d(1, 1, 1)` over 300 ms. Text is uppercased `Lausanne`, member name at `2.5 rem` desktop / `16 px` mobile. Member photo reveal on hover is two layered `translate3d(-100%, 0)` and `translate3d(100%, 0)` animations on the wrapper / image (300 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, keyframes `showTeamListImageWrapper` / `showTeamListImage`).
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Default | none | `#FFFFFF` | none | arrow `translateY(0)` | `color var(--dur-micro)` |
+| Hover | none | `--accent` | none | arrow `translateY(-0.2em)` (spec) | 150ms |
+| Focus-visible | none | `--accent` | `outline: var(--focus-ring); outline-offset: var(--focus-offset)` | — | — |
+| Active / pressed | none | `--accent` | none | arrow `translateY(-0.4em)` | — |
+| Disabled / current | n/a | n/a | n/a | n/a | n/a |
 
-- **Color flip:** when the lime wipe covers the row, the text colour flips from `currentColor` to `#000000` so it stays legible over the lime.
-- **Position label:** `c-team_row_position` is uppercase `1.875 rem` desktop, but on `≤699 px` it shrinks to `10 px` and becomes lime (`#D3FD50`) — i.e. a small lime label rather than a body label.
-- **Name size:** `c-team_row_name` is `2.5 rem` desktop / `16 px` mobile, with `line-height: 1` and `padding-top/bottom: 0.625 rem`. The `::before` `margin-top: 0.023em` rule creates the "optical baseline" trick used throughout the site.
-- **Visual reveal:** the `c-team_list_visuals_outer` is positioned absolutely above the list. On `.is-active` it slides in from `translate3d(-101%, 0, 0) → translate3d(0, 0, 0)` (the outer wipes in from the left), and the inner image wipes in from the right via `showTeamListImage`. The two halves meet in the middle, which is a classic editorial transition.
+### Video modal (`.c-video-modal`)
 
-### Video thumb (`.c-video-featured`)
-
-A `16:9` block with a central 56.25 vw circular video thumb (`border-radius: 100%`). On hover, the circle expands to fill the block (`width/height: 100%`, `border-radius: 0`, 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`). The internal `<video>` plays on hover via the `VideoThumb` module.
-
-- **Head bar:** the `c-video-featured_head` is a flex row across the top of the block with a title (e.g. case-study name) and a subtitle (e.g. "iA — Brand identity"). Both are `1.875 rem` desktop / `1.25 rem` mobile, uppercase. The subtitle is prefixed with `_` (`subtitle:before { content: "_" }`) — a K72 typographic tic.
-- **Square aspect on portrait screens:** `padding-bottom: 100%` instead of `56.25%` on `max-aspect-ratio: 1/1` — so the block becomes square on phones.
-- **Hover state:** `-hover` is added by the `VideoThumb` module on `mouseenter / focus` of the button. The `transition-property: width, height, border-radius` means the morphing is hardware-accelerated (only the listed properties animate, no layout thrash).
-
-### Other notable components
-
-- **Custom scrollbar** (`.c-scrollbar`): 11 px wide, 7 px thumb, `border-radius: 10px`, hidden until `has-scroll-scrolling` or hover, then `opacity: 1`. On `data-template=case-study-list` / `case-study-details` the thumb turns lime. Implemented by Locomotive Scroll (the custom scrollbar is a Locomotive CSS pattern, not a browser-native scrollbar).
-- **Elastic list** (`.c-elastic-list`): a sticky scroll-list where each row expands to a 16:9 image; the `outer` gets `border-radius: 0 → 2.5 rem` on hover over 300 ms; the row's height transition uses `will-change: height`. The `ElasticList` module (`js/app.js:8871`) measures `getBoundingClientRect()` of the first thumb, finds how many items per row, then on each scroll uses Locomotive's `progress` value to drive `gsapWithCSS.set(outer, { height: max(MIN_HEIGHT=20, thumbBCR.height * (1 - scaleY)) })` and `set(inner, { y: -thumbBCR.height / 2 * scaleY, force3D: true })`. Disabled when Locomotive is off (no `has-scroll-smooth` class) so it doesn't break touch/mobile.
-- **Image gallery** (`.c-image-gallery`): Swiper-driven carousel with `EffectCreative` (`prev: { translate: ["-10%", 0, 0] }, next: { translate: ["100%", 0, 0] }`, `loop: true`, `speed: 500`, single `slidesPerView`). Click advances to next slide; a 15 vw `c-image-gallery_cursor` SVG follows the pointer (`mix-blend-mode: difference`, `stroke: #FFFFFF`, scaled by 1 on default and `scaleX(-1)` on `.-rotate`) on hover-capable devices. Hidden via `display: none` on `hover: none` devices.
-- **Caption gallery** (`.c-caption-gallery`): sibling to the image gallery — same custom cursor pattern. The slide is `width: 10/20 of (100vw - 13.125rem) + 6.25rem` desktop / `75%` mobile, with a left-side index column (`width: 40% / 25%`) and right-side caption text (`60% / 75%`).
-- **Work thumb** (`.c-work-thumb`): case-study card with a black overlay wipe (`opacity 0 → 0.2` over 200 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`) on link hover plus `transform: scale3d(1.05, 1.05, 1)` on the image over 300 ms. The content is `visibility: hidden` on `hover: hover` devices (the title is rendered as an overlay; on touch it's stacked below the image).
-- **Preview bar** (`.c-preview-bar`): fixed top bar (z-index 600) used on case-study pages; slides in from `translate3d(0, -100%, 0)`, contains title/subtitle/tag with a yellow lime wipe under each field animated by `previewBarUpdateField` (`scale3d(1, 1, 1) → scale3d(1, 0, 1)`, 300 ms). Hidden on `hover: none` devices. Driven by the `PreviewList` module that listens for `mouseenter / focus` on each item and calls `PreviewBar.show()` / `updateContent()`.
-- **CTA slides** (`.c-cta-slides`): full-viewport `100vh` slide items with a sticky-area of `200vh` per item (a scroll-pinned carousel of large rounded images with bottom corners un-rounded, used for case-study CTAs on the homepage and inner pages). Background is white, links are uppercase `font-size: 1.25 rem` with lime hover.
-- **Block image** (`.c-block-image`): generic 100 %-width media block. `.-rounded` variant: `border-radius: 3.5rem, overflow: hidden`. `.-padded` variant: `width: calc((100vw - 13.125rem) * 14/20 + 8.125rem)`, `margin: auto`, narrowing to 80 % then to `calc(100vw - 5rem)` on `≤699 px`.
-- **Block text** (`.c-block-text`): `width: calc((100vw - 13.125rem) * 16/20 + 9.375rem)`, `text-indent: calc((100vw - 13.125rem) * 5/20 + 3.125rem)` — a long-line pull quote with a heavy text-indent, typical editorial treatment.
-- **Audio sample** (`.c-audio-sample`): play/pause button (`font-size: 7vw`, absolute-centred) with a 3-bar EQ spinner (`@keyframes audioSamplePulse`, 600 ms, 3 bars with delays `-0.12 / -0.24 / -0.36 s`). The white `::after` of the button (`z-index: -1`) provides the disc background.
-- **About hero** (`.c-about-hero`): top-padded `55vh` intro (`50vw` on `max-aspect-ratio: 1/1`). A 37.5 % width block with em-underlined text, a 25 %-width portrait that wipes in from the left/right (`translate3d(-101%, 0, 0) → translate3d(101%, 0, 0)`, 900 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, delay 300 ms). The portrait `c-about-hero_visual_outer` is `border-radius: 1.25rem, overflow: hidden`. The `AboutHero` JS module crossfades the inner images on scroll progress when Locomotive is on, otherwise it auto-rotates them every 1 s.
-- **Project summary** (`.c-project-summary`): a large 13-of-20 column content block with a tiny 1-of-20 column visual on the left that wipes in from `translate3d(-105%, 0, 0)` and uses `mix-blend-mode: difference` so the white text punches through. The punchline text is `text-transform: uppercase`, `line-height: 0.886`, and the visual is wrapped in `c-project-summary_visual_outer` with `border-radius: 3.5rem` desktop / `1.875rem` mobile.
-- **Layered punchline** (`.c-layered-punchline`): a sticky-stack text image composition used on the case-study detail pages. `font-size: 9vw` desktop / `11vw` portrait, with even lines right-aligned, all wrapped in `overflow: hidden` and `transform: translate3d(0, 100%, 0) → 0` (line stagger `0.12 / 0.24 / 0.36 / 0.48 s`). The image stack `c-layered-punchline_image` is `100vh × 66.666vh` with `border-radius: 0` when in-view.
-- **Fancy gallery** (`.c-fancy-gallery`): a 9-of-20 small-image column on the left and a 12-of-20 large-image column on the right (with a `border-top-left-radius: 3.5rem, border-bottom-left-radius: 3.5rem` mask), separated by `-3/20` margin. The large image has `margin-top: -2.5rem, margin-bottom: -2.5rem` to bleed past its container.
-- **Stack** (`.c-stack`): the pinterest-like sticky image stack. Each `c-stack_item` has a `c-stack_visual` with `padding-bottom: 60.6 %` (5:3 aspect) and `margin-bottom: 5rem` (2.5 rem on mobile). The JS module scales each visual by `1 - 0.025 * i` and offsets by `y: 10 * i` for the cascading look.
-- **Accordion** (`Accordion.js` + `AccordionDetails.js`): the legacy `Accordion` class is a simple one-class-winner accordion that uses a custom `slideUp` / `slideDown` helper (`js/app.js:13691`) which animates `height + margin + padding + overflow` over 500 ms via inline styles. The newer `AccordionDetails` class is a native `<details>` enhancer that uses the **Web Animations API** (`el.animate({ height: [startHeight, endHeight] }, { duration: 300, easing: "cubic-bezier(0.33, 1, 0.68, 1)" })`) — when `prefers-reduced-motion: reduce` matches, duration is forced to 0. Open class is `is-active`. Single-mode is supported via the `data-accordion-single` attribute.
-- **Footer** (`.c-footer`): `background-color: #000000`, `color: #FFFFFF`, `padding: 0.625rem`, `min-height: 62vh` on `min-aspect-ratio: 1/1`. `c-footer_head` is `display: flex, justify-content: space-between, align-items: center` at `font-size: 5vw` landscape; the body of the footer is the `c-footer_foot` 3-column grid (`[legals] [clock] [back-to-top]`), with the legal links `text-transform: uppercase`, `c-footer_legals_link` lime on hover, and the "back to top" button uppercase at `font-size: 1.25 rem`.
-- **Dot** (`.c-dot`): a single 0.875 rem black circle used as a separator dot in the project year (`c-project_year span::before` shows a `⬤` filled circle at 65 % size).
-- **Accordion icon** (`.c-accordion_icon`): a 0.5625 rem `+` cross that rotates to an `×` when active (`transform: translateX(-50%) scaleY(0)` on the vertical bar), 300 ms.
-- **Blockquote** (`.c-blockquote`): a `c-blockquote_content` at `font-size: 2.25 rem` / `3.5 rem ≥1000 px`, `line-height: 1`, prefixed with a 35 px `#quote-fr` SVG icon (rotated 0° or 180° on `.-rotate`).
-- **FAQ** (`.c-faq`): `display: flex, flex-direction: column, gap: 1.875 rem`, with a `c-faq_title` at `1.625 rem` / `2.25 rem ≥1000 px`, uppercase, weight 600, `text-wrap: balance`.
-- **Utils / anim helpers**:
-  - `.u-anim` — adds a default 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)` reveal on `is-ready`.
-  - `.u-anim.-delay-1` … `.-delay-20` — same reveal with delays of 0.1 s to 2.0 s (CSS-authored manually; 20 variants).
-  - `.u-anim-scroll` — same but triggered on `.is-inview` (Locomotive Scroll class).
-  - `.u-anim-scroll.-reverse` — slides from below instead of above.
-  - `.u-indent` — adds the standard `text-indent: calc((100vw - 13.125rem) * 5/20 + 3.125rem)` (cascades through `c-project-summary_text p`).
-  - `.u-z-index-2`, `.u-screen-reader-text` — standard utilities.
-  - `.u-2\:1` / `.u-4\:3` / `.u-16\:9` — aspect-ratio paddings (`::before` `padding-bottom: 50% / 75% / 56.25%`) for use with `.o-ratio`.
-  - `.u-1\/1` … `.u-5\/5`, `.u-1\/6` … `.u-4\/6` — explicit width utilities for the 5-column and 6-column layout helpers.
-- **Article WYSIWYG** (`.o-article-wysiwyg`): the long-form text container for blog posts. `width: 100%` mobile, `width: calc((100vw - 13.125rem) * 10/20 + 6.25rem)` desktop. H2 is `1.625 rem` / `2.1875 rem ≥1000 px`, `font-weight: 600`, `text-transform: uppercase`. H3 is `1.375 rem`, `font-weight: 600`, `text-transform: uppercase`. `text-wrap: balance` on every heading. `<a>` is underlined, `<li>` is `padding-left: 0.5em, line-height: 1.1 !important`. Tables get zebra-striping via `tr:nth-child(odd) { background-color: #f2f2f2 }`.
-- **Article image** (`.o-article-img`): full-width responsive media within an article. `.-full` variant is `100% + 1.25 rem` wide (bleeds 10 px past the gutter) and uses `aspect-ratio: 1440/830` (no radius). `.-small` is `10/20 + 6.25 rem`; `.-large` is `14/20 + 8.75 rem`. The image has `border-radius: 50 px` and `overflow: hidden` on standard variants.
-- **Tabs** (`.c-tabs` — inferred from the `c-tabs_*` prefix and the accordion pattern, not directly observed): used to switch between list filters.
-- **List** (`.c-list` — pattern inferred from `c-blog-list` and `c-menu`): the generic list with `border-top: 1px solid #000000` and `gap: 0.625 rem` between items.
+| State | Background | Text | Border / ring | Transform | Transition |
+| --- | --- | --- | --- | --- | --- |
+| Closed (`hidden`) | — | — | — | bg `scaleY(0)`, inner `opacity 0`, close `translateY(-100%)` | — |
+| Opening / open (`.is-open`) | `--veil-modal` | `#FFFFFF` | none | bg `scaleY(1)` 600ms; inner `opacity 1` 1000ms after 600ms; close `translateY(0)` 300ms after 600ms | `--ease-out-cubic` |
+| Close button hover | none | `--accent` | none | none | 150ms |
+| Close button focus-visible | none | `--accent` | `outline: var(--focus-ring); outline-offset: var(--focus-offset)` | — | — |
+| Closing | — | — | — | reverse; `hidden` set after 250ms (observed `emptyTimeout`) + 600ms | — |
 
 ---
 
 ## JavaScript & Libraries
 
-The site is a single hand-rolled ES module bundle (`app.js`, `544 KB`, with the main CSS at `main.css`, `176 KB`). There is no React/Vue/Svelte, no Next.js, no Astro. It is a classic agency site, mostly a static-rendered HTML page with progressive JS enhancement. Bundling is webpack-shaped (paths in the source are `assets/scripts/modules/...` and `node_modules/...`).
-
-### App architecture
-
-- The bundle exports a `modules` map from `assets/scripts/modules.js` with **24 named module classes** (AboutHero, Accordion, AccordionDetails, AudioGallery, CaptionGallery, Circle, ElasticList, GridHelper, Header, Home, ImageGallery, Load, MainNav, Monitor, PreviewBar, PreviewList, Scroll, Stack, TagSlider, Team, TextLines, Time, VideoModal, VideoThumb, VideoToggler).
-- These are registered with `modujs` (`main_esm_default`, a ~250-line micro-framework from `node_modules/modujs/dist/main.esm.js`). The framework walks the DOM, finds any element with a `data-module-*` attribute, instantiates the matching class, calls `mInit(activeModules)` then `init()`, and exposes a cross-module `call(func, args, ModuleName, instanceId)` bus. Every `data-module-xxx="N"` attribute is auto-id'd as `m1, m2, m3, ...` (the `Load` module is `m1`, the `Header` is `m2`, the `MainNav` is `m3`, the first `Time` is `m4`, the `Home` is `m5`, the `Monitor` is `m6`, the second `Time` is `m7`, the `VideoModal` is `m8`, etc., as observed in the rendered HTML).
-- A custom `modularLoad_default` (in `assets/scripts/utils/modularLoad.js`, ~290 lines) is the SPA router. It intercepts `<a>` clicks, fetches the new HTML with `fetch(href, { signal: AbortController.signal })`, parses with `DOMParser`, copies the `data-load-container` into the DOM, swaps the document title and meta description, fires `loading / loaded / ready` events on the window. The blog transition is configured in `Load.js` with `transitions: { blog: {} }`. The `enterDelay` is 1000 ms, the `loadedDelay` is 0, `exitDelay` is 0.
-- A `CanvasRenderingContext2D.prototype.roundRect` polyfill is added at the top of `app.js` (the Monitor module uses it for the stadium clip).
-- The window scroll/direction tracking, the `data-scroll-call` hooks, the smooth-scroll, and the in-view detection are all provided by Locomotive Scroll.
-- The bundle is loaded with `<script src="https://k72.ca/assets/scripts/app.js?v=20240527152606" defer="">` from the body.
-
-### Library inventory
-
 | Library | Version (if visible) | Detection | Notes |
 | --- | --- | --- | --- |
-| `modujs` | unknown (ESM build from `node_modules/modujs/dist/main.esm.js`) | inline at `js/app.js:48` | Lightweight DOM controller (`new main_esm_default({ modules })`) that drives the `[data-module-xxx]` elements. Provides `init`, `call`, `destroy` lifecycle. |
-| `modularLoad` (custom, K72-authored) | — | `js/app.js:538` | SPA-style page-transition router. Listens for `<a>` clicks and `popstate`, fetches the new HTML into a `data-load-container`, emits `loading / loaded / ready` events. Default `enterDelay: 1000ms`. Blog transition is configured (`transitions: { blog: {} }`). On Chrome it patches all `<use>` tags in the new container to use the Chrome-friendly `xlink:href` form. |
-| `locomotive-scroll` | 4.x (esm) | `js/app.js:864` (`node_modules/locomotive-scroll/dist/locomotive-scroll.esm.js`) | Smooth scroll. `init` options: `{ smooth: true, getDirection: true }`. Sets `has-scroll-smooth` on `<html>`, sets `data-scroll-direction` on scroll, calls module methods via `data-scroll-call` (e.g. `themeUpdate`, `infinite`, `lazyLoad`). Has a `scrollTo(target, options)` and `update()` on resize. Wires a `ResizeObserver` on `<body>` to call `update()` on layout change. Forwards `data-scroll-offset` progress to `ElasticList.update` and `AboutHero.update`. |
-| `smoothscroll-polyfill` | unknown | `js/app.js:1408` | `window.smoothscrollPolyfill.polyfill()` for legacy browsers (e.g. legacy Safari before `scroll-behavior: smooth`). |
-| `gsap` | 3.12.7 | `js/app.js:3573` (`node_modules/gsap/gsap-core.js`) and `:6712` (`Tween.version = Timeline.version = gsap.version = "3.12.7"`) | Core animation engine. The site imports the bundle (`gsap/all.js`) and registers `CSSPlugin`, `DrawSVGPlugin`, `SplitText`. |
-| `gsap/CSSPlugin` | 3.12.7 | `js/app.js:6734` | Plugin for CSS-property tweens (the default tween target). |
-| `gsap/DrawSVGPlugin` | 3.12.7 | `js/app.js:7848` | Used by the `Circle` module to draw the lime ellipse around "créativité". |
-| `gsap/SplitText` | 3.12.7 | `js/app.js:8077` | Used by the `TextLines` module (`type: "lines"`, `linesClass: "c-text-lines_item"`) to wrap each line in the reveal span. |
-| `gsap/all.js` | 3.12.7 | `js/app.js:8488` | Convenience bundle (`var gsapWithCSS = gsap.registerPlugin(CSSPlugin) || gsap`). The local wrapper is `assets/scripts/lib/gsap.js`. |
-| `swiper` | 11.2.8 | `js/app.js:8955` (header `Swiper 11.2.8 … Released on: May 23, 2025` in CSS `main.css:792–800`) | Used by the `ImageGallery` and `CaptionGallery` modules. `ImageGallery` uses `EffectCreative` with `prev: { translate: ["-10%", 0, 0] }, next: { translate: ["100%", 0, 0] }`. |
-| `splitText` (GSAP plugin) | 3.12.7 | registered in `TextLines.js:13882` | See above. |
-| `Didomi` (consent) | — | inline `<script>` in HTML (config in `homepage.html:48–138`) | GDPR consent platform. Theme configured with `color: '#D3FD50'`, regular buttons white-on-black, highlight buttons black-on-lime. Only French enabled (`languages: { enabled: ['fr'] }`). |
-| `6sense` (`j.6sc.co/6si.min.js`) | — | `playwright/js/6si.min.js` (`69 KB`) and `<script id="6senseWebTag" src="https://j.6sc.co/j/a640d4d0-...js">` in the HTML | Account-based marketing / firmographic enrichment; hides hidden form fields with a `._6si_sff_filled` rule (works for `mktoForm`, `hs-form`, `elq-form`, generic `form .form-field`). |
-| Google Tag Manager | `GTM-MWC9BML6` | inline in HTML (`homepage.html:142–146`) and `<iframe>` noscript fallback | Page tagging. |
-| Google Analytics 4 | `G-89J4PRWZFW` | `<script async src="https://www.googletagmanager.com/gtag/js?id=G-89J4PRWZFW&cx=c&gtm=4e66h0">` in HTML | Analytics. |
-| `privacy-center.org` SDK | — | `<script src="https://sdk.privacy-center.org/.../loader.js?target_type=notice&target=qBNmVFaa">` in HTML | Consent management. |
-| Vimeo iframe API | — | referenced by `VideoModal.openVideo()` (`mp4`, `vimeo`, `youtube` host switch) | Loads `https://player.vimeo.com/video/{id}?autoplay=1&loop=1&autopause=0` on demand. |
-| Cloudflare Turnstile / challenge | — | manifest `errors: []` shows the static HTML dump is challenged; Playwright is used to bypass | The site is fronted by Cloudflare bot protection; the static scrape returned a JS-challenge for every request. |
-| `polyfill.io` polyfill bundle | — | `<script nomodule src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=Element.prototype.remove,Element.prototype.append,fetch,CustomEvent,Element.prototype.matches,NodeList.prototype.forEach,AbortController">` in HTML | Loaded as a `nomodule` fallback. |
-| `j.6sc.co` | — | inline `<script id="6senseWebTag" async src="https://j.6sc.co/j/a640d4d0-...js">` in HTML | 6sense JavaScript tag. |
+| modujs | unknown (ESM) | `js/app.js:48` (`node_modules/modujs/dist/main.esm.js`) | DOM module controller for `[data-module-*]` |
+| modularLoad (custom) | — | `js/app.js:538` | SPA page loader; `enterDelay: 1000`, `transitions: { blog: {} }` |
+| locomotive-scroll | 4.x (ESM) | `js/app.js:864` | `{ smooth: true, getDirection: true }`; `is-inview`, `data-scroll-direction`, `data-scroll-call` |
+| smoothscroll-polyfill | unknown | `js/app.js:1408` | legacy browsers |
+| GSAP core | 3.12.7 | `js/app.js:3573`, version string at `:6712` | timelines |
+| GSAP CSSPlugin | 3.12.7 | `js/app.js:6734` | CSS tweens |
+| GSAP DrawSVGPlugin | 3.12.7 | `js/app.js:7848` | ellipse draw (`Circle`) |
+| GSAP SplitText | 3.12.7 | `js/app.js:8077`, used in `TextLines` (`:13882`) | line splitting |
+| Swiper | 11.2.8 | `js/app.js:8955`; CSS header in `main.css:792–800` | inner-page galleries (`EffectCreative`) |
+| Didomi | — | inline config in `homepage.html:48–138` | consent, themed with `#D3FD50`, French only |
+| 6sense | — | `playwright/js/6si.min.js` (69 KB) | marketing tag |
+| Google Tag Manager / GA4 | `GTM-MWC9BML6`, `G-89J4PRWZFW` | inline in HTML | analytics |
+| privacy-center.org SDK | — | `<script src=".../loader.js?target_type=notice">` | consent notice |
+| Vimeo player (iframe) | — | `VideoModal.openVideo()` host switch | modal video |
+| polyfill.io bundle | — | `nomodule` script from cdnjs | legacy polyfills |
+| Cloudflare challenge | — | static scrape blocked | bot protection |
 
-JS module inventory (built into `app.js`):
-- `Load` (`js/app.js:828`) — wraps `modularLoad_default({ enterDelay: 1000, readyClass: "is-load-ready", transitions: { blog: {} } })` and orchestrates the `is-ready` lifecycle. On `loading` it pauses the home video, blurs the active element, closes the menu after 500 ms, removes `is-ready`. On `loaded` it calls `app.destroy(oldContainer)` then `app.update(newContainer)`, adds `is-ready` after 300 ms. On `ready` for the `blog` transition it calls `Scroll.scrollTo(0, 600)` and `Scroll.update()`.
-- `Scroll` (`js/app.js:3400`) — wraps Locomotive Scroll and exposes `scrollTo`, `update`, `lazyLoad`, plus scroll-direction / hide-quicknav / ElasticList / AboutHero progress forwarding. `init` passes `{ el, smooth: true, getDirection: true }`. Listens to Locomotive's `call` and `scroll` events; on `scroll` it updates `data-scroll-direction` on `<html>`, toggles `hide-quicknav` past 200 px scroll, and forwards `currentElements["elastic-list"].progress` to `ElasticList.update` and `currentElements["about-hero-visual"].progress` to `AboutHero.update`.
-- `GridHelper` (`js/app.js:3503`) — a debug 20-column overlay (`position: fixed, z-index: 9999, pointer-events: none`). Toggled by the `Ctrl` key (`document.addEventListener("keydown", ...)`).
-- `Header` (`js/app.js:3547`) — burger toggle: `html.classList.toggle("has-menu-opened")`, and on open it calls `Home.pauseVideo()`, on close `Home.resumeVideo()`.
-- `MainNav` (`js/app.js:8495`) — pointer-direction-aware GSAP hover overlay. On `mouseenter` / `focus` of each `.c-menu_main-nav_link` it computes the entry direction by comparing `e.clientY` to `window.cursorPosition.y`, falling back to the link's `getBoundingClientRect().height / 2` mid-line, then kills the previous `target.tl` and runs a new GSAP timeline with `gsapWithCSS.fromTo(overlay, { y: ±100% }, { y: 0%, duration: HOVER_DURATION, ease: "power2.out" }, 0)` and the inverse on the inner. The `HOVER_DURATION` is 300 ms. Only fires on `pointer: fine` (skips touch).
-- `Home` (`js/app.js:8578`) — manages the hero `<video>` (play / pause on menu open, 750 ms initial delay), sets `min-height` to `window.innerHeight` on resize, and after 750 ms calls `Circle.play("home")` via the cross-module bus.
-- `Monitor` (`js/app.js:8619`) — the most technically interesting module. It runs a `requestAnimationFrame` loop that copies the live hero `<video>` (`.c-home_background > video`) into a 2D `<canvas>` with object-fit-cover math (uses `ctxRatio > videoRatio` to decide whether to letterbox horizontally or vertically), then sets `globalCompositeOperation = "destination-in"` and calls `ctx.roundRect(0, 0, w, h, h/2).fill()` to clip to a stadium. The result is a small, perfectly-rounded thumbnail of the live video positioned inline inside the H1.
-- `Time` (`js/app.js:8682`) — Montreal-time updater, `setInterval(this.updateDate.bind(this), 250)`, `Intl.DateTimeFormat({ timeZone: "America/Toronto", hourCycle: "h24" })`. Two instances render on the homepage (one in the menu, one in the hero).
-- `Circle` (`js/app.js:8711`) — the lime ellipse drawn with `DrawSVGPlugin`. Renders an `<svg viewBox="..."><ellipse cx="w/2" cy="h/2" rx="w/2-2" ry="h/2-2"/></svg>` and runs `gsapWithCSS.fromTo(svg.children[0], { drawSVG: "200% 200%" }, { duration: 2, ease: "power2.inOut", drawSVG: "100%" })`, then a `repeat: -1, repeatDelay: 2, delay: 2` ping-pong that mirrors the SVG with `scaleX: -1` and re-draws. The `WIDTH` constant is `2` (stroke width). Resizes on `window.resize` via `getBoundingClientRect()`.
-- `Team` (`js/app.js:8765`) — on the `/agence` page, picks two random team members from the source list and renders them as the "featured" section with two `c-team_featured_member` blocks. Each block has two `c-team_featured_member_line` rows (first name, then last name + position) that animate as horizontal marquees (`c-team_featured_member_line_inner` 8 s linear infinite, alternating direction via `teamFeaturedMemberLineInner` / `teamFeaturedMemberLineInnerReversed`). The image is a `border-radius: 1.25rem` rounded portrait pinned via Locomotive's `data-scroll-sticky`.
-- `ElasticList` (`js/app.js:8873`) — converts a list into a sticky scroll-expandable list. On `Scroll.update(progress)` it walks the items, computes `scaleY = distanceWithTopRefLine / (window.innerHeight - refLines.top)`, then `gsapWithCSS.set(outer, { height: max(20, thumbBCR.height * (1 - scaleY)) })` and `set(inner, { y: -thumbBCR.height / 2 * scaleY, force3D: true })`. Items that have passed the center ref line collapse to a `MIN_HEIGHT = 20` row. Disabled when Locomotive is off (no `has-scroll-smooth`).
-- `ImageGallery` (`js/app.js:13359`) — Swiper with `EffectCreative` (`prev: { translate: ["-10%", 0, 0] }, next: { translate: ["100%", 0, 0] }`, `loop: true`, `loopedSlides: 1`, `spaceBetween: 0`, `slidesPerView: 1`, `speed: 500`). On click it advances. A custom `c-image-gallery_cursor` SVG follows the pointer via `gsapWithCSS.set(cursor, { x, y })` on `mousemove`, and is hidden on `hover: none` devices.
-- `CaptionGallery` (`js/app.js:13457`) — same cursor pattern as the image gallery, paired layout.
-- `VideoThumb` (`js/app.js:13529`) — on `mouseenter` / `focus` of the play button, it adds `.-hover` to the parent (which animates the video circle to full-screen) and calls `videoPreview.play()`. On `mouseleave` / `blur` it pauses.
-- `VideoToggler` (`js/app.js:13608`) — on click it reads `data-id` and `data-host` from the click target, then calls `VideoModal.openVideo({ id, host })`.
-- `VideoModal` (`js/app.js:13559`) — full-screen modal. On `openVideo(e)` it switches on `e.host` and injects either an `<iframe>` (YouTube: `?autoplay=1`, Vimeo: `?autoplay=1&loop=1&autopause=0`) or a `<video autoplay controls>`. The injection is delayed 500 ms (the `appendDelay`) to let the open animation finish. On `close()` it clears the injection after a 250 ms timeout so the iframe is destroyed properly. Listens for the Escape key.
-- `Stack` (`js/app.js:13629`) — pinterest-like sticky image stack. `compute()` measures `elBCR`, then for each item sets `position: absolute, top: offsetTop, height: (itemHeight + marginBottom) * (i+1) - offsetTop, zIndex: items.length - i` and the visual `scale: 1 - 0.025 * i, y: 10 * i, transformOrigin: "bottom center"` (a cascading pile effect). Calls `Scroll.update()` after to refresh Locomotive.
-- `Accordion` (`js/app.js:13759`) — a one-class-winner accordion that uses a custom `slideUp` / `slideDown` helper (500 ms) and supports Space/Enter on the button.
-- `AudioGallery` (`js/app.js:13827`) — extends `Accordion` to play/pause an `<audio>` on item open/close.
-- `TextLines` (`js/app.js:13882`) — `gsapWithCSS.registerPlugin(SplitText)`. `compute()` calls `new SplitText(this.el, { type: "lines", linesClass: "c-text-lines_item" })`, wraps each line's innerHTML in `<span class="c-text-lines_item_inner">…</span>`, and wires any `[data-scroll-to]` child to `Scroll.scrollTo(...)`. Calls `Scroll.update()` to refresh Locomotive.
-- `PreviewBar` (`js/app.js:13944`) — fixed top bar that updates title / subtitle / tag on `updateContent` and toggles `has-preview-bar-active` on `show` / `hide`.
-- `PreviewList` (`js/app.js:13976`) — listens for `mouseenter` / `focus` on each item, reads `data-title` / `data-subtitle` / `data-tag` attributes, calls `PreviewBar.show()` and `PreviewBar.updateContent()`. Hides on `mouseleave` / `blur` after a 250 ms timeout. Disabled on `hover: none` devices.
-- `AboutHero` (`js/app.js:14024`) — on `init`, if Locomotive is off it auto-rotates the `c-about-hero_visual_image` set every 1000 ms via `setInterval`. If Locomotive is on, it listens to `Scroll.update(progress)` and switches to the image at `Math.floor(progress / gap)` where `gap = 1 / images.length`.
-- `TagSlider` (`js/app.js:14057`) — sets the marquee animation duration based on the word length: `style.animationDuration = Math.floor(data-word.length / 4) + "s"`.
-- `GridHelper` (debug only).
-- `AccordionDetails` (`js/app.js:14079`) — a native `<details>` enhancer. Uses the Web Animations API: `el.animate({ height: [startHeight, endHeight] }, { duration: 300, easing: "cubic-bezier(0.33, 1, 0.68, 1)" })`. Constants: `DURATION = 300`, `EASING = "cubic-bezier(0.33, 1, 0.68, 1)"`, `CLASS_ACTIVE = "is-active"`. Listens for `CUSTOM_EVENT.MODAL_CLOSE` to auto-close accordions inside a closing modal. Honors `prefers-reduced-motion: reduce` by setting `DURATION = 0`.
+Original JS modules (24, from `assets/scripts/modules.js`): AboutHero, Accordion, AccordionDetails, AudioGallery, CaptionGallery, Circle, ElasticList, GridHelper, Header, Home, ImageGallery, Load, MainNav, Monitor, PreviewBar, PreviewList, Scroll, Stack, TagSlider, Team, TextLines, Time, VideoModal, VideoThumb, VideoToggler. The homepage instantiates Load (m1), Header (m2), MainNav (m3), Time (m4), Home (m5), Monitor (m6), Time (m7), VideoModal (m8).
+
+**Build allowances:** none. The sample MUST be vanilla JS in one IIFE:
+
+- Smooth scrolling (Locomotive) is NOT reproduced; native scroll + IntersectionObserver provide `is-inview` and scroll direction.
+- GSAP is NOT loaded; the ellipse draw uses SVG `pathLength` + CSS keyframes, the menu hover uses CSS transitions driven by inline transforms, text lines are authored by hand.
+- No consent, analytics or tag scripts.
+- If JS fails, the page renders fully (see Behavior → No-JS baseline).
 
 ---
 
 ## Animations (Catalog)
 
-The site uses a small palette of easings, almost always one of three `cubic-bezier` curves, and three core durations: 150 ms (micro), 300 ms (small/medium), 600 ms (medium), 900 ms (large/page). Most animations are CSS-only with class-triggered `is-ready` / `is-loaded` / `is-inview` states; the rest are GSAP timelines managed by the JS modules.
+### CSS @keyframes
 
-### CSS @keyframes (K72-authored, ignoring Swiper's `swiper-preloader-spin`)
+Observed keyframes in `tools/tmp/k72/css/main__691b85c4.css`:
 
-Every `@keyframes` block in the authored CSS, with exact line numbers from `tmp/k72/css/main__691b85c4.css`:
+| Name | Where (file:line) | Duration | Easing | Trigger |
+| --- | --- | --- | --- | --- |
+| `loaderSpinnerCol` | `main__691b85c4.css:1771` | 1s | `cubic-bezier(0.215, 0.61, 0.355, 1)` infinite | `html:not(.is-loaded) .c-loader_spinner` |
+| `mainNavLoop` | `main__691b85c4.css:2581` | not observed → 10s (spec) | linear infinite | menu link overlay marquee, delays -2/-4/-6/-8s |
+| `monitorAppear` | `main__691b85c4.css:2791` | 900ms | `cubic-bezier(0.165, 0.84, 0.44, 1)`, delay 500ms | `html.is-loaded .c-home_monitor` |
+| `showTeamListImageWrapper` | `main__691b85c4.css:3226` | 300ms | `--ease-out-cubic` | team row current (not built) |
+| `showTeamListImage` | `main__691b85c4.css:3234` | 300ms | `--ease-out-cubic` | team row current (not built) |
+| `teamFeaturedMemberLineInner` | `main__691b85c4.css:3468` | 8s | linear infinite | team name marquee (not built) |
+| `teamFeaturedMemberLineInnerReversed` | `main__691b85c4.css:3476` | 8s | linear infinite | reverse marquee (not built) |
+| `elasticListShow` | `main__691b85c4.css:3922` | ~600ms | cubic-bezier | elastic list item (not built) |
+| `audioSamplePulse` | `main__691b85c4.css:5086` | 600ms | `--ease-out-cubic` infinite | audio sample (not built) |
+| `bannerInner` | `main__691b85c4.css:5305` | 5s | linear infinite | `.c-banner_inner` |
+| `previewBarUpdateField` | `main__691b85c4.css:5430` | 300ms | `--ease-out-cubic` | preview bar (not built) |
+| `slide` | `main__691b85c4.css:5594` | 2s | linear infinite | blog tag slider (not built) |
+| `circleLoop` | build (spec) | 8s | per-segment `--ease-power2-inout` | `html.is-ready .c-circle_svg ellipse` |
+| `circleFlip` | build (spec) | 16s | `step-end` | `html.is-ready .c-circle_svg` |
 
-| Name | Where (file:line) | Duration | Easing | Trigger | What it does |
-| --- | --- | --- | --- | --- | --- |
-| `loaderSpinnerCol` | `css/main__691b85c4.css:1771` | 1 s | `cubic-bezier(0.215, 0.61, 0.355, 1)` infinite | visible while `html:not(.is-loaded) .c-loader_spinner` | The 4-bar EQ spinner: `transform: scale3d(1, 0.25, 1) → scale3d(1, 1, 1) → scale3d(1, 0.25, 1)`, `transform-origin: bottom center`. |
-| `mainNavLoop` | `css/main__691b85c4.css:2581` | (matches `animation-duration` set on `.c-menu_main-nav_link_overlay_inner > div`) | linear infinite | when menu is open; per-item `animation-delay: -2s, -4s, -6s, -8s` so each row is at a different loop position | The mega-nav horizontal marquee: `transform: translate3d(0, 0, 0) → translate3d(-100%, 0, 0)`. |
-| `monitorAppear` | `css/main__691b85c4.css:2791` | 900 ms | `cubic-bezier(0.165, 0.84, 0.44, 1)`, delay 500 ms | once on `html.is-loaded .c-home_monitor` | The canvas monitor slide-in: `transform: translate3d(0, -50%, 0) → translate3d(0, 0, 0)`, `opacity 0 → 1`. |
-| `showTeamListImageWrapper` | `css/main__691b85c4.css:3226` | 300 ms | `cubic-bezier(0.215, 0.61, 0.355, 1)` | when a team row becomes current | The outer team-photo wipe: `transform: translate3d(-100%, 0, 0) → translate3d(0, 0, 0)`. |
-| `showTeamListImage` | `css/main__691b85c4.css:3234` | 300 ms | `cubic-bezier(0.215, 0.61, 0.355, 1)` | paired with the wrapper keyframe above | The inner team-photo wipe: `transform: translate3d(100%, 0, 0) → translate3d(0, 0, 0)`. |
-| `teamFeaturedMemberLineInner` | `css/main__691b85c4.css:3468` | 8 s | `linear infinite` | once `c-team_featured_member_content.is-inview`; horizontal marquee of team names | Forward-direction marquee: `transform: translate3d(0, 0, 0) → translate3d(-100%, 0, 0)`. |
-| `teamFeaturedMemberLineInnerReversed` | `css/main__691b85c4.css:3476` | 8 s | `linear infinite` | paired with the above; reverse direction for alternating rows | Reverse-direction marquee: `transform: translate3d(-100%, 0, 0) → translate3d(0, 0, 0)`. |
-| `elasticListShow` | `css/main__691b85c4.css:3922` | (used by `.c-elastic-list_item`, presumably 600 ms) | `cubic-bezier` | when an elastic-list item enters the viewport | `opacity 0 → 1`, `transform: translate3d(0, -2.5rem, 0) → translate3d(0, 0, 0)`. |
-| `audioSamplePulse` | `css/main__691b85c4.css:5086` | 600 ms | `cubic-bezier(0.215, 0.61, 0.355, 1)` infinite | visible while `.-playing` on the audio sample | 3-bar EQ pulse: `transform: scale3d(1, 0.2, 1) → scale3d(1, 1, 1) → scale3d(1, 0.2, 1)`. |
-| `bannerInner` | `css/main__691b85c4.css:5305` | 5 s | `linear infinite` | always on the marquee banner (`c-banner_inner`) | Lime banner marquee: `transform: translate3d(0, 0, 0) → translate3d(-100%, 0, 0)`. |
-| `previewBarUpdateField` | `css/main__691b85c4.css:5430` | 300 ms | `cubic-bezier(0.215, 0.61, 0.355, 1)` | when the preview-bar field changes | The yellow lime wipe under a preview-bar field: `transform: scale3d(1, 1, 1) → scale3d(1, 0, 1)`, `transform-origin: center`. |
-| `slide` | `css/main__691b85c4.css:5594` | 2 s | `linear infinite` | tag-slider container | The blog-tag slider: `from { transform: translateX(0%) } to { transform: translateX(calc(-100% - 5px)) }`. |
+Bodies the build needs:
 
-Other repeating transitions and tweens (no `@keyframes` because they are transitions or GSAP):
-- **Hero background scale-in** — `.c-home_background` goes `transform: scale3d(1.5, 1.5, 1) → scale3d(1, 1, 1)` over 900 ms `cubic-bezier(0.165, 0.84, 0.44, 1)` on `html.is-loaded` (CSS transition).
-- **Text-line reveal** — `.c-text-lines_item_inner` from `translate3d(0, -120%, 0) → translate3d(0, 0, 0)` over 900 ms `cubic-bezier(0.23, 1, 0.32, 1)`, staggered by 135 ms per line via `:nth-child` selectors (CSS transition + class).
-- **CTAs enter** — `.c-home_ctas_item` from `opacity 0 + translate3d(0, 2.5rem, 0) → 0` over 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, second item delayed 100 ms (CSS transition + class).
-- **Body paragraph** — `.c-home_text` from `opacity 0 + translate3d(0, -2.5rem, 0) → 0` over 600 ms then 300 ms.
-- **Menu link 3D flip** — `.c-menu_main-nav_item` from `transform: perspective(80vw) rotateX(90deg) → rotateX(0deg)`, with the parent `background-color: #000000 → transparent`; 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, staggered 60 ms per item.
-- **Loader column scale-up** — `.c-loader_col` from `transform: scale3d(1, 0, 1) → scale3d(1, 1, 1)`, 300 ms, right-to-left stagger 75/120/165/210/255 ms.
-- **Quick-nav reveal** — `.c-header_quicknav_item` from `transform: translate3d(0, -100%, 0) → 0`, 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, stagger 300 / 150 ms.
-- **Menu button label reveal** — `.c-header_menu-btn span` from `translate3d(0, -100%, 0) → translate3d(0, calc(5rem - 100%), 0)`, 600 ms, plus a `::before` `scale3d(1, 1, 1) → scale3d(1, 2.6, 1)` height stretch.
-- **Menu close button slide-in** — `.c-menu_close` from `translate3d(100%, 0, 0) → 0`, 300 ms.
-- **Menu langswitcher fade-in** — opacity 0 → 1 over 300 ms with 300 ms delay.
-- **Menu footer fade-in** — opacity 0 → 1 over 600 ms with 450 ms delay.
-- **Menu background veil** — opacity 0 → 0.7 over 600 ms.
-- **Loader veil** — opacity 0.8 → 0 over 600 ms.
-- **Menu column drop-in** — translate3d(0, -100%, 0) → 0 over 300 ms, stagger 75/120/165/210/255 ms.
-- **Header link lime wipe** — `::after` translate3d(0, -102%, 0) → 0 over 150 ms.
-- **C-button hover color** — `color: currentColor → #D3FD50` over 150 ms.
-- **C-button -dark-hover fill** — background-color and border-color → `#000000`, color → `#FFFFFF` over 300 ms.
-- **About-hero visual wipe** — translate3d(-101%, 0, 0) → 0 over 900 ms `cubic-bezier(0.215, 0.61, 0.355, 1)` with 300 ms delay (outer); inner translate3d(101%, 0, 0) → 0 (same timing).
-- **Project summary visual** — `translate3d(-105%, 0, 0) → 0` over 1500 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`.
-- **Project summary visual outer** — `translate3d(100%, 0, 0) → 0` over 1500 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`.
-- **Layered punchline text** — `translate3d(0, 100%, 0) → 0` over 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, stagger 0.12 / 0.24 / 0.36 / 0.48 s.
-- **Team row hover lime** — `::before` `scale3d(1, 0, 1) → scale3d(1, 1, 1)`, 300 ms, origin top center.
-- **Team list image show** — wrapper `translate3d(-100%, 0, 0) → 0`; image `translate3d(100%, 0, 0) → 0`, 300 ms each.
-- **Banner hover white wipe** — `::before` `scale3d(1, 0, 1) → scale3d(1, 1, 1)`, 200 ms, origin bottom center.
-- **Blog list image hover** — `scale3d(1, 1, 1) → scale3d(1.05, 1.05, 1)`, 300 ms.
-- **Blog list image hover (link variant)** — `scale3d(1, 1, 1) → scale3d(1.1, 1, 1)`, 300 ms.
-- **Work-thumb image hover** — `scale3d(1, 1, 1) → scale3d(1.05, 1.05, 1)`, 300 ms.
-- **Work-thumb black overlay** — `opacity: 0 → 0.2`, 200 ms.
-- **Image gallery inner transform on touch** — `transform: translateX(-0.625rem)` and `border-top/bottom-right-radius: 1.875rem` on `.-active` slide (no desktop hover).
-- **Image gallery inner transition** — `transform 0.5s, border-radius 0.5s` `cubic-bezier(0.215, 0.61, 0.355, 1)`.
-- **Video modal open** — bg `transform: scale3d(1, 0, 1) → scale3d(1, 1, 1)` over 600 ms; inner `opacity: 0 → 1` over 1 s with 600 ms delay; close button `translateY(-100%) → 0` over 300 ms.
-- **Video modal close** — reverse over 600 ms; inner iframe destroyed after 250 ms.
-- **Preview bar enter** — `transform: translate3d(0, -100%, 0) → 0` over 300 ms.
-- **Preview bar inner** — `transform: translate3d(0, 100%, 0) → 0` over 200 ms with 100 ms delay.
-- **Preview bar border** — `transform: scale3d(0, 1, 1) → scale3d(1, 1, 1)` (top-right origin), 300 ms with 100 ms delay.
-- **Preview bar field lime wipe** — `transform: scale3d(1, 1, 1) → scale3d(1, 0, 1)`, 300 ms.
-- **Audio sample button hover** — `color: #000 → rgba(0, 0, 0, 0.5)`.
-- **Audio sample spinner** — 3-bar EQ pulse, 600 ms infinite.
-- **Banner rotate on scroll direction** — `transform: rotate(-5deg) ↔ rotate(5deg)`, 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`.
-- **Contact happyface rotate on scroll direction** — `transform: rotate(45deg) ↔ rotate(-15deg)`, 300 ms.
-- **C-scroll thumb hover** — `transform: scaleX(1.45)`, 300 ms.
-- **C-accordion add icon rotate** — `transform: rotate(0) → rotate(90deg)`, 300 ms.
-- **C-accordion icon + / ×** — vertical bar `transform: translateX(-50%) scaleY(1) → scaleY(0)`, 300 ms.
-- **C-elastic-list item border-radius on hover** — `border-radius: 0 → 2.5 rem`, 300 ms.
-- **CTA slides global link hover** — `color → #D3FD50, text-decoration: underline`.
-- **Work thumb link black overlay** — `opacity 0 → 0.2`, 200 ms.
-- **Layered punchline image border-radius on inview** — `border-radius: 3.5rem 3.5rem 0 0 → 0`, 300 ms.
-- **Image gallery cursor transform** — `transform: translate(-50%, -50%) → translate(-50%, -50%) scaleX(-1)`, 150 ms.
+```css
+@keyframes loaderSpinnerCol {
+  0%, 100% { transform: scale3d(1, 0.25, 1); }
+  50%      { transform: scale3d(1, 1, 1); }
+}
 
-### JS-driven animations (GSAP timelines)
+@keyframes mainNavLoop {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }   /* track holds two identical groups */
+}
+
+@keyframes monitorAppear {
+  from { opacity: 0; transform: translate3d(0, -50%, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes bannerInner {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }   /* track holds two identical inners */
+}
+
+/* (spec) DrawSVG stand-in: draw 2s, hold 2s, erase 2s, hold 2s */
+@keyframes circleLoop {
+  0%   { stroke-dashoffset: 1;  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955); }
+  25%  { stroke-dashoffset: 0; }
+  50%  { stroke-dashoffset: 0;  animation-timing-function: cubic-bezier(0.455, 0.03, 0.515, 0.955); }
+  75%  { stroke-dashoffset: -1; }
+  100% { stroke-dashoffset: -1; }
+}
+
+/* (spec) mirror every other cycle, like the original scaleX(-1) ping-pong */
+@keyframes circleFlip {
+  0%   { transform: scaleX(1); }
+  50%  { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+```
+
+### JS-driven animations
 
 | Library | Animation / timeline | Trigger | Notes |
 | --- | --- | --- | --- |
-| GSAP | `Circle.play()` | `Home.init()` calls `Circle.play("home")` 750 ms after init | `fromTo(drawSVG: "200% 200%" → "100%", duration 2, ease: "power2.inOut")`, then a `repeat: -1` `repeatDelay: 2, delay: 2` ping-pong with `scaleX: -1` mirror. |
-| GSAP | `MainNav.onLinkEnter / onLinkLeave` | `mouseenter` / `mouseleave` on `.c-menu_main-nav_link` (pointer-fine only) | Computes entry direction (top vs bottom of bounding rect vs current `window.cursorPosition`). Kills the previous timeline, then `fromTo(overlay, { y: ±100% }, { y: 0, duration: HOVER_DURATION, ease: "power2.out" })` and same for `.inner` with the opposite sign. |
-| GSAP | `Monitor.update()` | `requestAnimationFrame` loop started in `Monitor.init()` | Continuously copies the hero `<video>` into a `<canvas>` (object-fit-cover math), then `globalCompositeOperation = "destination-in"` + `roundRect(...).fill()` to clip to a stadium. |
-| GSAP | `Stack.compute()` | on `init()` and on `resize` | `gsapWithCSS.set([...items, ...visuals, ...inners], { clearProps: "all" })`, then sets each item `position: absolute, top: offsetTop, height: (itemHeight + marginBottom) * (i+1) - offsetTop, zIndex: items.length - i`, and `visuals[i] = { scale: 1 - 0.025 * i, y: 10 * i, transformOrigin: "bottom center" }`. |
-| GSAP | `ElasticList.update()` | called from `Scroll.update` on every scroll | `gsapWithCSS.set(outer, { height: max(20, thumbBCR.height * (1 - scaleY)) })` and `set(inner, { y: -thumbBCR.height / 2 * scaleY, force3D: true })`. |
-| GSAP | `ImageGallery.handleCursor` | `mousemove` over `.c-image-gallery` | `gsapWithCSS.set(this.cursor, { x, y })` to follow the pointer. |
-| GSAP | `TextLines.compute()` | `init()` and on resize | `new SplitText(this.el, { type: "lines", linesClass: "c-text-lines_item" })`, then wraps each line in `<span class="c-text-lines_item_inner">`. |
-| Web Animations API | `AccordionDetails.open / shrink` | `click` on `<summary>` | `el.animate({ height: [startHeight, endHeight] }, { duration: 300, easing: "cubic-bezier(0.33, 1, 0.68, 1)" })`. |
-| Locomotive Scroll | `Scroll.init()`'s `scroll` event | continuously while scrolling | Updates `data-scroll-direction`, adds/removes `hide-quicknav` past 200 px, forwards progress to `ElasticList.update` and `AboutHero.update`. |
-| Locomotive Scroll | `Scroll.scrollTo()` | `TextLines` `data-scroll-to` clicks | `this.scroll.scrollTo(target, options)`. |
+| GSAP (observed) | `Circle.play()` | `Home.init` + 750ms | `drawSVG "200% 200%" → "100%"`, 2s `power2.inOut`; loop `repeat: -1, repeatDelay: 2, delay: 2` with `scaleX: -1` mirror → build: CSS `circleLoop` / `circleFlip` |
+| GSAP (observed) | `MainNav` hover | `mouseenter`/`mouseleave` (pointer: fine) | overlay `y: ±100% → 0`, inner opposite, 300ms `power2.out` → build: CSS transitions + inline transforms |
+| rAF (observed) | `Monitor.update()` | continuous | canvas draw + `destination-in` stadium clip → build: same, from the generated film canvas |
+| CSS classes (observed) | load lifecycle | `is-loading → is-loaded → is-ready` (+300ms) | timeline below |
+| Locomotive (observed) | `is-inview`, `hide-quicknav` (>200px), `data-scroll-direction` | scroll | build: IntersectionObserver + scroll listener |
+| Web Animations (observed) | `AccordionDetails` | click | not on homepage; not built |
+
+**Timeline `k72-load`** (t = 0 at `is-loaded`; `is-loaded` is set at `max(window load, 600ms after DOMContentLoaded)` with a 3000ms safety cap — spec):
+
+| Start (ms) | Duration (ms) | Selector | Property from → to | Easing | Stagger |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 300 | `.c-loader_col` | scaleY 1 → 0 (origin top) | `--ease-out-cubic` | 75, 120, 165, 210, 255 ms (col5 → col1) |
+| 0 | 600 | `.c-loader_veil` | opacity 0.8 → 0 | `--ease-out-cubic` | — |
+| 0 | 300 | `.c-loader_spinner` | opacity 1 → 0 | `--ease-out-cubic` | — |
+| 0 | 900 | `.c-home_background` | scale 1.5 → 1 | `--ease-out-quart` | — |
+| 500 | 900 | `.c-home_monitor` | translateY(-50%) → 0, opacity 0 → 1 | `--ease-out-quart` | — |
+| 300 (`is-ready`) | 900 | `.tl-item:nth-child(n) .tl-inner` | translateY(-120%) → 0 | `--ease-out-quint` | 0, 135, 270 ms |
+| 700 | 600 | `.c-home_text` | opacity 0 → 1, translateY(-2.5rem) → 0 | `--ease-out-cubic` | — (spec start) |
+| 800 | 600 | `.c-home_ctas_item` | opacity 0 → 1, translateY(2.5rem) → 0 | `--ease-out-cubic` | +100 ms for item 2 (observed) |
+| 1000 | 600 | `.c-home_clock` | opacity 0 → 1 | `--ease-out-cubic` | — (spec) |
+| 450 / 600 | 600 | `.c-header_quicknav_link` | translateY(-100%) → 0 | `--ease-out-cubic` | item 2 at 450, item 1 at 600 (observed 150/300ms after `is-ready`) |
+| 1050 (`is-ready` + 750) | 8000 loop | `.c-circle_svg ellipse` | dashoffset 1 → 0 → 0 → -1 | `--ease-power2-inout` | — |
+
+CSS for the line reveal (observed structure):
+
+```css
+.tl-item { display: block; padding-top: 0.2em; margin-top: -0.2em; }
+.tl-outer { display: block; overflow: hidden; padding-top: 0.2em; margin-top: -0.2em; }
+.tl-item.-allow-overflow .tl-outer { overflow: visible; }
+.tl-inner { display: block; white-space: nowrap; transform: translate3d(0, -120%, 0);
+            transition: transform var(--dur-large) var(--ease-out-quint); }
+html.is-ready .tl-inner { transform: translate3d(0, 0, 0); }
+html.is-ready .tl-item:nth-child(2) .tl-inner { transition-delay: 135ms; }
+html.is-ready .tl-item:nth-child(3) .tl-inner { transition-delay: 270ms; }
+```
+
+Lines with `-allow-overflow` still slide, but they are not clipped while sliding (observed trade-off that keeps the monitor and ellipse unclipped); the build adds `opacity: 0 → 1` over 300ms to those two lines so the unclipped slide does not show text above the H1 (spec).
+
+**Timeline `menu-open`** (t = 0 at click; `html.has-menu-opened` added):
+
+| Start (ms) | Duration (ms) | Selector | Property from → to | Easing | Stagger |
+| --- | --- | --- | --- | --- | --- |
+| 0 | 600 | `.c-menu_bg::before` | opacity 0 → 1 | `--ease-out-cubic` | — |
+| 75 | 300 | `.c-menu_bg_col` | translateY(-100%) → 0 | `--ease-out-cubic` | 75, 120, 165, 210, 255 (col5 → col1) |
+| 0 | 300 | `.c-menu_close` | translateX(100%) → 0 | `--ease-out-cubic` | — |
+| 300 | 300 | `.c-menu_langswitcher` | opacity 0 → 1 | `--ease-out-cubic` | — |
+| 300 | 600 | `.c-menu_main-nav_item` | `perspective(80vw) rotateX(90deg)` → `rotateX(0)`; background `#000000 → transparent` | `--ease-out-cubic` | 300, 360, 420, 480 |
+| 450 | 600 | `.c-menu_footer` | opacity 0 → 1 | `--ease-out-cubic` | — |
+
+Close is the reverse with no stagger: everything returns in 300ms, then `inert` is restored.
 
 ### Page transitions
 
-The custom `modularLoad_default` is the SPA router. When an internal `<a>` is clicked it:
-1. `loading` → adds `is-loading`, blurs the active element, calls `Home.pauseVideo()`, then 500 ms later `Header.closeMenu()`, removes `is-ready`.
-2. Fetches the next page, swaps `data-load-container`, fires `loaded` → calls `app.destroy(oldContainer)` then `app.update(newContainer)`, then 300 ms later adds `is-ready` (which triggers the text-line reveal, CTAs, etc.).
-3. `ready` (only for the `blog` transition) → `scrollTo(0, 600)` and `Scroll.update()`.
+The original's `modularLoad` swaps `data-load-container` between routes (fetch + DOMParser, `enterDelay` 1000ms, `is-ready` re-added 300ms after `loaded`, blog route scrolls to top in 600ms). N/A for the one-page sample: all links are in-page anchors.
 
-The loader is shown again on transitions but the columns re-animate up from `scale3d(1, 0, 1)`.
+---
 
-- **HTML parse:** the next page's HTML is parsed with `new DOMParser().parseFromString(data, "text/html")`, then the `data-load-container` element is plucked from the new doc and inserted before the old one. The new container is hidden (`visibility: hidden, height: 0, overflow: hidden`) during the swap.
-- **Chrome `<use>` patch:** `setSvgs()` runs only on Chrome — for every `<use>` in the new container, it replaces the tag with one that uses the `xlink:href` attribute (instead of just `href`), because Chrome has historically had issues with `<use>` without the legacy attribute.
-- **Title and meta swap:** `setAttributes()` copies the new document's `<title>` and the `<meta name="description">` content, plus all `data-*` attributes on the new `<html>`.
-- **Error fallback:** if the `fetch` rejects, `window.location = href` performs a hard navigation — the SPA routing silently degrades.
+## Behavior & State
+
+### No-JS baseline
+
+- **Elements:** `html`, `#loader`, `.tl-inner`, `.u-anim-scroll`, `#menu`.
+- **State:** markup ships `class="no-js is-loading"`; the first line of the script swaps `no-js` for `js`.
+- **Rules:** under `.no-js`: `#loader { display: none }`, `.tl-inner, .c-home_text, .c-home_ctas_item, .u-anim-scroll, .c-home_monitor { transform: none; opacity: 1 }`, `.c-home_background { transform: none }`, ellipse fully drawn (`stroke-dashoffset: 0`), menu button hidden, footer contains the same anchors so navigation still works. All `is-*` driven hiding is scoped to `.js`.
+
+### Load lifecycle
+
+- **Elements:** `html`.
+- **State:** `is-loading` (initial) → `is-loaded` → `is-ready`.
+- **Events:** `DOMContentLoaded` → record `t0`; `window.load` → `ready = true`. Whichever is later of `ready` and `t0 + 600ms` (spec minimum so the column wipe is seen), with a 3000ms cap, triggers `loaded()`.
+- **Pseudo-code:**
+  1. `loaded()`: `html.classList.remove("is-loading"); html.classList.add("is-loaded")`.
+  2. `setTimeout(() => html.classList.add("is-ready"), 300)` (observed).
+  3. After 900ms set `#loader` `hidden` (all transitions done).
+- **Edge cases:** reduced motion → call `loaded()` immediately and add `is-ready` in the same frame; columns hidden without transition.
+
+### Hero film (generated stand-in for the video)
+
+- **Elements:** `#film` (fixed background canvas); also drawn into `.c-video-modal_film` when the modal is open.
+- **State:** `t` (seconds), `running` (bool), `w`, `h`, `dpr = Math.min(devicePixelRatio, 2)`.
+- **Events:** `resize` (debounced 150ms) → set `canvas.width = innerWidth * dpr`, `canvas.height = innerHeight * dpr`; `requestAnimationFrame` loop while `running`; menu open → `running = false` (observed: video pauses on menu open); menu close → `running = true`; `visibilitychange` hidden → pause.
+- **Pseudo-code (one frame):**
+  1. `ctx.fillStyle = "#0D0D0D"; ctx.fillRect(0, 0, w, h)`.
+  2. For three blobs `b` with colours `#3A2E25`, `#23313A`, `#4A4A4A`, radii `0.55w`, `0.45w`, `0.35w`, and phases `0`, `2.1`, `4.2`: centre `x = w * (0.5 + 0.32 * sin(t * 0.13 + phase))`, `y = h * (0.5 + 0.28 * cos(t * 0.11 + phase * 1.3))`; draw a radial gradient from the colour at alpha 0.9 to transparent; `globalCompositeOperation = "lighter"`.
+  3. A moving light streak: `globalCompositeOperation = "source-over"`; linear gradient band 18 % of `h` tall, `rgba(255,255,255,0.06)` centre to transparent, `y = (t * 40) % (h * 1.4) - h * 0.2`.
+  4. Grain: every 3rd frame, draw a pre-rendered 128×128 noise tile (`ImageData` with random grey 0–255 at alpha 10) as a pattern over the canvas.
+  5. `t += dt` (seconds, from rAF timestamp).
+- **Edge cases:** reduced motion → draw one frame at `t = 12` and stop; canvas unsupported → the figure's `--bg-subtle` + CSS fallback gradient `radial-gradient(60% 50% at 35% 40%, #3A2E25 0%, rgba(58, 46, 37, 0) 70%), radial-gradient(50% 50% at 70% 60%, #23313A 0%, rgba(35, 49, 58, 0) 70%), #0D0D0D` shows.
+
+### Monitor
+
+- **Elements:** `.c-home_monitor`, source `#film`.
+- **State:** `cw`, `ch` (backing size), `src` canvas.
+- **Events:** rAF (same loop as the film, after the film frame is drawn); `resize` → re-measure `getBoundingClientRect()` and set backing size × dpr.
+- **Pseudo-code:**
+  1. `ctx.clearRect(0, 0, cw, ch)`.
+  2. Cover-fit: `srcRatio = src.width / src.height; dstRatio = cw / ch`. If `dstRatio > srcRatio`: `dw = cw; dh = cw / srcRatio; dx = 0; dy = -(dh - ch) / 2`; else `dh = ch; dw = ch * srcRatio; dy = 0; dx = -(dw - cw) / 2`. `ctx.drawImage(src, dx, dy, dw, dh)`.
+  3. `ctx.globalCompositeOperation = "destination-in"`; `ctx.beginPath(); roundRect(ctx, 0, 0, cw, ch, ch / 2); ctx.fill()`; `ctx.globalCompositeOperation = "source-over"` (observed technique).
+  4. `roundRect` polyfill: if `ctx.roundRect` is missing, build the path with `moveTo`/`arcTo` on four corners.
+- **Edge cases:** reduced motion → draw once; menu open → skip frames (keep last).
+
+### Theme switch
+
+- **Elements:** `html`, `[data-theme-section="light"]` (`#projets`).
+- **State:** `html[data-theme]` ∈ `dark | light`.
+- **Events:** `IntersectionObserver` on `#projets` with `rootMargin: "-50% 0px -50% 0px"` (fires when the section crosses the viewport's horizontal centre line), `threshold: 0`.
+- **Pseudo-code:** on entry `isIntersecting` → `html.dataset.theme = "light"`; else `"dark"`.
+- **CSS:** `html { background: var(--bg-base); color: var(--text-primary); transition: color 0.3s var(--ease-out-cubic), background-color 0.6s var(--ease-out-cubic); }` (observed); sections use `background: var(--bg-base)` so they follow.
+- **Edge cases:** menu open forces dark visuals for the header (`has-menu-opened`); reduced motion → no transition.
+
+### Header scroll state
+
+- **Elements:** `html`.
+- **State:** `lastY`, `html.hide-quicknav` (scrollY > 200, observed), `html[data-scroll-direction]` ∈ `down | up`.
+- **Events:** `scroll` (passive, rAF-throttled): direction = `scrollY > lastY ? "down" : "up"` (ignore deltas < 4px); toggle `hide-quicknav`; `lastY = scrollY`.
+- **Edge cases:** run once on load; under `has-menu-opened` ignore scroll.
+
+### Menu open / close
+
+- **Elements:** `.c-header_menu-btn`, `#menu`, `.c-menu_close`, `.c-menu_main-nav_link`.
+- **State:** `open = false`; `html.has-menu-opened`; `#menu[inert]`.
+- **Events:**
+  1. `click` menu button → `setOpen(!open)`.
+  2. `click` close → `setOpen(false)`.
+  3. `click` any menu link → `setOpen(false)` (observed: menu closes 500ms after navigation starts; the build closes immediately and lets the anchor jump).
+  4. `keydown Escape` while open → `setOpen(false)`.
+  5. `keydown Tab` while open → trap focus inside `#menu` (+ the menu button).
+- **Pseudo-code `setOpen(v)`:** set `open`; toggle `html.has-menu-opened`; `menu.inert = !v`; button `aria-expanded = v` and label `menu.buttonOpen` / `menu.button`; `document.body.style.overflow = v ? "hidden" : ""`; film `running = !v`; if `v` focus the close button after 300ms, else focus the menu button.
+- **Edge cases:** reduced motion → no flips or column drops (instant); resize while open → no change.
+
+### Menu link hover (direction-aware)
+
+- **Elements:** each `.c-menu_main-nav_link` → `.c-menu_main-nav_overlay`, `.c-menu_main-nav_overlay_inner`.
+- **State:** per link `inside = false`.
+- **Events (only if `matchMedia("(hover: hover) and (pointer: fine)").matches`, observed):**
+  1. `mouseenter` → `fromTop = e.clientY < rect.top + rect.height / 2`; set overlay transform instantly (no transition) to `translateY(fromTop ? -101% : 101%)` and inner to the opposite; force reflow; re-enable transition (300ms `--ease-power2-out`); set both to `translateY(0)`.
+  2. `mouseleave` → `toTop = e.clientY < rect.top + rect.height / 2`; overlay to `translateY(toTop ? -101% : 101%)`, inner opposite.
+  3. `focus` → enter from the top; `blur` → leave to the bottom.
+- **Edge cases:** touch / coarse pointer → no overlay (plain links); reduced motion → overlay appears/disappears without slide (opacity only).
+
+### Clock
+
+- **Elements:** every `[data-clock]`.
+- **State:** `formatter = new Intl.DateTimeFormat("fr-CA", { timeZone: "America/Toronto", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })`; `last = ""`.
+- **Events:** `setInterval(tick, 250)` (observed).
+- **Pseudo-code:** `s = formatter.format(new Date()).replace(/\s/g, "")`; if `s !== last` → set `textContent` and `dateTime` on each `<time>`; `last = s`.
+- **Edge cases:** `Intl` time zone unsupported → fall back to local time; output always `HH:MM:SS` with `:` separators (replace `h`/` ` if the locale inserts them).
+
+### Scroll reveals (`.u-anim-scroll`)
+
+- **Elements:** `.u-anim-scroll` (project rows, projects head, footer head).
+- **State:** `.is-inview`.
+- **Events:** `IntersectionObserver` `threshold: 0.2`, `rootMargin: "0px 0px -10% 0px"`; add `.is-inview` once and unobserve.
+- **CSS:** `.js .u-anim-scroll { opacity: 0; transform: translate3d(0, -2.5rem, 0); transition: opacity var(--dur-medium) var(--ease-out-cubic), transform var(--dur-medium) var(--ease-out-cubic); }` `.u-anim-scroll.is-inview { opacity: 1; transform: none; }`; rows get `transition-delay: calc(var(--i) * 100ms)` with `--i` set inline 0–4 (observed `-delay-n` = 100ms steps).
+- **Edge cases:** no IO / reduced motion → add `.is-inview` to all at once.
+
+### Video modal
+
+- **Elements:** `[data-video-open]`, `#video-modal`, `.c-video-modal_close`, `.c-video-modal_film`.
+- **State:** `modalOpen = false`; `#video-modal[hidden]`, `.is-open`.
+- **Events:** click opener → remove `hidden`, next frame add `.is-open`, start drawing the film into the modal canvas (after 500ms, observed `appendDelay`), focus the close button, trap focus; click close / `Escape` (observed) / click on `.c-video-modal_bg` → remove `.is-open`, stop modal drawing after 250ms (observed `emptyTimeout`), set `hidden` after 600ms, return focus to the opener.
+- **Edge cases:** reduced motion → no scale/opacity transitions; single static frame in the modal.
 
 ---
 
@@ -532,57 +1054,65 @@ The loader is shown again on transitions but the columns re-animate up from `sca
 
 ### 3D models
 
-N/A — no `.glb`, `.gltf`, `.obj`, `.fbx`, or `.usdz` files were observed in the dump. The "monitor" element looks like a 3D-ish video but it is a flat `<canvas>` drawing the live `<video>` clipped to a `roundRect`. There is no WebGL or Three.js on the page.
+N/A — none in the dump. The "monitor" is a 2D canvas, not WebGL.
 
 ### Fonts
 
 | Family | Weights | Format(s) | Source | Self-hosted? |
 | --- | --- | --- | --- | --- |
-| Lausanne | 300 (light) | `woff2` (24,088 B) + `woff` (36,804 B) | `https://k72.ca/assets/fonts/Lausanne-300.woff2` | yes — `tmp/k72/fonts/Lausanne-300__01b7fa49.woff2`, `…__138a2716.woff` |
-| Lausanne | 500 (medium) | `woff2` (19,208 B) + `woff` (29,648 B) | `https://k72.ca/assets/fonts/Lausanne-500.woff2` | yes — `tmp/k72/fonts/Lausanne-500__39921038.woff2`, `…__5e142203.woff` |
-| `swiper-icons` | 400 | embedded font (webfont) | `https://k72.ca/assets/styles/main.css?v=...` | yes — embedded `@font-face` in the bundled `main.css` |
+| Lausanne | 300 | woff2 (24,088 B) + woff (36,804 B) | `https://k72.ca/assets/fonts/Lausanne-300.woff2` → `tmp/k72/fonts/Lausanne-300__01b7fa49.woff2` | yes (preloaded) |
+| Lausanne | 500 | woff2 (19,208 B) + woff (29,648 B) | `https://k72.ca/assets/fonts/Lausanne-500.woff2` → `tmp/k72/fonts/Lausanne-500__39921038.woff2` | yes (preloaded) |
+| swiper-icons | 400 | embedded in `main.css` | Swiper 11.2.8 | yes |
 
-Both Lausanne weights are preloaded with `<link rel="preload" as="font" type="font/woff2" crossorigin>` from the document head. The body uses `font-family: "Lausanne", -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif` — i.e. the actual face shown is always Lausanne unless it fails to load.
+All `font-display: swap`.
 
 ### Images
 
-| Local path | Type | Size | Source URL | Notes |
-| --- | --- | --- | --- | --- |
-| `tmp/k72/images/Capture_d’ecran_le_2025-09-17_a_18.11.25__4075979e.png` | PNG (jpg-served) | 335,197 B | `https://k72.ca/images/caseStudies/Capture_d%E2%80%99ecran_le_2025-09-17_a_18.11.25.png?w=1920&fm=jpg&s=53fb69332aedd6c1fa5499623c55789a` | Hero background poster (`1920 px` wide). |
-| `tmp/k72/images/Thumbnail__7487ba43.png` | PNG | 237,926 B | `https://k72.ca/images/caseStudies/iA_BRAND/Thumbnail.png?w=640&h=290&s=755b635c06d126151d64017fa1042a7c` | iA case study thumbnail; used in menu-link overlay under "Projets". |
-| `tmp/k72/images/50ff59cc0550df5b36543807a58db98c52e01a22274a317eafbfa5266941579b__59041124.png` | PNG | 208,912 B | `https://k72.ca/images/blog/blogImg/50ff59cc…png?w=640&h=290&s=4f8134f04fe18db7382b99cec63c95f5` | Blog post image (Blogue list). |
-| `tmp/k72/images/K72_article_ChatGPT_blogue__5c55aff7.jpg` | JPG | 42,148 B | `https://k72.ca/images/blog/blogImg/K72_article_ChatGPT_blogue.jpg?w=640&h=290&s=cec2aa341c22369e36e602c558c49e2a` | Blog post image. |
-| `tmp/k72/images/MEGGIE_640X290_2__d8106ee6.jpg` | JPG | 30,951 B | `https://k72.ca/images/teamMembers/MEGGIE_640X290_2.jpg?w=640&h=290&s=547adc6f80885f8627de0683f7e03362` | Team-member portrait thumbnail (menu "Agence" overlay). |
-| `tmp/k72/images/blank_copie_2__7ec3bd49.jpg` | JPG | 18,670 B | `https://k72.ca/images/teamMembers/blank_copie_2.jpg?w=640&h=290&s=b6f8d41383b2ee7821dcaec8b68295ec` | Team-member portrait (default). |
-| `tmp/k72/images/PJC_SiteK72_Thumbnail_640x290__3275a303.jpg` | JPG | 41,420 B | `https://k72.ca/images/caseStudies/PJC/Thumbnails/PJC_SiteK72_Thumbnail_640x290.jpg?w=640&h=290&s=ac50a70feaaa2601b3aacad544c6045b` | PJC case-study thumbnail. |
-| `tmp/k72/images/opengraph_k72_large__903369d8.jpg` | JPG | 36,709 B | `https://k72.ca/uploads/metadata/images/opengraph_k72_large.jpg` | OpenGraph image for social shares. |
-| `tmp/k72/images/favicon-16x16__f2264d29.png` | PNG | 576 B | `…/favicons/favicon-16x16.png` | |
-| `tmp/k72/images/favicon-32x32__25f01072.png` | PNG | 833 B | `…/favicons/favicon-32x32.png` | |
-| `tmp/k72/images/apple-touch-icon__fa01063c.png` | PNG | 1,589 B | `…/favicons/apple-touch-icon.png` | |
-| `playwright/images/img__*__*.gif` × 8 | GIF | 43 B each | various `?w=640&h=290&s=…` case-study URLs | 1×1 spacer / placeholder gifs, same SHA1 — used for lazy-load. |
-
-The "1×1 transparent" gifs are signature tiny-43-byte files. The case-study image URLs are signed with an HMAC query parameter (`s=…`), likely a CDN signature.
+| Local path | Type | Dimensions | Size | Source URL | Notes |
+| --- | --- | --- | --- | --- | --- |
+| `tmp/k72/images/Capture_d’ecran_le_2025-09-17_a_18.11.25__4075979e.png` | PNG (served as JPG) | 1920 wide | 335,197 B | `https://k72.ca/images/caseStudies/Capture_d%E2%80%99ecran_le_2025-09-17_a_18.11.25.png?w=1920&fm=jpg&s=…` | hero poster |
+| `tmp/k72/images/Thumbnail__7487ba43.png` | PNG | 640×290 | 237,926 B | `https://k72.ca/images/caseStudies/iA_BRAND/Thumbnail.png?w=640&h=290&s=…` | menu pill image (Projets) |
+| `tmp/k72/images/50ff59cc…__59041124.png` | PNG | 640×290 | 208,912 B | `https://k72.ca/images/blog/blogImg/50ff59cc….png?w=640&h=290&s=…` | blog image |
+| `tmp/k72/images/K72_article_ChatGPT_blogue__5c55aff7.jpg` | JPG | 640×290 | 42,148 B | `https://k72.ca/images/blog/blogImg/K72_article_ChatGPT_blogue.jpg?w=640&h=290&s=…` | blog image |
+| `tmp/k72/images/MEGGIE_640X290_2__d8106ee6.jpg` | JPG | 640×290 | 30,951 B | `https://k72.ca/images/teamMembers/MEGGIE_640X290_2.jpg?w=640&h=290&s=…` | menu pill image (Agence) |
+| `tmp/k72/images/blank_copie_2__7ec3bd49.jpg` | JPG | 640×290 | 18,670 B | `https://k72.ca/images/teamMembers/blank_copie_2.jpg?…` | default portrait |
+| `tmp/k72/images/PJC_SiteK72_Thumbnail_640x290__3275a303.jpg` | JPG | 640×290 | 41,420 B | `https://k72.ca/images/caseStudies/PJC/Thumbnails/PJC_SiteK72_Thumbnail_640x290.jpg?…` | case thumbnail |
+| `tmp/k72/images/opengraph_k72_large__903369d8.jpg` | JPG | not recorded | 36,709 B | `https://k72.ca/uploads/metadata/images/opengraph_k72_large.jpg` | OG image |
+| `tmp/k72/images/favicon-16x16__f2264d29.png`, `favicon-32x32__25f01072.png`, `apple-touch-icon__fa01063c.png` | PNG | 16 / 32 / 180 | 576 / 833 / 1,589 B | `…/favicons/…` | favicons |
+| `playwright/images/img__*.gif` × 8 | GIF | 1×1 | 43 B each | case-study URLs | lazy-load spacers |
 
 ### SVGs & icons
 
-- **Inline SVGs observed in HTML:** the K72 monogram in the header logo (full path of the `logo` symbol, 103×44 viewBox), and the `<svg><ellipse>` inside the `<mark>` that wraps "créativité" in the H1 (this is a *placeholder* — the real animated SVG is rendered by the `Circle` JS module and replaces the inner HTML).
-- **Standalone SVG files in dump:**
-  - `tmp/k72/svgs/sprite__f6be93e9.svg` (5,846 B) — the 10-symbol sprite: `arrow`, `big-arrow`, `burger`, `close`, `globe`, `happy`, `heart`, `logo`, `quote`, `quote-fr`. 283×843 viewBox; one `<defs>` with `<symbol>`s; referenced via `<use xlink:href="assets/images/sprite.svg#burger">` etc.
-  - `tmp/k72/svgs/safari-pinned-tab__f8d1aa0c.svg` (7,394 B) — the Safari pinned-tab mask icon.
-- **Icon system:** custom hand-rolled SVG sprite, no third-party icon library. Stroke width 2–3, `stroke-linecap: square`, no fills except `globe` and `heart` (path-filled in their symbol).
+- Inline: header monogram (103×44 viewBox) and the H1 ellipse placeholder (replaced at runtime by the `Circle` module; server-side dash values `stroke-dasharray: 1120.67px, 435.449px; stroke-dashoffset: -870.397` for a 758×118.5 box).
+- Files: `tmp/k72/svgs/sprite__f6be93e9.svg` (5,846 B, 10 symbols), `tmp/k72/svgs/safari-pinned-tab__f8d1aa0c.svg` (7,394 B).
+- Icon system: custom sprite, stroke 2–3, square caps.
 
 ### Audio & video
 
 | Local path | Type | Notes |
 | --- | --- | --- |
-| `playwright/media/69496b2d__c5022f5c` (no extension, 7,070,986 B / 6.7 MB) | MP4 video (H.264, 1080p) | The hero background video. Original URL: `https://player.vimeo.com/progressive_redirect/playback/1119600858/rendition/1080p/file.mp4?loc=external&log_user=0&signature=c4a137161d6ce80a52c50c7ee23d4fdf8df103bfc816252fc304e317a43bacc6`. Served by Vimeo's progressive-redirect CDN, `muted playsinline loop`, used as the hero `c-home_background video`. The `Monitor` module draws frames from this same `<video>` into the inline canvas. |
-| (none in dump) | MP3 / OGG | The site has `.c-audio-sample` markup for case-study audio but no audio asset is downloaded on the homepage. |
+| `playwright/media/69496b2d__c5022f5c` (7,070,986 B) | MP4 H.264 1080p | hero film from Vimeo progressive CDN; `muted playsinline loop`; also the Monitor's source |
+| (none) | audio | `.c-audio-sample` exists in CSS; no audio file on the homepage |
 
-### Other
+Other: `tmp/k72/other/site__773f43dc.webmanifest` (492 B), `tmp/k72/js/app__33e5f4aa.js` (544,410 B), `tmp/k72/css/main__691b85c4.css` (176,450 B).
 
-- `tmp/k72/other/site__773f43dc.webmanifest` — `site.webmanifest` (492 B), the PWA manifest (`name`, `short_name`, `start_url`, `display`, theme colour `#ffffff`, maskable icon set).
-- `tmp/k72/js/app__33e5f4aa.js` — 544,410 B, the entire JS bundle (Locomotive + GSAP + Swiper + 25 modules).
-- `tmp/k72/css/main__691b85c4.css` — 176,450 B, the main stylesheet (reset + utilities + every `c-*` component, includes the Swiper 11.2.8 build at the top).
+### Substitution plan for the build
+
+| Original asset / role | Build replacement | Exact recipe |
+| --- | --- | --- |
+| Hero MP4 film + poster | procedural canvas film | Behavior → Hero film: base `#0D0D0D`, blobs `#3A2E25` / `#23313A` / `#4A4A4A` (radial, `lighter`), white streak at 6 %, grain tile alpha 10; overlay `rgba(0, 0, 0, 0.35)` |
+| No-canvas fallback | CSS gradient | `radial-gradient(60% 50% at 35% 40%, #3A2E25 0%, rgba(58, 46, 37, 0) 70%), radial-gradient(50% 50% at 70% 60%, #23313A 0%, rgba(35, 49, 58, 0) 70%), #0D0D0D` on `.c-home_background` |
+| Monitor source (same video) | the film canvas | drawn with cover-fit + stadium clip |
+| Menu pill images (case / team thumbnails, 640×290) | CSS gradient pills | `.-p1 { background: linear-gradient(120deg, #3A2E25 0%, #8C6A4F 100%); }` `.-p2 { background: linear-gradient(120deg, #23313A 0%, #6F8A99 100%); }` `.-p3 { background: radial-gradient(circle at 30% 40%, #FFFFFF 0 12%, #4A4A4A 13% 100%); }` `.-p4 { background: repeating-linear-gradient(90deg, #000000 0 6px, #333333 6px 12px); }` |
+| Contact link pills | heart SVG | Iconography → Heart, `fill: currentColor` (black on lime) |
+| Monogram logo | text wordmark | `K72`, Inter Tight 500, `2.25rem`, `letter-spacing: -0.02em` |
+| Sprite icons | inline SVGs written for the build | Iconography table |
+| Showreel iframe | canvas film in the modal | same renderer, 16:9 box |
+| Lausanne | Inter Tight 300 / 500 | Google Fonts link above |
+| Favicon | SVG data URI | `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000000'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23D3FD50' stroke-width='2'/%3E%3C/svg%3E` |
+| OG image | omitted | — |
+
+The build MUST NOT hotlink or copy any asset from the original site.
 
 ---
 
@@ -590,220 +1120,325 @@ The "1×1 transparent" gifs are signature tiny-43-byte files. The case-study ima
 
 ### Principles
 
-- One signature easing: **`cubic-bezier(0.215, 0.61, 0.355, 1)`** (commonly referred to as "easeOutCubic") — used for almost every micro-interaction and entry. A second easing **`cubic-bezier(0.165, 0.84, 0.44, 1)`** ("easeOutQuart") is used for slower page-scale moments (hero video scale, monitor canvas). The text-line reveal uses **`cubic-bezier(0.23, 1, 0.32, 1)`** ("easeOutQuint") for a slightly more dramatic end-stop. The accordion details module uses **`cubic-bezier(0.33, 1, 0.68, 1)`** (easeOutCirc) for its 300 ms height tween. GSAP's `power2.out` and `power2.inOut` are used inside the JS modules (MainNav hover, Circle intro, Stack compute).
-- Default durations: 150 ms (hover/focus micro), 300 ms (small state change), 600 ms (page-level entry), 900 ms (hero reveal, text-line reveal).
-- Motion is always class-driven (`is-loading` → `is-loaded` → `is-ready`, then per-element `is-inview` via Locomotive Scroll). No animation runs until the bundle has loaded and the page is ready.
-- The site uses **two easings for two scales of motion** — the more aggressive `0.23, 1, 0.32, 1` for "first-paint" reveals (the H1, the layered punchline) and the more reserved `0.215, 0.61, 0.355, 1` for everything else. This creates a subtle hierarchy: the first thing you see is also the most confident.
-- All transitions are GPU-accelerated where possible: `transform` and `opacity` dominate, with `width`/`height`/`border-radius` used only in the `ImageGallery` and `VideoFeatured` morphs. Layout-thrashing properties (`top`, `left`, `margin`, `padding`) are avoided in transitions; GSAP uses `force3D: true` to push 2D transforms onto the GPU.
+- Easings (observed): `--ease-out-cubic` for almost everything; `--ease-out-quart` for page-scale moments (film scale, monitor); `--ease-out-quint` for the first-paint line reveal; `--ease-out-circ` for accordions (not built); `--ease-power2-out` / `--ease-power2-inout` for the menu hover and ellipse.
+- Durations: `--dur-micro` 150ms (hover colour, quicknav wipe), `--dur-wipe` 200ms (banner wipe), `--dur-small` 300ms (rows, menu hover, close), `--dur-medium` 600ms (entries, menu flips, theme bg), `--dur-large` 900ms (line reveal, film scale, monitor).
+- Motion is class-driven: nothing animates before `is-loaded`; reveals after `is-ready` or `is-inview`.
+- Only `transform` and `opacity` animate (plus `color` / `background-color` for hover and theme).
 
 ### Specific behaviors
 
-- **Link hover (header quicknav):** the black `::before` of the `.c-header_link` is masked by a lime `::after` that wipes down from the top via `transform: translate3d(0, -102%, 0) → translate3d(0, 0, 0)` over 150 ms. Text turns black over the lime.
-- **Button hover (`.c-button`):** color → `#D3FD50`, 150 ms (no fill change unless `.c-button.-dark-hover` is set, in which case background goes black and text white over 300 ms).
-- **Hero entry:** the H1 lines slide up out of overflow via the text-lines pattern; the body paragraph, the two CTAs, and the `MONTREAL_…` clock then stagger in over 600 ms; the canvas monitor fades and slides 500 ms after `is-loaded`; the video poster scales from 1.5× to 1× over 900 ms. Total first-paint choreography is ~1.5 s.
-- **Menu open/close:** five loader columns drop from the top (300 ms, right-to-left stagger); the four main-nav rows 3D-flip from `rotateX(90deg)` (300–480 ms stagger, 600 ms); the langswitcher and footer fade in last. The home video is paused on open and resumed on close.
-- **Menu link pointer-direction hover:** the `MainNav` module reads `e.clientY` vs `window.cursorPosition.y` (and falls back to `getBoundingClientRect` mid-line) to decide whether the lime overlay slides in from the top or the bottom. This is one of the more distinctive micro-interactions.
-- **Section reveal on scroll:** Locomotive Scroll drives a global "in view" state; `u-anim` and `u-anim-scroll` utility classes are the standard pattern (opacity 0 → 1, `translate3d(0, -40px, 0) → 0`, 600 ms `cubic-bezier(0.215, 0.61, 0.355, 1)`, with `-delay-1` … `-delay-20` modifier classes that add 100 ms each).
-- **Page transition:** the loader is replayed (columns scale up, the page is swapped, columns scale back down), then `is-ready` is added 300 ms later.
-- **Scroll-direction indicator:** `<html data-scroll-direction="up|down">` is updated on every scroll. Down is the default; the lime `c-banner` rotates `-5deg` and rotates to `+5deg` on scroll-up. The contact-page `c-contact_happyface svg` rotates between `+45deg` and `-15deg` based on scroll direction.
-- **Image gallery custom cursor:** a 15 vw `mix-blend-mode: difference` SVG follows the mouse, scaling X by -1 on the "back" slide to indicate direction.
-- **Work thumb hover:** image scale 1.05× + 20% black overlay wipe, 300 ms.
-- **Team row hover:** full-row lime wipe + text color flip to black.
-- **Banner hover:** white wipe-up under the lime text.
-- **Video thumb hover:** circular video morphs to full-rect, video plays.
-- **Pointer-direction detection window:** `window.cursorPosition = { x: 0, y: 0 }` is updated on every `mousemove` (line 14258 of `app.js`). Modules read this to compute hover direction.
-- **Loader re-play on transition:** the SPA router does not re-trigger the loader; it just removes/adds the `is-ready` class. The `is-loading` class is only ever set on the very first paint.
+- **Button hover:** colour (and therefore border) → `#D3FD50`, 150ms `--ease-out-cubic`.
+- **Quicknav hover:** lime `::after` `translateY(-102%) → 0`, 150ms; label black.
+- **Row hover:** lime `::before` `scaleY(0 → 1)` from the top, 300ms; text black.
+- **Banner hover:** white `::before` `scaleY(0 → 1)` from the bottom, 200ms; scroll-up flips rotation `-5deg → 5deg`, 600ms.
+- **Menu link hover:** lime overlay slides in from the entry side, 300ms `--ease-power2-out`; marquee loops 10s linear.
+- **Menu open:** veil, columns, close, flips, footer — see `menu-open` timeline.
+- **Hero entry:** see `k72-load` timeline (~1.6s total).
+- **Cursor:** `cursor: wait` on `html.is-loading` (observed); `cursor: pointer` on links/buttons; no custom cursor on the homepage.
+- **Selection:** lime background, black text.
+- **Scroll:** native (`scroll-behavior: smooth` on `html`, spec, off under reduced motion); `scroll-padding-top: var(--header-h)`.
 
 ### Reduced motion
 
-The `AccordionDetails` module checks `window.matchMedia("(prefers-reduced-motion: reduce)").matches` and sets `DURATION = 0`, collapsing the height tween to an instant. The `Stack` module guards its GSAP work with `if (!html.classList.contains("has-scroll-smooth")) return;`, which effectively disables its sticky-stack layout for users who would experience disorienting scroll-locking. Locomotive Scroll is still used for the in-view hooks; the strong hero / text-line reveal animations do **not** appear to be disabled explicitly, but no `prefers-reduced-motion: reduce` block was observed in the stylesheet, which is a known accessibility gap on the site.
+The original only honours `prefers-reduced-motion` in `AccordionDetails` (sets duration 0); loader spinner, ellipse loop, marquees, flips and line reveals keep running — an accessibility gap. The build does better:
 
-- **Scope of reduced-motion respect:** only `AccordionDetails` reads the media query. GSAP timelines (`Circle`, `MainNav`, `Monitor`, `Stack`, `ElasticList`) and CSS keyframes (`loaderSpinnerCol`, `monitorAppear`, `teamFeaturedMemberLineInner`, `bannerInner`, `audioSamplePulse`, `slide`) do not. For a user who prefers reduced motion, the loader spinner, the lime circle ping-pong, the marquee banners, and the team-name marquees will all keep running. The `prefers-reduced-motion: reduce` query in the site's CSS is **absent**; the only explicit handling is the runtime guard in `AccordionDetails.js:14092`.
+```css
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; transition: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .c-circle_svg ellipse { animation: none !important; stroke-dashoffset: 0; }
+  .c-circle_svg { animation: none !important; }
+  .c-menu_marquee, .c-banner_track { animation: none !important; transform: none; }
+  .tl-inner, .c-home_text, .c-home_ctas_item, .u-anim-scroll { transform: none !important; opacity: 1 !important; }
+  .c-home_background { transform: none !important; }
+}
+```
+
+JS: `const reduce = matchMedia("(prefers-reduced-motion: reduce)")`. When it matches: skip the 600ms loader minimum, draw the film and monitor once, no direction-aware slide (opacity swap), clock still ticks (content change, not motion).
+
+---
+
+## Responsive Behavior
+
+| Breakpoint | Media query | Gutter | Columns | Changes |
+| --- | --- | --- | --- | --- |
+| Desktop (default styles) | none (≥ 1000px) | 0.625rem | 20 on `100vw - 13.125rem` | H1 9.5vw; CTAs 6.5vw; quicknav visible; clock visible; menu footer visible; 5 loader/menu columns |
+| Root steps | `(min-width: 1200px)` / `(1600px)` / `(2000px)` / `(2400px)` | — | — | root 16 / 17 / 18 / 20px |
+| Clock size | `(min-width: 1400px)` | — | — | clock 1.25rem |
+| Tablet and below | `(max-width: 999px)` | 0.625rem | 20 | root 14px; H1 12vw; CTAs 10.5vw, wrap; paragraph 18.75rem centred; quicknav hidden; clocks hidden; menu footer hidden; menu links 14vw; 3 columns |
+| Video modal | `(max-width: 1199px)` | — | — | modal content 90 % wide |
+| Mobile | `(max-width: 699px)` | 0.625rem | 20 → rows collapse | H1 11vw, padding 0; row grid → 2 lines; 2 loader/menu columns; projects head stacks |
+| Portrait | `(max-aspect-ratio: 1/1)` | — | — | footer head 10vw, footer `min-height: auto` |
+| Landscape | `(min-aspect-ratio: 1/1)` | — | — | footer `min-height: 62vh` |
+
+Per section:
+
+- **Header:** logo and menu button at all sizes; quicknav only ≥ 1000px.
+- **Hero:** H1 lines never wrap (`nowrap`); at 320px line 2 ≈ 8em × 35.2px = 282px ≤ 300px available. CTAs wrap to two centred rows below ~600px. Paragraph `max-width: 100%`.
+- **Projects:** `(max-width: 699px)` `.c-row { grid-template-columns: 2.5rem 1fr auto; row-gap: 0.25rem }`, `.c-row_tag` moves to row 2 under the name (`grid-column: 2 / 3`), year stays right.
+- **Banner:** the section clips the 120vw rotated band with `overflow: hidden`; nothing else changes.
+- **Footer:** foot grid 3 → 2 columns ≤ 999px; head stacks on narrow widths (`flex-wrap`).
+- **320px:** no horizontal overflow: `html, body { overflow-x: clip }` is allowed ONLY on `#banniere` (the rotated band); every other element must fit by its own sizing. The email pill uses `overflow-wrap: anywhere` and `max-width: 100%`.
+- **Touch (`hover: none`):** no menu overlay slide (links stay white on black); row lime wipe shows on `:active` (tap) and `:focus-visible`; banner wipe on `:active`; buttons go lime on `:active`.
 
 ---
 
 ## Content & Voice
 
-- **Tone:** Confident, slightly philosophical, deliberately short. The H1 reads in three lines: "L'étincelle / qui génère / la créativité" — *the spark that generates creativity*. The body paragraph is one 49-word paragraph in French, with no bullet points and no further decomposition.
-- **Body copy (paraphrased):** the agency thinks every action is in service of nourishing the brand — tomorrow, in five months, in five years. They look for the friction that creates the spark. To stay honest they speak without filter, say what needs to be said, do what needs to be done.
-- **Sentence length:** short to medium. Active voice. No exclamation points, no rhetorical questions, no superlatives. The body uses long em-dashes to break clauses ("— pour assurer une relation honnête, —").
-- **Capitalization:** Sentence case in the body paragraph; **uppercase everywhere else** (hero, headings, CTAs, socials, menu links, legal). The word "à" is rendered with a grave in the body ("pour nourrir la marque") but the agency tagline in the meta is "K72 est une agence qui pense chaque action pour nourrir la marque. Demain, dans 5 mois et dans 5 ans."
-- **Punctuation:** Oxford comma not applicable (French quotation style: « guillemets »). Em-dashes are spaces around the dash ("— pour").
-- **CTA vocabulary:** only five buttons observed on the homepage:
-  - **Projets** (work / projects)
-  - **Agence** (the agency)
-  - **Menu** (the menu opener)
-  - **Fermer** (close — modal / menu)
-  - **MONTREAL_16:02:40** (the live clock, not a CTA per se, but a kind of live status)
-- **URLs in French:** `/travail`, `/agence`, `/contact`, `/blogue`, `/politique-de-confidentialite`, `/avis-de-confidentialite`. The English mirror is at `/en` (linked from the langswitcher in the menu).
-- **HTML `lang` attribute:** `lang="fr"` on the document element. `<html lang="fr" data-theme="dark" data-template="home" data-has-quicknav="false">`.
-- **Tagline (paraphrased, the original is in the meta description):** "K72 is an agency that thinks every action through as a way of nourishing the brand — tomorrow, in five months, in five years." This rephrasing is from a direct read of `<meta name="description">`; do not paste the original.
-- **Homepage hero copy (paraphrased):** the H1 reads "The spark that generates the creativity" with "créativité" hand-circled in lime. The 49-word body paragraph expands the agency philosophy: every action is in service of brand nourishment, the agency seeks the friction that creates the spark, and it operates without filter — saying what needs to be said, doing what needs to be done.
-- **Internal links visible from the homepage:** "Projets (17)" (work), "Agence" (about), "Contact", "Blogue" — plus the legal links "Politique de confidentialité", "Avis de confidentialité", "Rapport éthique" (external EthicsPoint), and "Options de consentement" (a button that opens Didomi preferences).
-- **Language convention:** all the menu and CTA copy is French, but the code comments in the CSS are English ("Bump up the font-size", "Wider gutters", etc.).
+- **Language:** French (Québec). `lang="fr"` on `<html>`. A language switcher shows `FR / EN`; EN links to `#` in the sample.
+- **Tone:** confident, slightly philosophical, short. Active voice, no exclamation marks, no superlatives, no rhetorical questions.
+- **Sentence length:** H1 is one noun phrase over three lines (≈ 25–36 characters); the paragraph is 40–50 words in 2–3 sentences with one colon or em dash.
+- **Capitalization:** UPPERCASE for every display, button, label, menu item, clock and legal link; sentence case only in paragraphs and row descriptions.
+- **Punctuation:** French typography: non-breaking space before `:` `;` `?` `!` (`&nbsp;`), guillemets « » for quotes, em dash with spaces.
+- **CTA vocabulary:** single nouns — Projets, Agence, Contact, Blogue, Menu, Fermer.
+- **Typographic tics:** underscore joiners (`MONTRÉAL_14:02:40`), counts in parentheses after nav labels (`PROJETS (05)`).
+- **Names:** all project and client names in the sample are fictional.
+
+### Copy deck for the build
+
+| Key | Where | Text | Chars |
+| --- | --- | --- | --- |
+| `meta.title` | `<title>` | K72 — Étude de design (échantillon) | 35 |
+| `meta.description` | meta description | Étude d'une page d'agence : film plein écran, titre géant, ellipse lime et menu en colonnes. | 92 |
+| `skip.label` | `.skip-link` | Aller au contenu | 16 |
+| `brand.wordmark` | `.c-header_logo` | K72 | 3 |
+| `brand.label` | logo `aria-label` | K72, retour à l'accueil | 23 |
+| `quicknav.label` | quicknav `aria-label` | Navigation rapide | 17 |
+| `quicknav.projects` | quicknav 1 | Projets (05) | 12 |
+| `quicknav.agency` | quicknav 2 | Agence | 6 |
+| `menu.button` | menu button label | Menu | 4 |
+| `menu.buttonOpen` | menu button label (open) | Fermer | 6 |
+| `menu.close` | `.c-menu_close` `aria-label` | Fermer le menu | 14 |
+| `menu.navLabel` | menu nav `aria-label` | Navigation principale | 21 |
+| `menu.lang` | langswitcher | FR / EN | 7 |
+| `menu.links[0]` | menu link 1 (`#projets`) | Projets | 7 |
+| `menu.links[1]` | menu link 2 (`#accueil`) | Agence | 6 |
+| `menu.links[2]` | menu link 3 (`#contact`) | Contact | 7 |
+| `menu.links[3]` | menu link 4 (`#banniere`) | Blogue | 6 |
+| `hero.line1` | H1 line 1 | L'audace | 8 |
+| `hero.line2a` | H1 line 2, before monitor | qui | 3 |
+| `hero.line2b` | H1 line 2, after monitor | allume | 6 |
+| `hero.line3a` | H1 line 3, before circle | la | 2 |
+| `hero.line3b` | H1 line 3, circled word | fougue | 6 |
+| `hero.text` | `.c-home_text` | Nous bâtissons des marques qui tiennent la distance. On écoute d'abord, on gratte l'idée jusqu'à l'os, puis on la pousse là où personne ne l'attendait. Pas de détour ni de jargon&nbsp;: une conversation franche, du premier croquis à la dernière image. | 247 |
+| `hero.cta1` | CTA 1 (`#projets`) | Projets | 7 |
+| `hero.cta2` | CTA 2 (`#contact`) | Agence | 6 |
+| `clock.city` | `.c-clock_city` | Montréal | 8 |
+| `projects.title` | `#projects-title` | Projets choisis | 15 |
+| `projects.count` | count label | (05) | 4 |
+| `projects.reel` | reel button | Voir la bobine | 14 |
+| `projects.rows[0]` | row 1 (index · name · discipline · year) | 01 · Brume Nordique · Identité · 2026 | — |
+| `projects.rows[1]` | row 2 | 02 · Atelier Saule · Campagne · 2025 | — |
+| `projects.rows[2]` | row 3 | 03 · Coop Rivière · Plateforme web · 2025 | — |
+| `projects.rows[3]` | row 4 | 04 · Maison Ferro · Motion · 2024 | — |
+| `projects.rows[4]` | row 5 | 05 · Studio Pivot · Stratégie · 2023 | — |
+| `banner.label` | `#banniere` `aria-label` | Démarrer un projet | 18 |
+| `banner.text` | banner unit (×4 per inner) | Démarrons quelque chose — | 25 |
+| `footer.title` | footer H2 | Parlons-en | 10 |
+| `footer.email` | footer email pill | bonjour@agence.example | 22 |
+| `footer.socials` | social pills (visible / sr) | FB / Facebook · IG / Instagram · IN / LinkedIn · BE / Behance (all `href="#"`) | — |
+| `footer.legal[0]` | legal link | Confidentialité | 15 |
+| `footer.legal[1]` | legal link | Avis | 4 |
+| `footer.legal[2]` | legal link | Éthique | 7 |
+| `footer.legal[3]` | legal button | Options de consentement | 23 |
+| `footer.top` | back-to-top | Haut de page | 12 |
+| `modal.title` | modal heading (sr only) | Bobine de l'agence | 18 |
+| `modal.close` | modal close | Fermer | 6 |
+
+H1 full reading order: "L'audace qui allume la fougue" (29 characters). The monitor canvas and the ellipse SVG are `aria-hidden`. The hero CTA 2 reads "Agence" but links to `#contact` because the sample has no agency section (spec).
 
 ---
 
 ## Information Architecture
 
-The dump covers the homepage (`/`) only — the static-fetch attempts on `/Agence K72`, `/Accueil`, `/K72 est une agence…`, and `/website` all returned Cloudflare challenge errors and were not captured. The other top-level routes are inferred from the in-page links in the homepage.
+| Route | Purpose | In the sample |
+| --- | --- | --- |
+| `/` | title card homepage (observed) | `#accueil` |
+| `/travail` (`/en/work`) | case-study index, 17 projects | `#projets` |
+| `/agence` | about / team (about hero, team rows, featured member marquees) | CTA 2 / menu link 2 → `#accueil` and `#contact` |
+| `/contact` | contact punchline, info columns, socials, lime banner | `#contact` |
+| `/blogue` | blog list (20-col header, filter pills, cards with 50px radius) | menu link 4 → `#banniere` |
+| `/politique-de-confidentialite`, `/avis-de-confidentialite` | legal | `href="#"` |
+| external ethics, social profiles | external | `href="#"` |
 
-| Route | Purpose | Primary component(s) | Notes |
-| --- | --- | --- | --- |
-| `/` | Marketing homepage | Hero with looping video, oversized punchline, body paragraph, two CTAs, MONTREAL clock | Observed. |
-| `/travail` (English `/en/work`) | Case-study index (17 projects) | Likely `c-work-thumb` cards, elastic scroll list | Linked from quicknav and menu as "Projets (17)". |
-| `/agence` (English `/en/agence`) | About / team page | `c-about-hero` intro, `c-team` list, `c-team_featured_member` marquee, "L'étincelle" `c-about-hero_title` | Linked from quicknav. |
-| `/contact` (English `/en/contact`) | Contact | `c-contact_punchline` (10 vw), `c-contact_infos` columns, `c-contact_socials`, `c-banner` marquee | Linked from menu. |
-| `/blogue` (English `/en/blog`) | Blog index | `c-blog-list_header` (20-col grid), `c-blog-list_filters` pills, `c-blog-list_container` 1/2/3 column, `c-blog-list_el_image` (50 px border-radius) | Linked from menu. The `modularLoad` has a `transitions: { blog: {} }` entry so the page is loaded via the SPA router. |
-| `/politique-de-confidentialite` | Privacy policy (light text page) | Standard `c-block-text` 16/20 width | In menu legal list. |
-| `/avis-de-confidentialite` | Privacy notice (Didomi-rendered) | Didomi iframe | In menu legal list. |
-| (external) `https://secure.ethicspoint.com/...` | Ethics reporting | new tab | In menu legal list. |
-| `https://www.facebook.com/K72.ca/` | FB | external | Social pill, `FB` label. |
-| `https://www.instagram.com/k72_creation/` | IG | external | Social pill, `IG` label. |
-| `https://www.linkedin.com/company/k72` | LI | external | Social pill, `IN` label. |
-| `https://www.behance.net/agenceK72` | BE | external | Social pill, `BE` label. |
-
-For each non-home route the navigation runs through the custom `modularLoad` SPA router: the new page is fetched, `data-load-container` is replaced, modules are destroyed and re-initialized. There is no `popstate` recovery other than the built-in `popstate` listener; the menu's langswitcher uses `data-load="false"` to opt out of SPA navigation and do a hard `window.location = href`.
-
-### `data-template` taxonomy
-
-The `<html data-template="...">` attribute is used to scope CSS to a particular page template. Observed values:
-
-- `home` — the homepage. Adds `.c-home_punchline`, `.c-home_text`, `.c-home_ctas`, `.c-home_background`, etc.
-- `case-study-list` — the case-study index. Reveals the custom scrollbar in lime.
-- `case-study-details` — a single case-study page. Also reveals the lime scrollbar; likely hosts the layered punchline, image gallery, and project summary.
-
-Other `data-template` values (not observed but likely) include `blog`, `blog-details`, `about`, `contact`, `search`. Each is set by the CMS when the page is rendered server-side.
+`data-template` values observed: `home`, `case-study-list`, `case-study-details` (the last two turn the custom scrollbar thumb lime). The sample uses `data-template="home"` on `<html>`. All links are in-page anchors; no request leaves the page.
 
 ---
 
 ## Accessibility
 
-- **Color contrast:** White on `#000000` is 21:1. Lime `#D3FD50` on `#000000` is **15.4:1** (AA-Large and AAA pass). Lime as a *background* with `#000000` text is the same 15.4:1. The 30% white used for `c-menu_langswitcher` (`rgba(255, 255, 255, 0.3)`) on `#000000` is ~5.5:1, AA-Large pass, AA fail. Black on white forms use `lightgray`/`darkgray`/`dimgray` for borders (computed by named CSS colors, not theme-bound).
-- **Focus indicators:** focus styles inherit the hover treatment (most `:hover` rules are paired with `:focus`); the only explicit focus ring is on form fields (border-color darkening). No custom focus ring is drawn elsewhere; on the lime-on-black `c-button:hover` the focus is implicit (the lime colour is the indicator). This is **insufficient** for WCAG 2.4.7 — the focus treatment should be visible without depending on colour alone.
-- **Keyboard:** all buttons (`<button>`), links (`<a>`) and the burger/menu togglers are native elements, so they are reachable and operable with Tab/Enter/Space. The `<button data-header="menu-toggler">` is correctly identified; the `VideoModal` module listens for the Escape key. No skip-to-content link was observed in the header.
-- **Screen reader landmarks:** `<header>`, `<nav>`, `<a class="c-header_logo">` (with `u-screen-reader-text` "K72" inside), `<div data-load-container>` as the implicit main, and the form `<noscript>` iframe is also present. There is no explicit `<main>` element, no `aria-label` on the menu, and no `role="banner"` declarations.
-- **Loader / motion:** `html.is-loading` sets `cursor: wait`. The loader veil is removed once ready. `prefers-reduced-motion: reduce` is *partially* respected (only the `AccordionDetails` module reads it). The hero scale, the text-line reveal, the menu 3D flip, and the circle ping-pong are **not** disabled under reduced-motion, which is an a11y gap.
-- **Alt text:** observed `alt=""` on decorative images, `alt=""` on the team portraits inside the JS-rendered marquee. The hero `<video>` has no `<track>` subtitles. Sprite icons use `role="presentation" alt=""` and `aria-hidden="true"` correctly.
-- **Lang:** `lang="fr"` is set on `<html>`. The Didomi notice is also `lang="fr"`. There is no `lang="en"` switching on the `<html>` element when navigating to `/en` (the langswitcher simply links to it).
-- **Heading order:** the homepage has exactly one `<h1>` (the punchline). The menu, header, footer and inline content use no other heading levels — there is no `h2/h3` on the homepage. This is a structural weakness: assistive tech users land in the H1 with no roadmap for the rest of the page.
-- **List semantics:** the menu uses `<ul><li><a>` correctly. The socials use `<ul><li><a>`. The CTAs are a flat `<ul><li><a>`.
-- **Forms:** form labels, inputs, and checkboxes use proper `<label>`/`<input>` pairings, but the consent banner is the only form on the homepage.
-- **i18n:** the page does not set `lang="en"` on the English mirror. The langswitcher simply links to `/en`, which is its own page.
-- **Vendor accessibility stacks:** the Didomi consent notice is announced as a polite overlay with the agency's own CSS overrides. The 6sense tag is purely a tracking pixel and is invisible.
+- **Color contrast:** see Color → Pairings (white/black 21:1; lime/black 17.94:1; secondary `#999999` 7.37:1; light-theme dim `#666666` 5.74:1). The 30 % white (2.48:1) is never used for text that conveys information.
+- **Original shortfalls and build fixes:**
+  - No visible focus ring (colour change only) → build adds `outline: 3px solid #D3FD50; outline-offset: 4px` on dark, `3px solid #000000` on light/lime surfaces.
+  - No skip link, no `<main>` → build adds both.
+  - Only one heading on the page → build adds `h2` for projects, footer and the modal (sr-only).
+  - Reduced motion mostly ignored → build honours it everywhere.
+  - v1 contrast numbers were wrong (see Color); corrected.
+- **Focus indicators:** `:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }`; `html[data-theme="light"] :focus-visible, .c-row:focus-visible, .c-banner:focus-visible { outline-color: #000000; }`; `:focus:not(:focus-visible) { outline: none; }`.
+- **Keyboard:** order = skip link → logo → quicknav (desktop) → menu button → H1 region (non-focusable) → CTA 1 → CTA 2 → reel button → 5 rows → banner → footer email → socials → legal → back-to-top. Menu: focus moves to close button on open; Tab cycles within the menu and the menu button; `Escape` closes; focus returns to the menu button. Modal: same pattern, `Escape` closes (observed).
+- **Landmarks:** `<header>` banner; `<nav aria-label="Navigation rapide">`; `<nav aria-label="Navigation principale">` in the menu; `<main id="contenu" tabindex="-1">`; `<footer>` contentinfo; modal `role="dialog" aria-modal="true"`.
+- **Language:** `lang="fr"`; the EN switcher link has `lang="en"` and `hreflang="en"`.
+- **Motion:** see Reduced motion. The clock is not a live region (it would spam screen readers); its `<time>` is readable on demand.
+- **Alt text:** no `<img>`; canvases and decorative SVGs carry `aria-hidden="true"`; social pills have full network names in `.u-sr`; the burger/close buttons have text labels.
+- **Target size:** buttons ≥ 44×44px except legal links (≥ 24px tall via `padding: 0.4em 0`).
+- **`inert`:** closed menu and modal are `inert`/`hidden` so their links are not tabbable.
+
+---
+
+## Build Specification
+
+### Files
+
+- `showcase/html/k72/index.html` — links `../../css/k72/style.css`
+  and `../../js/k72/script.js` (two levels up, exactly).
+- `showcase/css/k72/style.css` — tokens first, then base, layout,
+  components, sections, utilities, media queries, reduced motion.
+- `showcase/js/k72/script.js` — one IIFE, no build step, no modules
+  that need a bundler.
+
+### Head
+
+```html
+<!doctype html>
+<html lang="fr" data-theme="dark" data-template="home" class="no-js is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>K72 — Étude de design (échantillon)</title>
+  <meta name="description" content="Étude d'une page d'agence : film plein écran, titre géant, ellipse lime et menu en colonnes.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23000000'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23D3FD50' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/k72/style.css">
+  <script src="../../js/k72/script.js" defer></script>
+</head>
+```
+
+No CDN scripts.
+
+### Repository test constraints
+
+`tests/run-tests.js` requires: the three files; doctype and title; at
+least one `<section>` or `<main>`; at least 3 colors in the CSS; at least
+one `@media` query; at least one font reference; `node --check` passes;
+HTML ≥ 100 lines, CSS ≥ 300 lines, JS ≥ 100 lines; no `console.error`
+outside a `catch` block.
+
+### Build order
+
+1. Write `index.html` from the Head block and the DOM skeleton; fill every string from the Copy deck (French, with `&nbsp;` before `:`).
+2. Paste the Design Tokens block (root steps, max-width overrides, light theme) at the top of `style.css`.
+3. Base: box-sizing, `html { background; color; font: var(--fw-regular) var(--fs-body)/var(--lh-body) var(--font-sans); transition }`, `body { margin: 0 }`, `::selection`, `.u-sr`, `:focus-visible`, `.c-button` and variants.
+4. Loader (veil, five columns, spinner) and the `is-loading / is-loaded / is-ready` rules.
+5. Header (logo, quicknav with wipes, menu button) and the full-screen menu (bg columns, langswitcher, close, four flipping links with marquee overlays, footer).
+6. Background figure and film canvas; hero title card (text-lines structure, monitor, circle, paragraph, CTAs, clock).
+7. Projects (light theme rows), banner, footer, video modal.
+8. `@keyframes` (spinner, nav loop, monitor, banner, circle loop, circle flip) and the line-reveal / `u-anim-scroll` rules.
+9. Media queries: `(max-width: 999px)`, `(max-width: 699px)`, aspect-ratio, `(min-width: 1400px)`, `(hover: hover) and (pointer: fine)`, `(hover: none)`; reduced motion last.
+10. `script.js`: one IIFE — no-js swap, reduced-motion flag, load lifecycle, film renderer, monitor, clock, header scroll state, theme switch, menu (open/close/trap/Escape), direction-aware menu hover, reveals, modal, back-to-top.
+11. Verify all Acceptance Criteria at 375, 768, 1440px and overflow at 320px.
+12. Run `node tests/run-tests.js --slug k72` and fix failures.
+
+### Do not
+
+- Do not copy text, logos, images, video, audio, models or code from the original site.
+- Do not reuse the original punchline or a close paraphrase of it (the previous build reproduced the original H1 word for word); use `hero.line1`–`hero.line3b` exactly.
+- Do not paraphrase the original paragraph's ideas sentence by sentence; use `hero.text`.
+- Do not load Archivo or reference Lausanne; the only web font is Inter Tight 300/500.
+- Do not render "400"-weight roles at 400; they are 500 (see Typography weight note). Only the H1 is 300.
+- Do not left-align the H1; it is centred. Do not center the hero paragraph text; it is left-aligned in a narrow column pushed to the right edge.
+- Do not let H1 lines wrap; each `.tl-inner` is `white-space: nowrap`.
+- Do not draw the K72 monogram as SVG; the logo is the text `K72`.
+- Do not use lime as text on white or anywhere in the light theme except as a row/banner fill under black text.
+- Do not add a second accent colour, gradients on UI chrome, box-shadows or rounded corners on rows/sections.
+- Do not use an `<iframe>`, `<video>` or external media URL; the film and the showreel are canvases.
+- Do not load GSAP, Locomotive Scroll, Swiper or any CDN script.
+- Do not let the rotated banner create horizontal scroll (clip it in `#banniere`).
+- Do not leave the closed menu or modal focusable (`inert` / `hidden`).
+- Do not use `rgba(255, 255, 255, 0.3)` for informative text; secondary text is `rgba(255, 255, 255, 0.6)`.
+
+---
+
+## Acceptance Criteria
+
+### Visual
+
+- [ ] At 1440×900, `.c-home_punchline` computes to 136.8px Inter Tight 300, line-height ≈ 118.55px, uppercase, `text-align: center`, colour `rgb(255, 255, 255)`.
+- [ ] At 768×1024, the H1 computes to 92.16px (12vw); at 375×812 to 41.25px (11vw).
+- [ ] At 1440×900, each hero CTA computes to 93.6px, weight 500, `border: 3px solid`, `border-radius` ≥ 999em equivalent (fully rounded ends), line-height 65.52px.
+- [ ] Hovering a CTA turns its text and border `rgb(211, 253, 80)` within 150ms; no background fill appears.
+- [ ] The monitor canvas inside H1 line 2 measures ≈ 227×100px at 1440×900, shows the moving film, and has fully rounded (stadium) ends.
+- [ ] The ellipse around `hero.line3b` is stroked `rgb(211, 253, 80)` at 2px with no fill, draws itself in ~2s starting ~750ms after `is-ready`, and keeps cycling.
+- [ ] `html` computes `font-size` 14px at 768 wide and 16px at 1440 wide.
+- [ ] `::selection` is lime background with black text.
+- [ ] No element has a `box-shadow`; no colour other than black, white, lime, the 1D1D1D veil and the film/pill gradient stops appears in the CSS.
+
+### Structure
+
+- [ ] DOM order: skip link, `#loader`, `header#header`, `#menu`, `.c-home_background`, `main#contenu` containing `#accueil`, `#projets`, `#banniere`; then `footer#contact`; then `#video-modal`.
+- [ ] The H1 contains exactly three `.tl-item` lines with `.tl-outer > .tl-inner`, one `canvas.c-home_monitor` in line 2 and one `mark.c-circle` with an `ellipse[pathLength="1"]` in line 3.
+- [ ] `#menu` contains five `.c-menu_bg_col` and four `.c-menu_main-nav_item`, each link holding a two-group marquee overlay.
+- [ ] `#projets` contains five `.c-row` links with index, name, discipline and year; all names are from the copy deck.
+- [ ] No text from the original site appears (spot-check the H1, paragraph and labels against the Copy deck).
+- [ ] HTML links `../../css/k72/style.css` and `../../js/k72/script.js`; `node tests/run-tests.js --slug k72` passes.
+
+### Behavior
+
+- [ ] On load, `html` goes `is-loading → is-loaded → is-ready` (300ms apart); the loader columns collapse right-to-left (rightmost first, ~75ms steps) and the film scales from 1.5 to 1 over 900ms.
+- [ ] H1 lines drop in from above with 0 / 135 / 270ms delays over 900ms.
+- [ ] Clicking Menu adds `html.has-menu-opened`, columns drop, links flip in from `rotateX(90deg)` with 60ms stagger, focus lands on the close button; Escape closes and focus returns to the Menu button.
+- [ ] With a mouse, entering a menu link from its lower half makes the lime overlay slide up from the bottom; entering from the upper half slides it down from the top.
+- [ ] The clock shows `MONTRÉAL_HH:MM:SS` in Montréal time and updates at least once per second.
+- [ ] Scrolling `#projets` across the viewport centre switches `html[data-theme]` to `light` (white background, black text) and back to `dark` after it.
+- [ ] After scrolling past 200px, `html.hide-quicknav` is present and the quicknav tabs slide up out of view.
+- [ ] Scrolling up flips the banner rotation from -5deg to 5deg.
+- [ ] "Voir la bobine" opens the modal with the film canvas in a 16:9 box; Escape or Fermer closes it and returns focus to the button.
+- [ ] With JS disabled, the H1, paragraph, CTAs, rows, banner and footer are visible and the loader is absent.
+
+### Responsive
+
+- [ ] At 320×640 `document.documentElement.scrollWidth` is 320 (no horizontal overflow), and no H1 line wraps.
+- [ ] At ≤ 999px the quicknav and both clocks are hidden and the CTAs wrap to two centred rows.
+- [ ] At ≤ 699px the loader and menu show 2 columns; at 700–999px 3 columns; at ≥ 1000px 5 columns.
+- [ ] At ≤ 699px each `.c-row` shows the discipline under the name and the year at the right.
+- [ ] On a touch device the menu links do not run the direction-aware overlay and rows show the lime fill only while pressed or focused.
+
+### Accessibility
+
+- [ ] Tab from the top shows the skip link first; activating it focuses `main#contenu`.
+- [ ] Every focusable element shows a 3px outline on `:focus-visible` (lime on dark, black on light/lime).
+- [ ] While the menu is closed none of its links can be reached with Tab (`inert`).
+- [ ] With `prefers-reduced-motion: reduce`, the ellipse is fully drawn and static, marquees are still, the film is a still frame and all text is visible without transitions.
+- [ ] Secondary text on black computes to `rgba(255, 255, 255, 0.6)` or brighter; no informative text uses 30 % white.
+- [ ] `html[lang="fr"]` is set and the EN link carries `lang="en"`.
 
 ---
 
 ## Sources
 
-- Homepage — https://k72.ca/
-- English mirror — https://k72.ca/en
-- Main stylesheet — https://k72.ca/assets/styles/main.css?v=20240527152606 (176,450 B)
-- App bundle — https://k72.ca/assets/scripts/app.js?v=20240527152606 (544,410 B)
-- Sprite — https://k72.ca/assets/images/sprite.svg
-- Lausanne 300 — https://k72.ca/assets/fonts/Lausanne-300.woff2
-- Lausanne 500 — https://k72.ca/assets/fonts/Lausanne-500.woff2
-- Favicon set — https://k72.ca/assets/images/favicons/…
-- Safari pinned-tab SVG — https://k72.ca/assets/images/favicons/safari-pinned-tab.svg
+- Homepage — https://k72.ca/ (via dump; not re-opened for v2)
+- English mirror — https://k72.ca/en (linked; not captured)
+- Main stylesheet — https://k72.ca/assets/styles/main.css?v=20240527152606 → `tools/tmp/k72/css/main__691b85c4.css` (176,450 B)
+- App bundle — https://k72.ca/assets/scripts/app.js?v=20240527152606 → `tools/tmp/k72/js/app__33e5f4aa.js` (544,410 B)
+- Sprite — https://k72.ca/assets/images/sprite.svg → `tools/tmp/k72/svgs/sprite__f6be93e9.svg`
+- Fonts — https://k72.ca/assets/fonts/Lausanne-300.woff2, https://k72.ca/assets/fonts/Lausanne-500.woff2
 - Web manifest — https://k72.ca/site.webmanifest
-- OpenGraph image — https://k72.ca/uploads/metadata/images/opengraph_k72_large.jpg
-- Hero video (Vimeo progressive MP4, 1080p) — https://player.vimeo.com/progressive_redirect/playback/1119600858/rendition/1080p/file.mp4?loc=external&log_user=0&signature=c4a137161d6ce80a52c50c7ee23d4fdf8df103bfc816252fc304e317a43bacc6
-- Hero poster — https://k72.ca/images/caseStudies/Capture_d%E2%80%99ecran_le_2025-09-17_a_18.11.25.png?w=1920&fm=jpg&s=…
-- Case-study thumbnails (signed CDN):
-  - iA BRAND — https://k72.ca/images/caseStudies/iA_BRAND/Thumbnail.png?w=640&h=290&s=755b635c06d126151d64017fa1042a7c
-  - PJC — https://k72.ca/images/caseStudies/PJC/Thumbnails/PJC_SiteK72_Thumbnail_640x290.jpg?w=640&h=290&s=ac50a70feaaa2601b3aacad544c6045b
-  - Recent case study — https://k72.ca/images/caseStudies/Capture_d%E2%80%99ecran_le_2025-09-17_a_18.11.25.png?w=1920&fm=jpg&s=53fb69332aedd6c1fa5499623c55789a
-- Team-member portraits (signed CDN):
-  - Meggie — https://k72.ca/images/teamMembers/MEGGIE_640X290_2.jpg?w=640&h=290&s=547adc6f80885f8627de0683f7e03362
-  - Default — https://k72.ca/images/teamMembers/blank_copie_2.jpg?w=640&h=290&s=b6f8d41383b2ee7821dcaec8b68295ec
-- Blog post images (signed CDN):
-  - ChatGPT article — https://k72.ca/images/blog/blogImg/K72_article_ChatGPT_blogue.jpg?w=640&h=290&s=cec2aa341c22369e36e602c558c49e2a
-  - Hash article — https://k72.ca/images/blog/blogImg/50ff59cc0550df5b36543807a58db98c52e01a22274a317eafbfa5266941579b.png?w=640&h=290&s=4f8134f04fe18db7382b99cec63c95f5
-- Privacy SDK — https://sdk.privacy-center.org/3ec5dcd5-a18f-4d2e-ac51-3f323e2ab0c5/loader.js?target_type=notice&target=qBNmVFaa
-- 6sense tag loader — https://j.6sc.co/6si.min.js, https://j.6sc.co/j/a640d4d0-f937-416d-ad10-140597105f47.js
-- GTM — https://www.googletagmanager.com/gtm.js?id=GTM-MWC9BML6
-- GA4 — https://www.googletagmanager.com/gtag/js?id=G-89J4PRWZFW
-- Polyfill (Cloudflare CDN) — https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=Element.prototype.remove%2CElement.prototype.append%2Cfetch%2CCustomEvent%2CElement.prototype.matches%2CNodeList.prototype.forEach%2CAbortController
-- Locomotive Scroll — `node_modules/locomotive-scroll/dist/locomotive-scroll.esm.js` (bundled into `app.js`)
-- GSAP 3.12.7 + CSSPlugin + DrawSVGPlugin + SplitText — `node_modules/gsap/*` (bundled)
-- Swiper 11.2.8 — `node_modules/swiper/*` (bundled)
-- modujs — `node_modules/modujs/dist/main.esm.js` (bundled)
-
-Screenshots in dump (1440×900 viewport, headless Chromium via Playwright):
-- `tools/tmp/k72/playwright/homepage.png` (1,062,693 B) — first-paint viewport screenshot.
-- `tools/tmp/k72/playwright/homepage-fullpage.png` (1,369,912 B) — full-page screenshot (only marginally taller, since the homepage is essentially 100 vh tall).
-
-Computed-styles snapshot:
-- `tools/tmp/k72/playwright/computed-styles.json` (19,705 B) — a flat JSON dump of every visible element's `font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`, `color`, `background-color`, `border-radius`, `box-shadow`, `padding`, `margin`, `display`. Used in the "Computed-style fingerprint" section of this design.md.
-
-Rendered DOM:
-- `tools/tmp/k72/playwright/homepage.html` (38,179 B) — the post-hydration HTML, captured by Playwright. This is the source of truth for the rendered DOM, since the static HTML files in `html/` were blocked by Cloudflare's JS challenge.
-
-Asset dump (committed into `tmp/k72/`, not into `git`):
-- `css/main__691b85c4.css` (176,450 B) — every authored CSS rule + the bundled Swiper 11.2.8 build.
-- `js/app__33e5f4aa.js` (544,410 B) — the entire JS bundle.
-- `fonts/Lausanne-300.{woff2,woff}`, `fonts/Lausanne-500.{woff2,woff}` — the agency's self-hosted webfont.
-- `svgs/sprite__f6be93e9.svg`, `svgs/safari-pinned-tab__f8d1aa0c.svg` — the icon system.
-- `images/…` — 11 image files (3 favicons, 1 OpenGraph, 1 apple-touch-icon, 6 case-study / blog / team thumbs).
-- `other/site__773f43dc.webmanifest` — the PWA manifest.
-- `playwright/js/js__e7246850` (453,383 B, no extension) — a runtime-captured JS blob (likely a polyfill or Locomotive Scroll's full code in raw form).
-- `playwright/js/loader__3471d9ac.js` (104,793 B) — the Didomi SDK loader.
-- `playwright/js/gtm__6909b368.js` (350,177 B) — the GTM runtime.
-- `playwright/js/sdk.62996fabec7ca7b4f000a52cb25a00027421e1e7__0f4af48d.js` (412,786 B) — the privacy-center SDK.
-- `playwright/js/6si.min__166c7348.js` (69,903 B) — the 6sense runtime.
-- `playwright/js/app__33e5f4aa.js` (544,410 B) — a copy of the app bundle.
-- `playwright/media/69496b2d__c5022f5c` (7,070,986 B, no extension) — the hero video MP4.
-
-Screenshots in dump (1440×900 viewport):
-- `tools/tmp/k72/playwright/homepage.png` (1,062,693 B) — first-paint viewport screenshot.
-- `tools/tmp/k72/playwright/homepage-fullpage.png` (1,369,912 B) — full-page screenshot (only marginally taller, since the homepage is 100 vh).
+- Hero video — Vimeo progressive MP4 (1080p), see v1 for the signed URL; local `tools/tmp/k72/playwright/media/69496b2d__c5022f5c`
+- Rendered DOM — `tools/tmp/k72/playwright/homepage.html` (38,179 B)
+- Computed styles — `tools/tmp/k72/playwright/computed-styles.json` (19,705 B, 36 records at 1440×900)
+- Screenshots in dump — `tools/tmp/k72/playwright/homepage.png`, `homepage-fullpage.png` (not in the repository; no repo-root screenshot exists for this site)
+- Repository files — `websites/k72/design.md` (v1), `template/design.md`, `tests/run-tests.js`, `showcase/html/k72/index.html`, `showcase/css/k72/style.css`, `showcase/js/k72/script.js` (previous build, used only to find drift)
 
 ---
 
 ## Changelog
 
-- 2026-06-20 — Initial draft by design.md_gen agent. Built from the Playwright-captured rendered DOM (`playwright/homepage.html`), the main CSS (`main__691b85c4.css`, 7,723 lines), the app bundle (`app__33e5f4aa.js`, 14,342 lines), the computed-styles dump (`playwright/computed-styles.json`, 19,705 B / 36 element records), the asset manifest (`manifest.json`, 76 files, 16.3 MB total), and the inline critical CSS in the document head. All non-homepage routes were blocked by Cloudflare's bot challenge and could not be inspected; descriptions of `/agence`, `/contact`, `/blogue`, `/travail` are inferred from the in-page links, the inline `<title>`, the meta description, the modular-load `transitions` config, and the CSS class surface. The design.md is 765 lines (target 800–1200); it intentionally documents only what is observable, leaving room for follow-up on-site inspection of the case-study and blog pages.
-
-### Notes for a follow-up pass
-
-- The non-homepage routes (`/travail`, `/agence`, `/contact`, `/blogue`, `/politique-de-confidentialite`, `/avis-de-confidentialite`) were not captured. The component-level details above are extrapolated from the CSS class surface and the JS module list. A second pass with a Cloudflare-bypassing crawler (e.g. residential proxy + Playwright stealth) would let us confirm the case-study detail page composition, the actual 17 project list, the team page features (which has the marquee names, the `c-team_featured_member` layout, the `c-about-hero_title` "L'étincelle" line), the contact page, the blog index with its filter pills, and the article detail page with its `o-article-wysiwyg` body.
-- The exact number of case studies, their titles, client names, and the project order would be a one-day scrape with the right tooling.
-- The English mirror at `/en` has its own `data-template` (likely `home-en` or just `home`) and its own punchline copy; a second pass should compare.
-- The custom Didomi `didaomiConfig` CSS in the document head shows the consent banner is themed to match the agency (black bg, white text, lime highlight buttons, French-only). The `didaomiConfig.theme.color` is `#D3FD50` (lime), confirming the same accent is used for the consent UX.
-- The `swiper-icons` font is embedded inside the bundled CSS — it ships with Swiper and is not visible in the dump as a separate file, but `font-family: "swiper-icons"` is the only declared `swiper-icons` font-family.
-
-### Notable design decisions
-
-- **Two fonts, not three.** Most editorial sites have at least three typefaces (display, body, mono). K72 ships exactly one — Lausanne — in two weights. This is a deliberate constraint: every component, from the H1 to the 11 px legal microcopy, uses the same family. Differentiation happens through weight, size, case, and tracking, not through a second face.
-- **One accent, used everywhere.** `#D3FD50` (lime) is the only non-monochrome colour on the site. It is the only saturated colour in the palette and it is reused for selection, hover, focus, the hand-drawn circle, the marquee banner, the scrollbar thumb, the consent highlight, and the team-row wipe. The site is recognisable from a single CSS variable.
-- **A 20-column grid built from a single math expression.** Almost every block on the site computes its width as a fraction of `(100vw - 13.125rem)`. This is the entire layout system: the outer `13.125rem` (210 px) is reserved for the header logo, the menu button, and other fixed-position UI; everything else is in the 20-column responsive grid. There is no flexbox, no CSS grid outside the blog and footer components.
-- **The negative-margin optical-baseline trick.** Every text block with uppercase uses `padding-top: 0.2em, margin-top: -0.2em` (or a `::before` `margin-top: 0.023em`) to correct the line-height slack. This is a K72 tic — the same trick appears on the H1, the menu links, the CTAs, the socials, the project year, the accordion label, and the blockquote. It's a strong signal that the design was built by people who care about optical alignment.
-- **The loader re-uses the menu's column animation.** The five-column scale-up / scale-down is used in three places: the initial loader, the menu open, and (with a vertical translate) the menu close. This is a deliberate continuity — the same visual atom is reused for "loading" and "navigating".
-- **Mixed-blend-mode is used as a layout technique.** The `c-image-gallery_cursor`, the `c-caption-gallery_cursor`, the `c-project-summary_punchline`, the `c-about-hero_visual_outer` position label, and the giant `c-arrow` icon all use `mix-blend-mode: difference` to make white content visible over both light and dark backgrounds without a colour swap. The site is essentially two monochrome layers with one accent, and `difference` is the cheapest way to keep white text legible on either.
-- **3D perspective on a flat site.** The menu links use `transform: perspective(80vw) rotateX(90deg) → rotateX(0deg)` for a 3D card-flip reveal. This is one of the few 3D transforms on the site and it's used sparingly, which is what makes it feel deliberate.
-- **The page is not really a single page.** The custom `modularLoad` SPA router fetches the next page, swaps `data-load-container`, and re-initialises the modules. The Cloudflare challenge prevented the sub-pages from being captured, but the design system is clearly designed to be reused across many pages.
-- **The hero is the entire first impression.** The H1 is 9.5 vw uppercase Lausanne, the body paragraph is 49 words, the CTAs are 6.5 vw pills. There is no nav bar, no feature grid, no social proof — the first paint is a single 100 vh "title card" that says "L'étincelle qui génère la créativité" and gives the visitor one path forward (Projets or Agence).
-- **The Montréal time is a brand marker.** Two clocks run in real time (the menu one and the home one). This is unusual: it costs CPU to update them every 250 ms, but it tells the visitor "we are here, right now, in Montréal" — which is exactly the agency's voice. It is also a quiet technical flex: any visitor can tell the agency is "live" without scrolling.
-
-### Quick rebuild recipe
-
-To rebuild this site's first paint in the most direct way possible:
-
-1. Start with `<html lang="fr" data-theme="dark" data-template="home" class="has-no-js is-loading">`. After `app.js` loads, it gets `is-loaded` then `is-ready`.
-2. Add two `@font-face` rules for Lausanne 300 + 500 (with `font-display: swap`).
-3. On `<html>`, set the fluid `font-size` (14/15/16/17/18/20 px by breakpoint), `font-family: "Lausanne", system stack`, `background-color: #000000`, `color: #FFFFFF`, and a `transition` on color and background-color.
-4. Build the loader: 5 absolute-positioned black columns that scale from `transform: scale3d(1, 0, 1)` to `1, 1, 1`, staggered right-to-left; an EQ-style 4-bar spinner in the bottom-right; a dark veil behind them.
-5. After load, the columns collapse to 0; the loader becomes invisible.
-6. Place a fixed `<header>` with the K72 SVG monogram (top-left, `7.3125rem × 3.125rem`) and a "Menu" button (top-right, with a 2-line burger icon and the label "Menu").
-7. Below the header, place the quicknav (2 large pill links "Projets (17)", "Agence") that animate in from above after the loader closes.
-8. The hero is a fixed-position full-bleed `<figure>` with a `background-image: url(poster)` and a child `<video muted playsinline loop>`. The figure scales from 1.5× to 1× over 900 ms after `is-loaded`.
-9. Above the figure, a flex-column container holds the H1: three lines, "L'étincelle / qui [video-monitor] génère / la [circled]créativité[/circled]". Each line is wrapped in the text-lines pattern (`.c-text-lines_item` → `.c-text-lines_item_outer` → `.c-text-lines_item_inner`).
-10. The video-monitor inside the H1 is a `<canvas>` whose JS module draws the live hero `<video>` into it every frame, with a `roundRect` clip and `globalCompositeOperation = "destination-in"`.
-11. The lime circle around "créativité" is an inline `<svg><ellipse>` whose stroke is animated with GSAP `DrawSVGPlugin` (`fromTo(drawSVG: "200% 200%" → "100%")`, then a horizontal-mirror ping-pong).
-12. The body paragraph is `width: calc((100vw - 13.125rem) * 3/20 + 1.25rem)` (or narrower on smaller screens) and slides up into place.
-13. The two CTAs ("Projets", "Agence") are `.c-button.-thicker` at `font-size: 6.5vw`, centred, with `margin: 2.5rem 0.625rem 0 0.625rem` each, animate from `translate3d(0, 2.5rem, 0)` to `0` with the second delayed 100 ms.
-14. The MONTREAL clock is bottom-left, hidden on `≤999 px`, updated by a JS module via `Intl.DateTimeFormat` every 250 ms.
-15. The full-screen menu is a fixed overlay with 5 black columns that drop from the top, 4 mega-nav links that 3D-flip in, a close button, a langswitcher (`fr / en`), and a footer with the clock, legal links, and socials.
-16. The video modal is a fixed overlay with a `#1D1D1D` bg that scales from `scale3d(1, 0, 1)` to `1, 1, 1`, and a 16:9 inner that holds an injected Vimeo iframe.
-
-That's the entire first paint. The site is small in surface area and very dense in detail.
+- 2026-12-18 — v2 rewrite by design.md-gen v2: template v2 structure; full token block with root-size steps and theme overrides; contrast values recomputed (lime/black 17.94, 30 % white 2.48); weight-matching note (400 renders as 500); Lausanne → Inter Tight; video → procedural canvas film feeding the monitor; DrawSVG → `pathLength` keyframes; fictional French copy deck; three composed sections marked (spec); behaviors, timelines and acceptance criteria added.
+- 2026-06-20 — Initial draft by design.md_gen agent (homepage dump; inner routes blocked by bot challenge).
